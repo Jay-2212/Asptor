@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Headed for ‘failure’? Markets brace for 50 bps RBI rate hike after jump in Q2 GDP deflator | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Headed for ‘failure’? Markets brace for 50 bps RBI rate hike after jump in Q2 GDP deflator</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-04</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/explained-eco-1_20261202181556.jpg?w=1024" alt="Headed for ‘failure’? Markets brace for 50 bps RBI rate hike after jump in Q2 GDP deflator">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Markets brace for 50 bps RBI rate hike, RBI rate hike, bank interest rates, RBI interest rates, GDP growth, consumer price inflation, Indian express explained, explained news, current affairs" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/explained-eco-1_20261202181556.jpg?w=1024" width="650"/><span class="ie-custom-caption">“Our forecast that CPI inflation will average above 6% for around nine months means the RBI will have to write a remedial letter to the central government explaining why it was unable to keep inflation within the target range,” HSBC economists led by Pranjul Bhandari said in a note on Tuesday. (File)
+
+</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="10988966" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/10988966\/en\/audio-v1-cd2d8808.m4a","aac":"https:\/\/audio.indianexpress.com\/10988966\/en\/audio-v1-cd2d8808.aac","mp3":"https:\/\/audio.indianexpress.com\/10988966\/en\/audio-v1-cd2d8808.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/10988966/en/audio-v1-cd2d8808.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="10988966" id="translation-audio-10988966" preload="metadata">
+<source src="https://audio.indianexpress.com/10988966/en/audio-v1-cd2d8808.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/10988966/en/audio-v1-cd2d8808.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/10988966/en/audio-v1-cd2d8808.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-10988966">
+<div id="translation-content-body-10988966">
+<p>Will it be a 25- or 50-basis-point interest rate hike by the Reserve Bank of India’s Monetary Policy Committee on Friday? Over the last few days, several economists have moved to the latter camp, driven in no small part by the GDP growth print of 7.9% in July-September (Q2). But the GDP data has only added more weight to what was rather subtly warned by interest rate-setters in October: the central bank was uncomfortably close to not meeting its inflation mandate.</p>
+<p>“Our forecast that CPI inflation will average above 6% for around nine months means the RBI will have to write a remedial letter to the central government explaining why it was unable to keep inflation within the target range,” HSBC economists led by Pranjul Bhandari said in a note on Tuesday.</p><div class="ie-premium-content-block paywall container-wall-exclusive"><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>The RBI is deemed to have failed to meet its inflation mandate when average Consumer Price Index (CPI) inflation for a quarter is outside the 2-6% range for three consecutive quarters. As per the central bank’s forecast from October – when it raised the repo rate by 25 bps to 5.5% – inflation will average 6% in October-December 2026, 5.7% in January-March 2027, and 5.6% in April-June 2027.</p> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>Since then, CPI inflation has crossed 6% for the first time in two years in October. Further, the July-September GDP data shows producers are increasingly passing on higher input costs to buyers – with demand still strong, this transmission of higher costs to selling prices is likely to continue.</p>
+<p><img alt="Markets brace for 50 bps RBI rate hike, RBI rate hike, bank interest rates, RBI interest rates, GDP growth, consumer price inflation, Indian express explained, explained news, current affairs " class="lazyloading alignnone size-full wp-image-10988967" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/Morgan-Stanley-chart-on-GDP-deflator.png" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/Morgan-Stanley-chart-on-GDP-deflator.png 1515w, https://indianexpress.com/wp-content/uploads/2026/12/Morgan-Stanley-chart-on-GDP-deflator.png?resize=450,160 450w, https://indianexpress.com/wp-content/uploads/2026/12/Morgan-Stanley-chart-on-GDP-deflator.png?resize=600,213 600w, https://indianexpress.com/wp-content/uploads/2026/12/Morgan-Stanley-chart-on-GDP-deflator.png?resize=768,273 768w, https://indianexpress.com/wp-content/uploads/2026/12/Morgan-Stanley-chart-on-GDP-deflator.png?resize=728,259 728w" height="539" sizes="(max-width: 1515px) 100vw, 1515px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="1515"/></p><div class="ie-story-you-may-like-control" id="taboola-mid-article-personalisation"></div><div class="ie-story-you-may-like-treatment" id="ie-render-top-widget-articles"></div>
+<h2>Jump in GDP deflator</h2>
+<p>While real GDP growth rose only slightly to 7.9% in July-September from 7.8% in April-June, nominal growth – or without adjusting for prices – soared to an over-three-year high of 12.5% from 10.3%.</p>
+<p>The number used to calculate real GDP from nominal GDP, or the ‘deflator’, almost doubled to 4.2% from 2.3% in April-June, driven by higher agriculture and manufacturing prices.</p>
+<p>In April-June, the deflators for agriculture and manufacturing were 3.8% and -1.4%. These rose sharply to 8.4% and 2.5% in July-September. For the services sector, the rise in the deflator was more sedate: from 3.2% to 4.2%.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p>“While we anticipated higher GDP deflator inflation, the rise is faster than expected,” ICICI Securities Primary Dealership economists led by A Prasanna said on Tuesday, calling for a 50-bps rate hike on Friday. “Pickup in GDP deflator confirms fast transmission from input prices to output prices, and it is important RBI MPC is mindful about risks of durable inflation. Corporate results indicate sales and profit margins have been strong despite the energy shock, and that is a sign of pricing power as well.”</p>
+<p>Economists also point to the large gap between household and producer price inflation (6.09% and 12.07%, respectively, in October) as a sign that producers will further pass on the higher input costs to buyers in the coming months.</p>
+<h2>The ‘failure’ report</h2>
+<p>The RBI formally adopted the Flexible Inflation Targeting (FIT) regime in the second half of 2016. Under it, it must target 4% CPI inflation in a band of 2-6%. This target is reviewed every five years, with the most recent occasion being earlier this year in March, when it was retained until the end of 2030-31.</p>
+<p>If average quarterly CPI inflation is outside 2-6% for three consecutive quarters, then the RBI must submit a report to the government explaining why it failed to meet the legal mandate, the remedial actions it will take, and how long it will take for inflation to return to target. In the decade that the FIT has been in operation, the RBI has failed only once, in the aftermath of the Covid pandemic.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>In September 2022, inflation as per the old 2011-12 base year series rose to 7.41%, confirming it averaged 7% in July-September 2022 on top of 6.3% in January-March 2022 and 7.3% in April-June 2022. The MPC subsequently met in November outside of its regular bi-monthly meeting schedule to “discuss and draft the report” that was then sent to the government.</p>
+<p>The contents of the report – also referred to as a ‘letter’ because it is called so in other countries – were never made public.</p>
+<p>However, it was clear for several months the RBI was going to fail. After raising the repo rate by 40 bps in May 2022, the RBI’s forecast in June 2022 said inflation was seen above 6% in April-June 2022 and July-September 2022, having already averaged 6.3% in the first three months of 2022.</p>
+<p>By the time failure was confirmed in October 2022, the repo rate had been raised by 190 bps to 5.9% in 150 days. It was further increased by 60 bps to 6.5% by February 2023.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_10988966"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/siddharth-upasani/">
+<figure>
+<img alt="Siddharth Upasani" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2025/06/Siddharth-Upasani-.jpg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/siddharth-upasani/"><span></span>Siddharth Upasani</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="10062279"></div><div class="follow_author_title" data-id="Siddharth Upasani"></div><div class="follow_author_slug" data-id="siddharth-upasani"></div></div></div></span>
+<div class="author-social">
+<div class="author-twitter">
+<a href="https://x.com/SiddharthUbiWan">
+<img alt="twitter" height="20" loading="lazy" src="https://indianexpress.com/wp-content/themes/indianexpress/images/x-story.svg" width="20"/>
+</a>
+</div>
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Siddharth Upasani is a Deputy Associate Editor with The Indian Express. He reports primarily on data...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/siddharth-upasani/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December third, twenty twenty-six, at forty-two minutes past five in the morning."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/bank-interest-rates/" href="https://indianexpress.com/about/bank-interest-rates/">bank interest rates</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/consumer-price-inflation/" href="https://indianexpress.com/about/consumer-price-inflation/">consumer price inflation</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/gdp-growth/" href="https://indianexpress.com/about/gdp-growth/">GDP growth</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/rbi-interest-rates/" href="https://indianexpress.com/about/rbi-interest-rates/">RBI interest rates</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/headed-for-failure-markets-brace-for-50-bps-rbi-rate-hike-after-jump-in-q2-gdp-deflator-10988966/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-04 11:33 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

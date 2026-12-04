@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>RBI raises interest rate to 6%: What it means for your EMIs, savings | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>RBI raises interest rate to 6%: What it means for your EMIs, savings</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-04</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/ex-rbi-mpc-dec_expl-econ.jpg?w=1024" alt="RBI raises interest rate to 6%: What it means for your EMIs, savings">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="RBI MPC" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/ex-rbi-mpc-dec_expl-econ.jpg?w=1024" width="650"/><span class="ie-custom-caption">RBI Governor Sanjay Malhotra. Photo: Ganesh Shirsekar</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="10991045" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-audio tts-hindi-treatment" style="display:none;">
+<div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+</div>
+<div class="tts-hindi-control"></div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/10991045\/en\/audio-v1-feeefe33.m4a","aac":"https:\/\/audio.indianexpress.com\/10991045\/en\/audio-v1-feeefe33.aac","mp3":"https:\/\/audio.indianexpress.com\/10991045\/en\/audio-v1-feeefe33.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/10991045/en/audio-v1-feeefe33.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/10991045\/hi\/audio-v1-3f8d917e.m4a","aac":"https:\/\/audio.indianexpress.com\/10991045\/hi\/audio-v1-3f8d917e.aac","mp3":"https:\/\/audio.indianexpress.com\/10991045\/hi\/audio-v1-3f8d917e.mp3"}' data-hindi-url="https://audio.indianexpress.com/10991045/hi/audio-v1-3f8d917e.m4a" data-is-premium="0" data-post-id="10991045" id="translation-audio-10991045" preload="metadata">
+<source src="https://audio.indianexpress.com/10991045/en/audio-v1-feeefe33.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/10991045/en/audio-v1-feeefe33.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/10991045/en/audio-v1-feeefe33.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-10991045">
+<div id="translation-content-body-10991045">
+<p><span style="font-weight: 400">The Monetary Policy Committee (MPC) of the Reserve Bank of India (RBI) on Friday (December 4) <strong><a class="" href="https://indianexpress.com/article/business/rbi-mpc-meeting-live-updates-repo-rate-announced-governor-sanjay-malhotra-10989908/">raised the benchmark repo rate</a></strong> by 50 basis points to 6%, frontloading the monetary tightening exercise as it stepped up its fight against stubborn inflation.</span></p>
+<p><span style="font-weight: 400">The policy panel also hiked the growth rate estimate to 7.5% in FY2027 from the earlier projection of 7.1%. The MPC, however, said retail inflation will remain above or around 6% in the next three quarters and retained the policy stance as “calibrated tightening”.</span></p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p><span style="font-weight: 400">The MPC has also hiked the FY27 inflation estimate to 5.3% from 5.2% earlier. It is expected to touch 6.3% in Q3 of FY27.</span></p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p><span style="font-weight: 400">We explain what the MPC’s move means for individual loans and savings, and the RBI’s rationale behind raising the interest rate.</span></p><div class="ie-story-you-may-like-control" id="taboola-mid-article-personalisation"></div><div class="ie-story-you-may-like-treatment" id="ie-render-top-widget-articles"></div>
+<h2><b>What the MPC’s interest rate hike means</b></h2>
+<p><span style="font-weight: 400">The move will make home loans, vehicle loans, personal loans, and corporate borrowing more expensive, while also paving the way for banks to offer higher returns on deposits.</span></p>
+<p><span style="font-weight: 400">For millions of borrowers, the consequences of rate hike will be immediate and deeply personal — higher equated monthly instalments (EMIs), longer repayment periods, and a larger interest bill over the lifetime of their loans.</span></p>
+<p><span style="font-weight: 400">While the RBI has prioritised containing inflation and anchoring inflation expectations, households already grappling with higher food, housing, education and transport costs are set to face additional financial pressure.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p><span style="font-weight: 400">A 50-basis-point increase also reflects concerns that inflation could remain elevated for longer despite easing global geopolitical tensions. By raising borrowing costs more aggressively, the RBI aims to moderate demand, encourage savings and reinforce its commitment to price stability.</span></p>
+<p><b>Why RBI hiked rates by 50 bps</b></p>
+<p><span style="font-weight: 400">The sharper hike signals the central bank’s determination to bring inflation under control after retail inflation breached its upper tolerance limit. Retail inflation accelerated to 6.09% in October, crossing the RBI’s upper tolerance limit of 6% for the first time in two years. Food inflation remained elevated, driven by higher prices of essential commodities. Against this backdrop, the MPC opted for a stronger policy response to curb inflationary pressures and prevent them from becoming entrenched.</span></p>
+<p><span style="font-weight: 400">“Headline inflation is likely to remain above 6% over the next three quarters. It has remained above the tolerance level in the last month,” RBI Governor Sanjay Malhotra said. “Inflationary pressures could weigh on private consumption.”</span></p>
+<p><span style="font-weight: 400">The momentum in food inflation is widening beyond cereals into protein-rich items and oils and fats. There is scope for a further increase in the pressure on cereals inflation due to indications of tightening global food stocks, some reports of damage to the </span><i><span style="font-weight: 400">kharif</span></i><span style="font-weight: 400"> crops and weak sowing of </span><i><span style="font-weight: 400">rabi</span></i><span style="font-weight: 400">. Further, in India given the still heavy weight of food in the Headline Consumer Price Index (CPI), food inflation would tend to impact the inflation expectations beyond the rise it has already witnessed. Headline CPI measures the overall change in retail prices across a full basket of household goods and services, reflecting the everyday cost of living directly.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p><span style="font-weight: 400">The latest increase follows the RBI’s 25-basis-point repo rate hike to 5.50% in October. With Friday’s move taking the policy rate to 6%, the central bank has signalled that inflation control remains its foremost priority, even as tighter monetary policy raises borrowing costs across the economy.</span></p>
+<p><span style="font-weight: 400">“Looking back we can take satisfaction that the Indian economy has remained resilient,” Malhotra said on raising the growth projection to 7.5%.</span></p>
+<p><b>Shell out more on EMIs</b></p>
+<p><span style="font-weight: 400">The higher repo rate increases the cost at which banks borrow from the RBI and is expected to be transmitted to lending rates across the banking system. Borrowers with loans linked to external benchmarks, particularly the repo rate, are likely to see their loan rates reset quickly.</span></p>
+<p><span style="font-weight: 400">Home loan borrowers will be among the most affected. With a 50-basis-point increase, EMIs are expected to rise significantly more than they would have under a 25-basis-point hike. Alternatively, banks may choose to extend loan tenures instead of increasing monthly instalments, leaving borrowers paying interest for a longer period and increasing the total cost of borrowing.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p><span style="font-weight: 400">For instance, if XYZ Bank increases the home loan interest rate by 50 basis points from 7.5% to 8%, the EMI on a Rs 30 lakh loan for 20 years will rise from approximately Rs 24,168 to Rs 25,093, an increase of Rs 925 per month. The total interest outgo over the loan tenure will increase from around Rs 28 lakh to Rs 30.22 lakh, adding an additional interest burden of approximately Rs 2.22 lakh. This assumes the loan tenure remains unchanged at 20 years and the EMI is revised upwards.</span></p>
+<p><span style="font-weight: 400">The impact will extend beyond home loans. Vehicle loan borrowers, personal loan customers, and businesses dependent on bank credit are also likely to face higher borrowing costs. Analysts say rising interest expenses could affect consumption, investment, and expansion plans, particularly for small and medium enterprises.</span></p>
+<p><span style="font-weight: 400">The challenge for households is that they are being squeezed from two sides. Inflation has already eroded purchasing power by pushing up food and other essential expenses. Higher borrowing costs will now reduce disposable incomes further, leaving families with less room for savings and discretionary spending.</span></p>
+<p><b>Relief for savers</b></p>
+<p><span style="font-weight: 400">While borrowers face higher costs, savers — hit by high inflation levels — stand to benefit from the RBI’s move. Banks are expected to gradually increase interest rates on fixed deposits and other term deposits as funding costs rise. Higher deposit rates could encourage households to save more and improve returns for retirees and other investors who depend on interest income. Banks are expected to hike deposit rates in the coming weeks, bringing relief to savers and pensioners who are hit by high inflation levels.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p><span style="font-weight: 400">Analysts, however, caution that the transmission of higher deposit rates is often slower than the increase in lending rates, meaning borrowers could feel the impact sooner than savers enjoy the benefits.</span></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_10991045"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/george-mathew/">
+<figure>
+<img alt="George Mathew" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2013/12/george-mathew-1.jpg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/george-mathew/"><span></span>George Mathew</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="1951944"></div><div class="follow_author_title" data-id="George Mathew"></div><div class="follow_author_slug" data-id="george-mathew"></div></div></div></span>
+<div class="author-social">
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> George Mathew is an Associate Editor with The Indian Express, based in Mumbai. A veteran of financia...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/george-mathew/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December fourth, twenty twenty-six, at four minutes past eleven in the morning."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-economics/" href="https://indianexpress.com/about/explained-economics/">Explained Economics</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-economics/rbi-repo-rate-hike-mpc-loans-emi-fd-rates-impact-10991045/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-04 11:33 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

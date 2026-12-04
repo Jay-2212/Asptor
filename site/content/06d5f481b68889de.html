@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Rajendra Prasad birth anniversary: Why Nehru preferred Rajaji as India’s first President | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Rajendra Prasad birth anniversary: Why Nehru preferred Rajaji as India’s first President</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-04</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/ex-nehru-prasad_expl-hist.jpg?w=1024" alt="Rajendra Prasad birth anniversary: Why Nehru preferred Rajaji as India’s first President">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Rajendra Prasad Jawaharlal Nehru" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/ex-nehru-prasad_expl-hist.jpg?w=1024" width="650"/><span class="ie-custom-caption">Rajendra Prasad, India's first President, with Prime Minister Jawaharlal Nehru on January 26, 1950. Photo: Express Archive</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="10989177" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-audio tts-hindi-treatment" style="display:none;">
+<div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+</div>
+<div class="tts-hindi-control"></div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/10989177\/en\/audio-v1-0265bc17.m4a","aac":"https:\/\/audio.indianexpress.com\/10989177\/en\/audio-v1-0265bc17.aac","mp3":"https:\/\/audio.indianexpress.com\/10989177\/en\/audio-v1-0265bc17.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/10989177/en/audio-v1-0265bc17.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/10989177\/hi\/audio-v1-1b33b400.m4a","aac":"https:\/\/audio.indianexpress.com\/10989177\/hi\/audio-v1-1b33b400.aac","mp3":"https:\/\/audio.indianexpress.com\/10989177\/hi\/audio-v1-1b33b400.mp3"}' data-hindi-url="https://audio.indianexpress.com/10989177/hi/audio-v1-1b33b400.m4a" data-is-premium="0" data-post-id="10989177" id="translation-audio-10989177" preload="metadata">
+<source src="https://audio.indianexpress.com/10989177/en/audio-v1-0265bc17.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/10989177/en/audio-v1-0265bc17.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/10989177/en/audio-v1-0265bc17.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-10989177">
+<div id="translation-content-body-10989177">
+<p><span style="font-weight: 400">On January 26, 1950, as India adopted its Constitution and became a Republic, <strong><a class="" href="https://indianexpress.com/article/explained/what-president-rajendra-prasad-said-in-first-republic-day-speech-6236242/">Rajendra Prasad</a></strong> was sworn in as the first President of independent India.</span></p>
+<p><span style="font-weight: 400">But the elevation of Prasad, who had presided over the Constituent Assembly that deliberated over the making of the Constitution for close to three years, came after a short but fierce show of one-upmanship between two of the Congress party’s heavyweights: Pandit Jawaharlal Nehru and Sardar Vallabhbhai Patel.</span></p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p><span style="font-weight: 400">On the birth anniversary of Rajendra Prasad, who was born in present-day Bihar on December 3, 1884, we revisit the annals of history to understand how intra-party machinations played out in the race to become the first-ever “First Citizen” of the Indian Republic.</span></p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<h2><b>How Rajaji became India’s Governor-General</b></h2>
+<p><span style="font-weight: 400">After India gained independence on August 15, 1947, Nehru had become India’s first Prime Minister while Patel had assumed the responsibility of Home Affairs. At the time, India had asked the outgoing Viceroy, Lord Louis Mountbatten, to stay on as Governor-General to oversee the withdrawal of the British Raj. But in June 1948, Mountbatten stepped down, making way for Congress stalwart C Rajagopalachari (popularly called “Rajaji” or CR) to take his place at Government House (as Rashtrapati Bhavan was known back then).</span></p><div class="ie-story-you-may-like-control" id="taboola-mid-article-personalisation"></div><div class="ie-story-you-may-like-treatment" id="ie-render-top-widget-articles"></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-history/rajagopalachari-statue-politics-anti-hindi-temples-bjp-10549267/">Proponent of temple entry, critic of Hindi policy: Story of C. Rajagopalachari</a></span></div>
+<p><span style="font-weight: 400">Although Rajaji’s well-known conservative views were opposed to Nehru’s, he shared the latter’s disdain for the communal sentiments within the Congress’ right-wing faction. In his three-volume biography of Nehru, the historian Sarvepalli Gopal wrote: “Rajagopalachari… got on well with Nehru. They shared a common viewpoint, in contrast to Patel, on the need to deal gently with the minorities; and this support was helpful because Patel represented the viewpoint of a large majority of Congressmen.”</span></p>
+<h2><b>Why Nehru preferred Rajaji over Rajendra Prasad</b></h2>
+<p><span style="font-weight: 400">By June 1949, with months to go before India would adopt its new Constitution and complete its transition from an independent dominion within the British Commonwealth to a sovereign democratic Republic, the question of who would become the first-ever President arose. Nehru, having developed a close relationship with Rajaji, preferred him to continue as President once the Republic took effect. When he initially expressed this to Patel, the latter didn’t object. But the historian Rajmohan Gandhi, in </span><i><span style="font-weight: 400">Patel: A Life</span></i><span style="font-weight: 400">, wrote that although Patel was “more than willing” to see Rajaji continue, he changed his mind for two reasons.</span></p>
+<p><span style="font-weight: 400">“One was the party’s desire to make Prasad the President… Moreover, even if Prasad lacked C.R.’s effervescence, he was as able as his South Indian colleague and had chaired the Assembly with dignified wisdom,” he wrote.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<span class="custom-caption"><img alt="Rajendra Prasad Sardar Patel" class="lazyloading size-medium wp-image-10989178" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/ex-patel-prasad.jpg?resize=600,338" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/ex-patel-prasad.jpg 1600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-patel-prasad.jpg?resize=450,253 450w, https://indianexpress.com/wp-content/uploads/2026/12/ex-patel-prasad.jpg?resize=600,338 600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-patel-prasad.jpg?resize=768,432 768w, https://indianexpress.com/wp-content/uploads/2026/12/ex-patel-prasad.jpg?resize=720,405 720w, https://indianexpress.com/wp-content/uploads/2026/12/ex-patel-prasad.jpg?resize=1536,864 1536w, https://indianexpress.com/wp-content/uploads/2026/12/ex-patel-prasad.jpg?resize=150,83 150w" height="900" sizes="(max-width: 1600px) 100vw, 1600px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="1600"/> Rajendra Prasad with Sardar Vallabhbhai Patel. Photo: Express Archive</span>
+<p><span style="font-weight: 400">Patel also didn’t mind the fact that the party’s preference matched his, as both he and Prasad were socially conservative and “thought as one on most matters”, according to Rajmohan Gandhi. Sarvepalli Gopal, on the other hand, was far more scathing in his assessment of Prasad, calling him “a loyal party man but of inferior intellectual quality and with a social outlook which belonged to the eighteenth century”.</span></p>
+<p><span style="font-weight: 400">In the meantime, rumours of a possible presidential contest were already buzzing, with a report in the tabloid </span><i><span style="font-weight: 400">Blitz</span></i><span style="font-weight: 400"> suggesting that the members of the Constituent Assembly were divided into two groups, each canvassing in favour of two contestants (Rajaji and Prasad), and that both Nehru and Patel had expressed support for one of them.</span></p>
+<p><span style="font-weight: 400">In a letter to Patel dated June 11, 1949 (</span><i><span style="font-weight: 400">Select Correspondence of Sardar Patel: 1945-50, Vol. 2</span></i><span style="font-weight: 400">), Prasad wrote that the rumours had been brought to his notice by fellow Congress leader Satya Narayan Sinha only recently and that “it is a most sorry business that people should indulge in this kind of propaganda”. In a press statement, Prasad said: “There is no foundation for this. I deprecate discussion of individuals in connection with such a high post. There is and there can be no question of any rivalry between Rajaji and myself for any post or honour.”</span></p>
+<p><b>Race to Rashtrapati Bhavan</b></p>
+<p><span style="font-weight: 400">Come September, Nehru was made aware of Prasad’s edge over Rajaji as far as popular sentiment in the Congress party was concerned. At this point, Nehru wrote to Prasad in a letter dated September 10, 1949 (courtesy of The Nehru Archive), effectively asking him to pull himself out of the race and put forward Rajaji’s name for “unanimous election”.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p><span style="font-weight: 400">“I have discussed this matter with Vallabhbhai and we felt that the safest and best course from a number of points of view was to allow present arrangements to continue, </span><i><span style="font-weight: 400">mutatis mutandis</span></i><span style="font-weight: 400">. That is that Rajaji might continue as President. That would involve the least change and the State machine would continue functioning as before. Of course you would be a very welcome choice as President but that would involve a change and consequent rearrangements,” Nehru wrote.</span></p>
+<p><span style="font-weight: 400">Prasad’s response dated September 11, 1949, was telling: according to Rajmohan Gandhi, he “had other ideas and refused to yield except on terms acutely embarrassing to Nehru”. “I am required to accept and act upon a decision which has been taken without even the courtesy of consultation, although it concerned me intimately. I am deprived of the chance of flattering myself with the thought that I have not been judged by you and rejected,” Prasad wrote. He added that he would resign from the Assembly “and make myself free to carry out the decision that which you have taken”, asking to be excused for the feeling that he “deserved a more decent exit”.</span></p>
+<span class="custom-caption"><img alt="Rajendra Prasad Jawaharlal Nehru" class="lazyloading size-medium wp-image-10989179" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/ex-nehru-prasad-nehru-archive.jpg?resize=600,338" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-prasad-nehru-archive.jpg 1600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-prasad-nehru-archive.jpg?resize=450,253 450w, https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-prasad-nehru-archive.jpg?resize=600,338 600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-prasad-nehru-archive.jpg?resize=768,432 768w, https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-prasad-nehru-archive.jpg?resize=720,405 720w, https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-prasad-nehru-archive.jpg?resize=1536,864 1536w, https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-prasad-nehru-archive.jpg?resize=150,83 150w" height="900" sizes="(max-width: 1600px) 100vw, 1600px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="1600"/> Rajendra Prasad with Jawaharlal Nehru on January 27, 1950. Photo: The Nehru Archive</span>
+<p><span style="font-weight: 400">The tone of Prasad’s letter forced Nehru to backtrack, with the latter conceding that he had written entirely at his own instance “without any reference to Vallabhbhai or consultation with him”. “There is no question of Vallabhbhai or me trying to place before you some kind of an accomplished fact. I am sure Vallabhbhai had and has no such intention and certainly I did not have it… I am deeply sorry that I should have hurt you in any way or made you feel that I have been lacking in respect or consideration for you,” Nehru wrote back the same day.</span></p>
+<p><span style="font-weight: 400">According to Rajmohan Gandhi, both Prasad and Nehru turned at this point to Patel. “That he had been taken for granted gave Vallabhbhai a motive for scoring a point against Jawaharlal, and Nehru’s slip, Prasad’s stand and the party’s sentiment combined to give him the opportunity,” Rajmohan Gandhi wrote.</span></p>
+<p><b>Nehru gets a reality check</b></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p><span style="font-weight: 400">By the end of September, as Nehru pressed for a party meeting to nominate Rajaji as the presidential candidate, a rude shock awaited the Prime Minister. At a meeting on October 5, Nehru’s proposition encountered vociferous interruptions throughout his speech. When he turned to Patel for support, the latter refused to offer it — though Patel, in his speech, admonished his party members for their inappropriate manner and assured them that Nehru would not disregard their views while deciding upon the presidential nominee.</span></p>
+<p><span style="font-weight: 400">Nehru, who was to embark on a five-week tour of the UK and the US the following day, wrote to Patel the same night, indicating his willingness to resign upon his return, as he felt his leadership of the party had been rejected. Patel, however, asked him to dismiss the thought and proceed on his trip as though nothing had happened.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">More in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-history/nehru-patel-first-pm-congress-10414706/">How Nehru, not Patel, became India’s first PM</a></span></div>
+<p><span style="font-weight: 400">Upon his return, Nehru tried to again secure Prasad’s withdrawal. He first offered Prasad the chairmanship of the new Planning Commission and, when Prasad didn’t relent, the position of Congress party president.</span></p>
+<p><span style="font-weight: 400">Rajmohan Gandhi recounted that at this point, Patel was concerned that Prasad might give in, telling Congress leader (and later Madhya Pradesh chief minister) D P Mishra: “<em>Agar dulha paalki chhod kar bhaag naa jaaye to shaadi nakki</em>.” (“Provided the bridegroom does not desert the palanquin, the marriage is assured.”) But the “marriage” did happen after Prasad rejected Nehru’s offers, saying that his friends would allege “betrayal” if he withdrew. Upon this, Nehru conceded defeat and let Rajaji proceed towards retirement.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p><span style="font-weight: 400">But the whole episode was just one of many instances of one-upmanship between Nehru and Patel, who otherwise had immense respect for each other and consistently found ways to work in tandem until Patel’s death in December 1950. As Rajmohan Gandhi wrote: “Nehru had been helped to see that his wish was not law, and that contented Patel. A break with Jawaharlal was not on his agenda.”</span></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_10989177"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/abhinav-chakraborty/">
+<figure>
+<img alt="Abhinav Chakraborty" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2026/02/Untitled-design-2-1.jpg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/abhinav-chakraborty/"><span></span>Abhinav Chakraborty</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="10517613"></div><div class="follow_author_title" data-id="Abhinav Chakraborty"></div><div class="follow_author_slug" data-id="abhinav-chakraborty"></div></div></div></span>
+<div class="author-social">
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Abhinav Chakraborty is a journalist with a keen interest in politics, world affairs, features, and l...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/abhinav-chakraborty/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December third, twenty twenty-six, at five minutes past nine in the morning."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-history/" href="https://indianexpress.com/about/explained-history/">Explained History</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-history/rajendra-prasad-first-president-nehru-patel-rajaji-congress-10989177/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-04 11:33 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

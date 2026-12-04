@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>How delimitation changed electoral representation in Assam, Jammu and Kashmir | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>How delimitation changed electoral representation in Assam, Jammu and Kashmir</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-04</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/JK-voting.jpg?w=1024" alt="How delimitation changed electoral representation in Assam, Jammu and Kashmir">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="delimitation assam jammu kashmir" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/JK-voting.jpg?w=1024" width="650"/><span class="ie-custom-caption">Voters queue up at a polling station in Jammu and Kashmir during the 2024 Lok Sabha elections, the first parliamentary election held after the 2022 delimitation exercise. (Express photo by Shuaib Masoodi)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="10989367" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/10989367\/en\/audio-v1-24ac2f1c.m4a","aac":"https:\/\/audio.indianexpress.com\/10989367\/en\/audio-v1-24ac2f1c.aac","mp3":"https:\/\/audio.indianexpress.com\/10989367\/en\/audio-v1-24ac2f1c.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/10989367/en/audio-v1-24ac2f1c.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="10989367" id="translation-audio-10989367" preload="metadata">
+<source src="https://audio.indianexpress.com/10989367/en/audio-v1-24ac2f1c.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/10989367/en/audio-v1-24ac2f1c.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/10989367/en/audio-v1-24ac2f1c.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-10989367">
+<div id="translation-content-body-10989367">
+<p>The Rajya Sabha is expected to <a href="https://indianexpress.com/article/india/delimitation-linked-bills-in-rajya-sabha-today-what-next-10989129/"><strong>vote on Thursday</strong></a> (December 3) on the three-Bill package aimed at implementing 33% reservation for women by 2029 through a delimitation exercise.</p>
+<p>The Lok Sabha on Tuesday passed the Constitution (132nd Amendment) Bill, the key legislation in the package, with 363 MPs voting in favour and 166 against. The proposed changes provide for a 50% increase in the number of seats in the Lok Sabha and state Assemblies, with their constitutional ceilings raised to 850 and 650, respectively.</p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>The prospect of a nationwide delimitation exercise has brought into focus two such exercises undertaken in recent years: in Jammu and Kashmir in 2022 and Assam in 2023. Both saw significant changes in electoral representation and triggered allegations of gerrymandering (the deliberate manipulation of electoral boundaries for political advantage) from Opposition parties. Congress leaders have cited these precedents in the debate over nationwide delimitation.</p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>Why were these exercises undertaken, what changed, and what were their political implications? We explain.</p><div class="ie-story-you-may-like-control" id="taboola-mid-article-personalisation"></div><div class="ie-story-you-may-like-treatment" id="ie-render-top-widget-articles"></div>
+<h2>Why was delimitation carried out in Jammu and Kashmir?</h2>
+<p>The Jammu and Kashmir Reorganisation Act, 2019, which followed the revocation of J&amp;K’s special status under Article 370, increased the strength of the J&amp;K Assembly.</p>
+<p>The erstwhile J&amp;K state had 111 seats, including 46 in Kashmir, 37 in Jammu, four in Ladakh and 24 reserved for constituencies in Pakistan-occupied Kashmir (PoK), which remained unfilled.</p>
+<p>Following Ladakh’s separation into a Union Territory, the Act increased J&amp;K’s Assembly strength from 107 to 114, including 90 elected seats and the 24 reserved for PoK.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p>The decision to undertake delimitation in J&amp;K ahead of the rest of the country was contentious. In 2002, the then J&amp;K government introduced a freeze on delimitation until 2026, in line with the nationwide freeze. The last exercise had been conducted in 1995.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-politics/a-bigger-lok-sabha-what-will-need-to-change-in-parliaments-functioning-10988812/">A bigger Lok Sabha: What will need to change in Parliament’s functioning?</a></span></div>
+<p>While both the J&amp;K High Court and the Supreme Court had upheld the freeze, the Centre maintained that the 2019 Act necessitated a fresh delimitation exercise.</p>
+<p>The Delimitation Commission, headed by retired Supreme Court judge Ranjana Prakash Desai, was formed on March 6, 2020. The Commission undertook the exercise based on the 2011 Census and issued its final order in May 2022.</p>
+<p><strong>What changes did the Commission make?</strong></p>
+<p><span style="color: #800000"><strong>ASSEMBLY:</strong> </span>The Commission increased the number of elected Assembly seats by seven, adding six in Jammu (taking its tally to 43) and one in Kashmir (47). It also redrew the boundaries of several existing constituencies and reserved nine seats for Scheduled Tribes (STs) and seven for Scheduled Castes (SCs). The ST reservation was a first for J&amp;K’s Assembly.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p><span style="color: #800000"><strong>LOK SABHA:</strong></span> The Commission redrew the boundaries of Anantnag and Jammu Lok Sabha constituencies. Parts of Jammu’s Pir Panjal region, including areas in Poonch and Rajouri districts, were incorporated into the newly constituted Anantnag-Rajouri parliamentary constituency. The Budgam Assembly segment was transferred from Srinagar to Baramulla.</p>
+<p><span style="color: #800000"><strong>KASHMIRI PANDITS:</strong></span> The Commission recommended at least two representatives from the community of Kashmiri migrants (Kashmiri Hindus) in the Legislative Assembly. It also recommended that the Centre consider providing representation to displaced persons from PoK.</p>
+<p><strong>How did these changes affect the region’s electoral outcomes?</strong></p>
+<p>Jammu, which accounted for approximately 44% of J&amp;K’s population (excluding Ladakh) as per the 2011 Census, saw its share of elected Assembly seats increase from 44.6% to 47.8%. Kashmir, with approximately 56% of the population, saw its share decline from 55.4% to 52.2%.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p>Apart from the redistribution of Assembly seats, the redrawing of constituency boundaries also raised concerns over gerrymandering. Political parties alleged that the restructuring of the Anantnag constituency to include parts of Poonch and Rajouri was an attempt to diminish the political representation of ethnic Kashmiri-speaking Muslims.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-politics/what-next-for-delimitation-bills-before-womens-seats-are-created-10988781/">What next for delimitation Bills: The road before women’s seats are actually created</a></span></div>
+<p>The increase in Jammu’s representation was politically significant given the BJP’s electoral base in the region. In the 2024 Assembly election, the BJP won 29 of Jammu’s 43 seats, while the National Conference emerged as the single largest party overall, winning 42 of the 90 seats.</p>
+<h2>Why was delimitation carried out in Assam?</h2>
+<p>Before the 2023 exercise, the last delimitation of constituencies in Assam had been undertaken in 1976, based on the 1971 Census.</p>
+<p>During the nationwide delimitation exercise between 2002 and 2008, the Centre deferred the exercise in Assam, Arunachal Pradesh, Manipur and Nagaland, citing security and law and order concerns. Political parties in Assam had also opposed the exercise pending the completion of the National Register of Citizens (NRC).</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p>In February 2020, the President rescinded the order deferring delimitation, citing an improvement in the security situation.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-law/what-is-parliamentary-whip-three-line-whip-anti-defection-law-explained-10988310/">Delimitation voting: What happens when a party’s whip is defied?</a></span></div>
+<p>In December 2022, the Election Commission (EC) announced that it would undertake the delimitation of constituencies in Assam under Section 8A of the Representation of the People Act, 1950.</p>
+<p>Unlike in J&amp;K, the exercise was based on the 2001 Census. Opposition parties questioned the use of older population data and the decision to proceed with delimitation while the issue of the NRC remained unresolved.</p>
+<p>The EC issued its final delimitation order on August 11, 2023.</p>
+<p><strong>What changes did the exercise bring about in Assam?</strong></p>
+<p><span style="color: #800000"><strong>ASSEMBLY:</strong></span> Unlike in J&amp;K, the total number of Assembly seats remained unchanged at 126. However, the number of constituencies reserved for STs increased from 16 to 19, and those reserved for SCs from eight to nine. The exercise also increased representation in tribal areas, including the Bodoland Territorial Region and West Karbi Anglong.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p><span style="color: #800000"><strong>LOK SABHA:</strong> </span>The number of parliamentary constituencies remained unchanged at 14, but several constituencies were substantially altered.</p>
+<p>Several areas with predominantly Muslim populations in western Assam’s Barpeta constituency were incorporated into Dhubri. Ahead of the 2024 Lok Sabha election, Dhubri had 26.43 lakh voters, more than 85% of whom were Bengali-speaking Muslims. In Barpeta, meanwhile, the proportion of Muslim voters was estimated to have declined from around 50% to 30-35%.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-politics/delimitation-bill-2026-gerrymandering-meaning-examples-india-us-elections-10982122/">What is gerrymandering, and how can it tilt elections in a party’s favour?</a></span></div>
+<p>The erstwhile Kaliabor constituency, which Congress leader Gaurav Gogoi had represented since 2014, was also substantially reconfigured and renamed Kaziranga.</p>
+<p>The BJP welcomed the exercise, with Chief Minister <a class="" href="https://indianexpress.com/about/himanta-biswa-sarma/" rel="noamphtml">Himanta Biswa Sarma</a> saying it safeguarded the political interests of Assam’s indigenous communities. Opposition parties, including the Congress and the All India United Democratic Front (AIUDF), alleged that the redrawing of constituencies was aimed at diminishing the electoral influence of Bengali-origin Muslim voters.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_6_300X250"></div></div>
+<h2><strong>What were Assam’s electoral outcomes after delimitation?</strong></h2>
+<p>In the 2024 Lok Sabha election, the BJP won the newly constituted Kaziranga seat, while Gogoi, who moved from Kaliabor to contest from Jorhat, also won.</p>
+<p>Ahead of the 2026 Assembly election, <a href="https://indianexpress.com/article/political-pulse/decode-politics-delimitation-storm-2023-exercise-assam-elections-10642439/"><strong>political parties in Assam claimed</strong></a> that the number of Assembly constituencies where minority voters played a decisive role had declined from around 35 to 23 following delimitation.</p>
+<p>The concentration of minority voters in fewer constituencies, as seen in Dhubri, was central to the allegations of gerrymandering. One technique of gerrymandering, called ‘packing’, involves concentrating a group of voters in a handful of constituencies to limit their electoral influence elsewhere.</p>
+<p>The number of constituencies in Central and Lower Assam declined from 49 to 44, and in the Barak Valley from 15 to 13. These regions accounted for much of the Opposition’s tally in 2021. Conversely, representation increased in Upper and North Assam, where the BJP enjoys considerable electoral support, as well as in the tribal-majority hill districts and the Bodoland region.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_7_300X250"></div></div>
+<div id="ai-infographic-editor-content-1">
+<div class="ie-newsletter-widget">
+<div class="ie-newsletter-widget__icon">
+
+</div>
+<div class="ie-newsletter-widget__body">
+<div class="ie-newsletter-widget__label">Newsletter</div>
+<p class="ie-newsletter-widget__text">Follow our daily newsletter so you never miss anything important. On Wednesday, we answer readers' questions.</p>
+</div>
+<a class="" href="https://indianexpress.com/newsletters/explained/" rel="noopener" target="_blank">Subscribe</a>
+</div></div>
+<p>In the first Assembly election held after delimitation, the BJP-led National Democratic Alliance (NDA) won 102 of the 126 seats in May 2026. The BJP alone won 82 seats, while the Congress won 19. The AIUDF, which had won 16 seats in 2021, was reduced to two.</p>
+<p>While several factors contributed to the NDA’s victory, the exercise had changed the electoral weight of regions where the respective parties traditionally enjoyed support.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_10989367"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December third, twenty twenty-six, at thirty-five minutes past eleven in the morning."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/delimitation/" href="https://indianexpress.com/about/delimitation/">delimitation</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-politics/" href="https://indianexpress.com/about/explained-politics/">Explained Politics</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-politics/assam-jammu-kashmir-delimitation-gerrymandering-electoral-impact-10989367/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-04 11:33 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>
