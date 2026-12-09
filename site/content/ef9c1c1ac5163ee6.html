@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Does Israel have a new Prime Minister? What Eisenkot’s latest emergency government proposal means | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Does Israel have a new Prime Minister? What Eisenkot’s latest emergency government proposal means</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-09</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/Untitled-Design-5.png?w=1024" alt="Does Israel have a new Prime Minister? What Eisenkot’s latest emergency government proposal means">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Despite Netanyahu (right)and his bloc winning more seats than Eisenkot (left) in Israeli elections. Yashar's chances of building a coalition were deemed higher (Wikimedia Commons)" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/Untitled-Design-5.png?w=1024" width="650"/><span class="ie-custom-caption">Despite Netanyahu (right) and his bloc winning more seats than Eisenkot (left) in Israeli elections, Yashar's chances of building a coalition were deemed higher. (Wikimedia Commons)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="10994720" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-audio tts-hindi-treatment" style="display:none;">
+<div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+</div>
+<div class="tts-hindi-control"></div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/10994720\/en\/audio-v1-e5b87272.m4a","aac":"https:\/\/audio.indianexpress.com\/10994720\/en\/audio-v1-e5b87272.aac","mp3":"https:\/\/audio.indianexpress.com\/10994720\/en\/audio-v1-e5b87272.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/10994720/en/audio-v1-e5b87272.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/10994720\/hi\/audio-v1-f8f2094e.m4a","aac":"https:\/\/audio.indianexpress.com\/10994720\/hi\/audio-v1-f8f2094e.aac","mp3":"https:\/\/audio.indianexpress.com\/10994720\/hi\/audio-v1-f8f2094e.mp3"}' data-hindi-url="https://audio.indianexpress.com/10994720/hi/audio-v1-f8f2094e.m4a" data-is-premium="0" data-post-id="10994720" id="translation-audio-10994720" preload="metadata">
+<source src="https://audio.indianexpress.com/10994720/en/audio-v1-e5b87272.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/10994720/en/audio-v1-e5b87272.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/10994720/en/audio-v1-e5b87272.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-10994720">
+<div id="translation-content-body-10994720">
+<p><span style="font-weight: 400">After Israel’s October legislative elections — the country’s first since 2023 — it seemed uncertain whether Prime Minister Benjamin Netanyahu would be ousted from power. </span></p>
+<p><span style="font-weight: 400">Netanyahu’s coalition bloc is only eight seats shy of an outright majority of 61 in the Knesset, the Israeli Parliament. Israeli President Issac Herzog designated Gadi Eisenkot, Leader of the opposition Yashar party, with forming the new government based on the expectation that he would secure the required support, but there remained a mathematical impasse. E</span><span style="font-weight: 400">ven with the deadline to propose a government being set for Sunday (December 6), Eisenkot had not yet reconvened with President Herzog. </span></p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p><span style="font-weight: 400">Shortly before midnight on December 6, however, Eisenkot informed Herzog that he was ready to form a new government. </span><span style="font-weight: 400">In a video statement, Eisenkot announced what he termed an “emergency government” for Israel. What changed to break the deadlock, how was Eisenkot given the mandate by the President to form the government, and what does that mean going ahead? We explain.</span></p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<h2><strong>First, is Eisenkot now the new Israeli PM?</strong></h2>
+<p>Eisenkot has not been officially sworn into office.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<p>Under Israel’s Basic Law, the President being informed of a coalition being formed only allows Eisenkot to be conferred as a designate. Netanyahu remains in office until Eisenkot formally notifies the composition of his proposed government to the Knesset. He must also win a floor vote of confidence.</p>
+<p>The Knesset Speaker, currently Matan Kahana, must formally notify the plenum of the coalition deals. Parliament then has seven days to hold the confidence vote — making Sunday, December 13, the deadline in this case.</p>
+<p>Coalition agreements must also be submitted to the Knesset at least 24 hours before the swearing-in. Only after surviving that confidence vote is the new government immediately sworn in, making Eisenkot the new PM.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<h2><strong>So, who is Gadi Eisenkot?</strong></h2>
+<p>Eisenkot, 66, is a former defence forces Chief of Staff and first entered the Knesset back in 2022. He then founded his own center-right party, known as Yashar.</p>
+<p>Eisenkot had previously joined Netanyahu’s war cabinet in 2023 but resigned less than a year later in June 2024. He has also criticised <a class="" href="https://indianexpress.com/about/benjamin-netanyahu/" rel="noamphtml">Benjamin Netanyahu</a> for letting his wartime strategy be influenced by factors like his personal political survival rather than military logic in the past.</p>
+<p>If sworn in, Eisenkot shall become the 15th PM of Israel.</p>
+<p><strong>How did he get the numbers needed?</strong></p>
+<p>Under Israel’s system, voters choose national party lists based on proportional representation. No single party has, in fact, ever won an outright majority of 61 seats.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>After the elections, Herzog chose to give Eisenkot the mandate to form the next government because Israeli law lets the President elect a candidate based on his consultations with the parties elected. Reportedly, in this case, Netanyahu’s bloc was ruled out for a coalition by the remaining parties, leading to Eisenkot getting a shot.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-global/israel-election-2026-arab-voters-parties-knesset-10937896/">As Israel’s exit polls point to tight finish, can Arab parties become kingmakers?</a></span></div>
+<p>For Eisenkot, the path appeared less than stable earlier last week. Former Prime Minister Naftali Bennett declared that his Together party would vote against a minority government that would be reliant on Arab-led parties. Eisenkot’s Yashar party, however, inducted six lawmakers from Together in their faction as new members, which saw them go from 21 to 27 seats.</p>
+<p>Combined with the center-left Democrats (8 seats) and Avigdor Lieberman’s right-wing Yisrael Beiteinu (7 seats), Eisenkot secured roughly 46 to 47 confirmed “yes” votes.</p>
+<p>To pass a confidence vote without 61 formal coalition members, Eisenkot is relying on Article 25 of Israel’s Basic Law: Decisions in the Knesset pass by a simple majority of votes, minus abstentions.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p>Two Palestinian-Israeli factions — Ra’am (8 seats) and the Joint List (11 seats) — hold 19 seats combined. While both parties are out of the formal cabinet, their position is not favourable towards Netanyahu. Should they abstain or vote in favor from outside the coalition, Eisenkot can clear the floor vote.</p>
+<h3><strong>What does this mean?</strong></h3>
+<p>If sworn in, an Eisenkot cabinet removes Netanyahu’s right-wing bloc from power. They are also likely to replace ultranationalist figures’ influence while ending years of polarisation over Netanyahu’s judicial overhaul plans.</p>
+<p>On regional security and diplomacy, Eisenkot has signaled a more pragmatic posture designed to repair ties with Washington and Arab partners. He has endorsed US President <a class="" href="https://indianexpress.com/about/donald-trump/" rel="noamphtml">Donald Trump</a>’s 20-point diplomatic framework for postwar Gaza and pledged to crack down on West Bank settler violence, though he stops short of endorsing a Palestinian state.</p>
+<p>On Iran, Eisenkot accused Netanyahu in his Sunday video statement of pushing for renewed military escalation to stay in power, stating he sees no imminent need to restart joint attacks. Domestically, however, the new coalition is an ideological patchwork united primarily by opposition to Netanyahu and his tenure.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_10994720"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December seventh, twenty twenty-six, at zero minutes past twelve in the afternoon."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-global/" href="https://indianexpress.com/about/explained-global/">Explained Global</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-global/eisenkot-is-he-the-new-israel-prime-minister-and-emergency-government-10994720/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-09 10:49 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>
