@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Supreme Court’s Bilkis Bano ruling: What rights does a victim have in a criminal trial? | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Supreme Court’s Bilkis Bano ruling: What rights does a victim have in a criminal trial?</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-10</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/11/bilkis.jpg?w=1024" alt="Supreme Court’s Bilkis Bano ruling: What rights does a victim have in a criminal trial?">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Bilkis Bano" decoding="async" height="366" src="https://images.indianexpress.com/2026/11/bilkis.jpg?w=1024" width="650"/><span class="ie-custom-caption">Bilkis Bano in New Delhi in 2019. (Anil Sharma/File)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="10996517" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/10996517\/en\/audio-v1-dcca8a6f.m4a","aac":"https:\/\/audio.indianexpress.com\/10996517\/en\/audio-v1-dcca8a6f.aac","mp3":"https:\/\/audio.indianexpress.com\/10996517\/en\/audio-v1-dcca8a6f.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/10996517/en/audio-v1-dcca8a6f.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="10996517" id="translation-audio-10996517" preload="metadata">
+<source src="https://audio.indianexpress.com/10996517/en/audio-v1-dcca8a6f.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/10996517/en/audio-v1-dcca8a6f.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/10996517/en/audio-v1-dcca8a6f.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-10996517">
+<div id="translation-content-body-10996517">
+<p>The Supreme Court on Monday (December 7) allowed Bilkis Bano <a href="https://indianexpress.com/article/legal-news/supreme-court-allows-bilkis-bano-plea-appeals-2-convicts-gujarat-riots-case-10994848/" rel="noopener" target="_blank"><strong>to be made a party and heard</strong></a> in the appeals filed by two men — who are among the 11 convicted for gang raping her and murdering seven of her family members, including her three-year-old daughter, during the 2002 Gujarat riots.</p>
+<p>The court had on October 28 granted the two bail, while suspending their sentence. Bano had not been heard during the proceedings.</p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>Here’s how Indian law and courts have recognised a victim’s right to participate in criminal proceedings — and why the Supreme Court allowed Bano to be heard.</p> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p><b>What are the rights of a victim in a criminal trial?</b></p><div class="ie-premium-content-block paywall container-wall-exclusive"><div class="" id="taboola-mid-article-personalisation"></div>
+<p><span style="font-weight: 400">Under India’s criminal justice system, a trial in court is between the State and the accused — and not between the victim and the accused. This is because a crime is considered to be against society as a whole, with the State machinery fighting on behalf of the victim. </span></p>
+<p><span style="font-weight: 400">This does not mean that the victim is absent from the picture. Apart from being a part of the evidence of the case — either as a witness, or through other documentary and circumstantial evidence — the victim can also intervene in the case.</span></p>
+<p><span style="font-weight: 400">In trial courts, victims are usually formally permitted, as interveners, to assist the public prosecutor, who represents the State. They can file written submissions, help the prosecutor in presenting facts and file applications to direct investigating agencies to bring certain evidence before court if there are omissions. A victim can also file an intervention to oppose bail or anticipatory bail pleas or seek cancellation of bail citing violations.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<div id="ai-infographic-editor-content-1"><div class="infographic-bilkis ig-d">
+<div class="infogenie_XXX_start"> </div>
+<div class="timeline__header">
+<div class="timeline__kicker">Supreme Court</div>
+<div class="timeline__title">Bilkis Bano case: How it got back to the Supreme Court</div>
+<div class="timeline__daterange">2002 — December 7, 2026</div>
+</div>
+<div class="timeline__stats" style="--ig-n: 3;">
+<div class="timeline__stat">
+<div class="timeline__stat-num">11</div>
+<div class="timeline__stat-label">Men convicted</div>
+</div>
+<div class="timeline__stat">
+<div class="timeline__stat-num">7</div>
+<div class="timeline__stat-label">Family members killed</div>
+</div>
+<div class="timeline__stat">
+<div class="timeline__stat-num">2</div>
+<div class="timeline__stat-label">Sentences suspended</div>
+</div>
+</div>
+<div class="timeline__body">
+<div class="timeline__item">
+<div aria-label="Critical event" class="timeline__dot timeline__dot--critical" role="img"> </div>
+<div class="timeline__content">
+<div class="timeline__date">2002</div>
+<div class="timeline__card timeline__card--highlight"><strong>Gujarat riots.</strong> Bilkis Bano, then 21 and five months pregnant, is gang raped. Seven members of her family, including her three-year-old daughter, are killed.</div>
+</div>
+</div>
+<div class="timeline__item">
+<div aria-label="Milestone event" class="timeline__dot timeline__dot--milestone" role="img"> </div>
+<div class="timeline__content">
+<div class="timeline__date">2017</div>
+<div class="timeline__card timeline__card--milestone"><strong>Conviction upheld.</strong> The Bombay High Court upholds the trial court's order. Eleven men are convicted of murder, rape and rioting and sentenced to rigorous imprisonment for life.</div>
+</div>
+</div>
+<div class="timeline__item">
+<div aria-label="Past event" class="timeline__dot timeline__dot--past" role="img"> </div>
+<div class="timeline__content">
+<div class="timeline__date">August 2022</div>
+<div class="timeline__card"><strong>Convicts released.</strong> The Gujarat government frees all 11 under its remission and premature release policy.</div>
+</div>
+</div>
+<div class="timeline__item">
+<div aria-label="Milestone event" class="timeline__dot timeline__dot--milestone" role="img"> </div>
+<div class="timeline__content">
+<div class="timeline__date">January 2024</div>
+<div class="timeline__card timeline__card--milestone"><strong>Remission quashed.</strong> The Supreme Court holds that because the trial was held in Mumbai, the Maharashtra government, not Gujarat, had the power to grant remission.</div>
+</div>
+</div>
+<div class="timeline__item">
+<div aria-label="Past event" class="timeline__dot timeline__dot--past" role="img"> </div>
+<div class="timeline__content">
+<div class="timeline__date">October 28, 2026</div>
+<div class="timeline__card"><strong>Sentences suspended.</strong> A bench of Justices MM Sundresh and Prasanna B Varale suspends the life sentences of two of the convicts, Bipinchand Kanaiyalal Joshi and Pradip Ramanlal Modhiya, noting they had been incarcerated for more than 17 years. Bano says she was not made a respondent in the appeals and was given no notice.</div>
+</div>
+</div>
+<div class="timeline__item">
+<div aria-label="Past event" class="timeline__dot timeline__dot--past" role="img"> </div>
+<div class="timeline__content">
+<div class="timeline__date">November 21</div>
+<div class="timeline__card"><strong>Convicts' counsel responds.</strong> He says the matter was listed on ten occasions over more than a year before bail was granted, and denies that any fact was suppressed.</div>
+</div>
+</div>
+<div class="timeline__item">
+<div aria-label="Latest event" class="timeline__dot timeline__dot--live" role="img"> </div>
+<div class="timeline__content">
+<div class="timeline__date">December 7 — Latest</div>
+<div class="timeline__card"><strong>Court agrees to hear Bano.</strong> A bench of Justices Sundresh and N Kotiswar Singh allows her application. “Everyone has the right to be heard,” Justice Sundresh says. The convicts' counsel does not object to her being heard, but objects to certain allegations and says she did not disclose an earlier High Court order declining her intervention. The bench says it will not go into this now and both sides can be heard later.</div>
+</div>
+</div>
+</div>
+<div class="timeline__whatsnext">
+<div class="timeline__whatsnext-label">What we don’t know</div>
+<div class="timeline__whatsnext-item">
+<div class="timeline__arrow">→</div>
+<div class="timeline__whatsnext-text">When the Supreme Court will next hear the matter</div>
+</div>
+<div class="timeline__whatsnext-item">
+<div class="timeline__arrow">→</div>
+<div class="timeline__whatsnext-text">When bail was granted to the two convicts</div>
+</div>
+</div>
+<div class="infographic__source">Sources: The Indian Express</div>
+<div class="infographic__branding"><a class="" href="https://indianexpress.com/infogenie">Express InfoGenIE</a></div>
+<div class="infogenie_XXX_end"> </div>
+</div></div>
+<p><span style="font-weight: 400">Certain special laws — for instance the Protection of Children from Sexual Offences Act or the Scheduled Castes and Scheduled Tribes (Prevention of Atrocities) Act — also specify rights of victims. </span></p>
+<p><span style="font-weight: 400">The POCSO Act entitles the family or guardian of a child to assistance from legal counsel of their choice.</span></p>
+<p><span style="font-weight: 400">The SC/ST Act gives a victim or their dependent the right to reasonable, accurate and timely notice of court proceedings — including bail, discharge, parole, release and conviction. It also gives them the right to apply to the special court to summon parties for production of any document or witness. </span></p>
+<p><span style="font-weight: 400">In cases of appeals, Section 413 of the Bharatiya Nagarik Suraksha Sanhita (which replaced the Code of Criminal Procedure, or CrPC) states that a victim has a right to prefer an appeal against trial court orders acquitting the accused, convicting them of a lesser offence, or imposing inadequate compensation.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<h2><b>What have courts said on victim’s rights?</b></h2>
+<p><span style="font-weight: 400">In the 2018 case </span><i><span style="font-weight: 400">Mallikarjun Godagali vs State of Karnataka</span></i><span style="font-weight: 400">, the Supreme Court said there was a need to give adequate representation to victims in criminal proceedings, affirming the right of a victim to file an appeal against an order of acquittal.</span></p>
+<p><span style="font-weight: 400">One of the most significant recent judgments on this issue was </span><i><span style="font-weight: 400">Jagjeet Singh vs Ashish Mishra</span></i><span style="font-weight: 400">, delivered by the Supreme Court in 2022 in the Lakhimpur Kheri violence case. </span></p>
+<p><span style="font-weight: 400">The case arose after Ashish Mishra, son of then Union Minister of State Ajay Mishra Teni, allegedly ran over five people with his SUV during a farm law protest in Uttar Pradesh’s Lakhimpur Kheri district in October 2021.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-law/bilkis-bano-case-two-convicts-bail-remission-explained-10966587/">Convicted of gangraping pregnant Bilkis Bano, killing family: Why bail now?</a></span></div>
+<p><span style="font-weight: 400">The court, while hearing an appeal filed by victims against the bail granted to Ashish Mishra, said that while victims had initially been mute spectators in the adjudicatory process, their participation had evolved over time, citing the landmark 1985 UN declaration on the definitions and rights of a victim.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p><span style="font-weight: 400">In India, the court said that a Committee on the Reforms of Criminal Justice System in its report in 2003 recommended rights for the victim or their legal representative “to be impleaded as a party in every criminal proceeding where the charges punishable with seven years’ imprisonment or more”. </span></p>
+<p><span style="font-weight: 400">The 268th Law Commission Report, 2017, also specifically states that concerns of a victim, including the impact on her if the perpetrator is granted bail, may be considered, including through submission of a “Victim Impact Assessment”.</span></p>
+<p><span style="font-weight: 400">The Supreme Court noted that the counsel for the victims in the 2021 case got disconnected during an online hearing in the Allahabad High Court and could not make effective submissions to oppose Mishra’s bail, while setting aside the order and remitting it back to the high court.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/india/bilkis-bano-convicts-supreme-court-relief-10965931/">Bilkis Bano case: Court records say both convicts were ‘part of mob’, one lived across her house</a></span></div>
+<p><span style="font-weight: 400">Earlier, the Gujarat High Court in 2010 had said that the right of the victim is not absolute as it “may leave room for permitting the victim to take revenge”. In another case before the Bombay High Court, on the rights of the victim </span><i><span style="font-weight: 400">vis-a-vis</span></i><span style="font-weight: 400"> the rights of the state, multiple judgments subsequently in the Supreme Court have reiterated the right of the victim to be heard.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p><span style="font-weight: 400">In a ruling in November, on a petition challenging the decision to early release former MP Anand Mohan serving life term in a murder case, the Supreme Court said that the victims should be heard even on remission for convicts. The court said that Article 21 of the Constitution cannot be read as a guarantee tilted in favour of one side. The two rights — the right to life of the accused and the victim — do not stand in isolation and have to be counterweighted, without one eclipsing the other, it said. </span></p>
+<p><span style="font-weight: 400">“It must, therefore, extend to equally protecting the right of the victim, if alive, or his family, if he is no more, to live a life that is fulfilling — a life full of dignity, meaning and freedom from fear,” the court held, noting that ‘such release could revive trauma, breed insecurity and unsettle their fragile attempt to rebuild their lives and move on’.</span></p>
+<h2><b>What did the Supreme Court say while allowing Bilkis Bano’s plea?</b></h2>
+<p><span style="font-weight: 400">Bipinchand Kanaiyalal Joshi and Ramalal Modhiya were released on bail by the Supreme Court, </span>noting they had been incarcerated for more than 17 years.<span style="font-weight: 400"> The two have challenged the life imprisonment terms given by a special court in <a class="" href="https://indianexpress.com/section/cities/mumbai/" rel="noamphtml">Mumbai</a> in 2008, which was upheld by the Bombay High Court in 2017.</span></p>
+<p><span style="font-weight: 400">In her petition seeking to be heard in the appeals filed by the two men, Bano, who is the complainant in the case, said that despite being a directly affected party, she was not arrayed as a respondent in the appeals before the court.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/legal-news/bilkis-bano-moves-supreme-court-says-bail-given-to-2-convicts-without-hearing-her-10992341/">Bilkis Bano moves Supreme Court, says bail given to 2 convicts without hearing her</a></span></div>
+<p><span style="font-weight: 400">She said that she had actively participated in the proceedings before the lower courts. Bano said that the court had suspended the sentences of the two men, while granting them bail, without issuing any notice to her, and that her legal rights and interest would be seriously prejudiced if she was not heard.</span></p>
+<p><span style="font-weight: 400">A bench of Justices Sundresh and N Kotiswar Singh allowed her application. “Everyone has the right to be heard,” Justice Sundresh said.</span></p>
+<p><b>What happens next?</b></p>
+<p><span style="font-weight: 400">Bano told court that after she learnt of the Supreme Court order, she filed her <em>vakalatnama</em> on November 23 to intervene in the proceedings. She told court that despite requests to the state and the convicts’ counsels, she was not provided copies of the appeals and other documents as she was not a party to the appeals. She said that this hindered her from filing a substantive response to oppose the appeals. </span></p>
+<p><span style="font-weight: 400">With her intervention allowed now by the Supreme Court, Bano will be supplied all the relevant documents — such as the appeals filed by the convicts and the response filed by the state opposing them — so that she can prepare a response.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_6_300X250"></div></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/legal-news/how-many-times-dehumanised-bilkis-bano-lawyer-relief-convicts-10969556/">‘How many times will she be dehumanised?’: Bilkis Bano’s lawyer on fresh relief to convicts</a></span></div>
+<p><span style="font-weight: 400">She can also seek recalling or cancelling of the bail granted to the two. Subsequently, when the appeals are heard, she can put her points on why the trial court and high court were right in finding the men guilty and sentencing them to life, or she can also seek enhancement of the sentence.</span></p>
+<p><span style="font-weight: 400">In 2022, one of the convicts had approached the Supreme Court, seeking directions to the Gujarat government for premature release, citing that he had spent over 14 years in jail. </span></p>
+<p><span style="font-weight: 400">A Gujarat government panel recommended their release and all the 11 men were out of a Gujarat jail on August 15, 2022. The men were then felicitated by local leaders. Even then, Bano had, along with others, filed a plea against their release. In January 2024, the court had ruled that the Gujarat government did not have the jurisdiction to consider the remission applications as the case was transferred to Maharashtra earlier and heard before a trial court there. They were then ordered to return to jail.</span></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_10996517"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/sadaf-modak/">
+<figure>
+<img alt="Sadaf Modak" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2016/02/sadaf.jpeg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/sadaf-modak/"><span></span>Sadaf Modak</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="2657634"></div><div class="follow_author_title" data-id="Sadaf Modak"></div><div class="follow_author_slug" data-id="sadaf-modak"></div></div></div></span>
+<div class="author-social">
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Sadaf Modak is a distinguished Legal Correspondent based in Mumbai whose work demonstrates exception...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/sadaf-modak/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December eighth, twenty twenty-six, at fifty-eight minutes past two in the afternoon."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-law/" href="https://indianexpress.com/about/explained-law/">Explained Law</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-law/bilkis-bano-case-supreme-court-victim-rights-right-to-be-heard-explained-10996517/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-10 03:43 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

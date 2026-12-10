@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Banks are raising deposit rates. Can you still beat inflation? | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Banks are raising deposit rates. Can you still beat inflation?</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-10</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/rbi.jpeg?w=1024" alt="Banks are raising deposit rates. Can you still beat inflation?">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Bank deposit rates" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/rbi.jpeg?w=1024" width="650"/><span class="ie-custom-caption">The RBI, on December 4, increased the repo rate by 50 basis points from 5.50% to 6%. (Wikimedia Commons)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="10998436" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-audio tts-hindi-treatment" style="display:none;">
+<div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+</div>
+<div class="tts-hindi-control"></div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/10998436\/en\/audio-v1-2520e791.m4a","aac":"https:\/\/audio.indianexpress.com\/10998436\/en\/audio-v1-2520e791.aac","mp3":"https:\/\/audio.indianexpress.com\/10998436\/en\/audio-v1-2520e791.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/10998436/en/audio-v1-2520e791.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/10998436\/hi\/audio-v1-b4068856.m4a","aac":"https:\/\/audio.indianexpress.com\/10998436\/hi\/audio-v1-b4068856.aac","mp3":"https:\/\/audio.indianexpress.com\/10998436\/hi\/audio-v1-b4068856.mp3"}' data-hindi-url="https://audio.indianexpress.com/10998436/hi/audio-v1-b4068856.m4a" data-is-premium="0" data-post-id="10998436" id="translation-audio-10998436" preload="metadata">
+<source src="https://audio.indianexpress.com/10998436/en/audio-v1-2520e791.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/10998436/en/audio-v1-2520e791.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/10998436/en/audio-v1-2520e791.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-10998436">
+<div id="translation-content-body-10998436">
+<p><span style="font-weight: 400">The Reserve Bank of India’s (RBI) decision to <a href="https://indianexpress.com/article/business/economy/rbi-hikes-repo-rate-by-50-bps-to-6-in-fight-against-inflation-10992302/" rel="noopener" target="_blank"><strong>increase the benchmark repo rate</strong></a> to 6% has brought some relief to bank depositors who have long been struggling with inadequate returns on their savings amid rising living costs. </span></p>
+<p><span style="font-weight: 400">The repo rate is the rate at which the RBI lends to commercial banks. A hike, which increases a bank’s funding costs, translates into costlier EMIs and loans for you. But such a hike can also prompt banks to increase the rates they offer on fixed deposits and other term deposits, as they look to attract the savings they need to fund loans. Indeed, <a href="https://indianexpress.com/article/business/banks-hike-fixed-deposit-rates-up-to-175-bps-after-rbi-repo-rate-hike-to-6-percent-lending-rates-rise-10997237/" rel="noopener" target="_blank"><strong>banks have begun increasing fixed deposit (FD) rates</strong></a>, with some offering returns of 7% or more, particularly to senior citizens. </span></p><div class="ie-premium-content-block paywall container-wall-exclusive"><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p><span style="font-weight: 400">But the critical question is whether these increases are sufficient to protect the savings of millions of retirees and households from inflation, which is hovering around 6%.</span></p> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p><span style="font-weight: 400">For pensioners and senior citizens, who depend on interest income to meet their monthly expenses, the rate increases may offer only limited relief. A nominal return of 7% on a bank deposit does not translate into a 7% increase in purchasing power. Once inflation and income tax are factored in, the real return could be negligible or even negative.</span></p><div class="" id="taboola-mid-article-personalisation"></div>
+<h2><b>Why are banks increasing deposit rates?</b></h2>
+<p><span style="font-weight: 400">The RBI’s December 4 decision to increase the repo rate by 50 basis points — from 5.50% to 6% — has set the process of monetary transmission in motion. </span></p>
+<p><span style="font-weight: 400">Bank of Maharashtra, CSB Bank, UCO Bank, South Indian Bank and ICICI Bank have revised their deposit rates around the policy announcement, and others are set to raise rates soon. Axis Bank and YES Bank had also raised rates in November. The increases range from 10 basis points to as much as 175 basis points on select maturities.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/rbi-repo-rate-hike-mpc-loans-emi-fd-rates-impact-10991045/">RBI raises interest rate to 6%: What it means for your EMIs, savings</a></span></div>
+<p><span style="font-weight: 400">The move comes at a time when banks are facing mounting pressure to mobilise deposits. Credit growth continues to outpace deposit growth, forcing lenders to compete aggressively for household savings. According to RBI data, bank credit grew 19.3% year-on-year as of November 15, 2026, while deposits expanded by 16.4%. The gap between credit and deposit growth has widened to 290 basis points from 118 basis points a year ago.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p><span style="font-weight: 400">This widening gap is significant. Banks cannot sustain aggressive lending without securing a stable and adequate pool of deposits. They are increasingly competing not only with one another but also with mutual funds, equities and other financial instruments that have attracted household savings.</span></p>
+<h2><b>Which banks are raising deposit rates?</b></h2>
+<p><b>Bank of Maharashtra</b><span style="font-weight: 400"> was among the first public sector lenders to respond to the RBI’s decision. Effective December 5, it raised FD rates by 10-125 basis points across select maturities. The steepest increase of 125 basis points was on three-to-five-year deposits, where the rate rose from 5% to 6.25%. Its special 400-day deposit scheme now offers 6.85% to general customers, 7.35% to senior citizens and 7.60% to super senior citizens.</span></p>
+<p><b>UCO Bank</b><span style="font-weight: 400">, with revised rates effective December 7, increased its one-year deposit rate from 6.10% to 6.25%. Its special 535-day deposit rate rose from 6.60% to 6.85%, with senior citizens eligible for 7.35%.</span></p>
+<p><b>South Indian Bank</b><span style="font-weight: 400"> raised its one-year rate from 6.25% to 6.45% and its two-year rate from 5.85% to 6.15%. ICICI Bank’s revised rate card, effective December 7, offers 6.60% to general customers and 7.20% to senior citizens on deposits of three years and one day to five years. </span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p><b>CSB Bank</b><span style="font-weight: 400">, which revised rates on December 3, increased its six-month-to-less-than-nine-month deposit rate from 5.25% to 7%. Its two-year rate rose from 7% to 7.50%, with senior citizens earning up to 7.75%. </span></p>
+<p><b>YES Bank</b><span style="font-weight: 400"> also raised its two-year deposit rate from 7% to 7.50%. HDFC Bank had increased rates on select short and long maturities in November.</span></p>
+<h2><b>How inflation is eroding your real returns</b></h2>
+<p><span style="font-weight: 400">However, these attractive headline rates need to be examined against the backdrop of inflation. </span></p>
+<p><span style="font-weight: 400">The consumer price index-based inflation, or retail inflation, rose to 6.1% in October, breaching the RBI’s upper tolerance limit for the first time in two years. More than half of the CPI basket recorded inflation above 4%.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p><span style="font-weight: 400">RBI Governor Sanjay Malhotra acknowledged the seriousness of the situation in his December 4 monetary policy statement: “Headline inflation has exceeded the upper tolerance level of 6 per cent. Inflationary pressures are becoming more entrenched and broad-based.”</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/business/economy/nirmala-sitharaman-inflation-not-a-worry-remarks-10993197/">‘Inflation not a worry, but have to work on it’: FM Sitharaman</a></span></div>
+<p><span style="font-weight: 400">The Governor said the altered growth-inflation dynamics required the Monetary Policy Committee to “act decisively to rein in inflation and anchor inflation expectations”. The RBI has projected inflation at 5.3% for 2026-27, but expects it to remain elevated at 6.3% in the third quarter and 6.1% in the fourth quarter.</span></p>
+<p><span style="font-weight: 400">For a retired person investing Rs 10 lakh in an FD yielding 7%, the annual interest income would be Rs 70,000 before tax. At 6% inflation, the purchasing power of the principal and interest is substantially eroded. For a depositor paying 20% tax on interest income, the effective post-tax nominal return falls to 5.6%, below the 6% inflation benchmark. At a higher tax rate, the erosion is even greater, according to experts.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/rbi-repo-rate-hike-mpc-inflation-forecast-10991169/">What RBI’s jumbo interest rate hike means for its fight against inflation</a></span></div>
+<p><span style="font-weight: 400">This exposes the fundamental weakness in India’s bank deposit system. The interest earned by conservative savers is often insufficient to preserve the real value of their savings. Senior citizens, who cannot afford to take substantial risks in equities or other volatile investments, are particularly vulnerable.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p><span style="font-weight: 400"> According to a Kotak Institutional Equities report, nearly 80% of term deposits mobilised are from metro and urban markets, within which individual term deposits have 70% contribution from the same regions, with the share of semi-urban areas inching up. A significant share of term deposits has repriced, with individual deposits showing similar trends. Household deposits continue to lag overall deposit growth at 10%, it said.</span></p>
+<p><b>Borrowers face a bigger interest burden</b></p>
+<p><span style="font-weight: 400">While depositors welcome higher returns, borrowers face rising costs as the 50-basis point repo rate hike feeds into external benchmark-linked lending rates, potentially increasing EMIs and business borrowing costs.</span></p>
+<p><span style="font-weight: 400">Indian Bank raised its Repo Linked Benchmark Lending Rate from 8.20% to 8.70% effective December 5. Bank of Baroda increased its benchmark from 8.15% to 8.65%, while Indian Overseas Bank and Bank of India raised theirs from 8.35% to 8.85%.</span></p>
+<p><span style="font-weight: 400">Existing home loan borrowers with repo-linked floating rates may face higher EMIs or longer repayment periods. New home buyers will also encounter potentially higher financing costs. Vehicle loans could become more expensive, although the impact will vary as many carry fixed interest rates.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/rbi-repo-rate-hike-inflation-growth-trade-off-economic-outlook-2026-10992237/">Why RBI may raise repo rate further: Growth and inflation are both rising</a></span></div>
+<p><span style="font-weight: 400">Businesses, particularly micro, small and medium enterprises (MSMEs), could face higher working capital and term loan costs, potentially affecting investment decisions. Larger companies may be better equipped to absorb the increase.</span></p>
+<p><span style="font-weight: 400">MCLR-linked loans are also becoming costlier. UCO Bank raised its marginal cost of funds-based lending rate (MCLR) by 10 basis points across all five tenures, effective December 7. These loans are repriced periodically based on the bank’s review and individual reset dates.</span></p>
+<p><span style="font-weight: 400">RBI data shows that transmission is already under way. Following the earlier 25-basis point repo rate hike, the weighted average lending rate on fresh rupee loans rose 12 basis points in October, while rates on fresh domestic term deposits increased by 21 basis points.</span></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_10998436"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/george-mathew/">
+<figure>
+<img alt="George Mathew" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2013/12/george-mathew-1.jpg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/george-mathew/"><span></span>George Mathew</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="1951944"></div><div class="follow_author_title" data-id="George Mathew"></div><div class="follow_author_slug" data-id="george-mathew"></div></div></div></span>
+<div class="author-social">
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> George Mathew is an Associate Editor with The Indian Express, based in Mumbai. A veteran of financia...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/george-mathew/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December ninth, twenty twenty-six, at fifty-three minutes past four in the evening."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-economics/" href="https://indianexpress.com/about/explained-economics/">Explained Economics</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/rbi-repo-rate-hike/" href="https://indianexpress.com/about/rbi-repo-rate-hike/">RBI repo rate hike</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/repo-rate/" href="https://indianexpress.com/about/repo-rate/">repo rate</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/reserve-bank-of-india/" href="https://indianexpress.com/about/reserve-bank-of-india/">Reserve Bank of India</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-economics/rbi-repo-rate-hike-fd-rates-inflation-senior-citizens-borrowers-10998436/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-10 03:43 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Why Bombay HC said a son’s failure to maintain father can lead to cancellation of gift deed | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Why Bombay HC said a son’s failure to maintain father can lead to cancellation of gift deed</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-10</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/Mumbai.HighCourt.1.jpg?w=1024" alt="Why Bombay HC said a son’s failure to maintain father can lead to cancellation of gift deed">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Section 23(1) of the Maintenance and Welfare of Parents and Senior Citizens Act, 2007, allows a senior citizen to seek cancellation of a property transfer which the Bombay HC has ruled on (Wikimedia Commons)" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/Mumbai.HighCourt.1.jpg?w=1024" width="650"/><span class="ie-custom-caption">Section 23(1) of the Maintenance and Welfare of Parents and Senior Citizens Act, 2007, allows a senior citizen to seek cancellation of a property transfer which the Bombay HC has ruled on (Wikimedia Commons)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="10996260" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/10996260\/en\/audio-v1-26137b13.m4a","aac":"https:\/\/audio.indianexpress.com\/10996260\/en\/audio-v1-26137b13.aac","mp3":"https:\/\/audio.indianexpress.com\/10996260\/en\/audio-v1-26137b13.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/10996260/en/audio-v1-26137b13.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="10996260" id="translation-audio-10996260" preload="metadata">
+<source src="https://audio.indianexpress.com/10996260/en/audio-v1-26137b13.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/10996260/en/audio-v1-26137b13.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/10996260/en/audio-v1-26137b13.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-10996260">
+<div id="translation-content-body-10996260">
+<p><a href="https://indianexpress.com/article/legal-news/bombay-high-court-son-daughter-in-law-flat-gifted-86-year-old-father-10980738/"><strong>The Bombay High Court</strong></a> held on November 26 that a senior citizen’s right to reside in a property transferred to his son through a gift deed also includes the right to be maintained by him. The court said that the deed could be revoked if the son failed to honour the assurance of providing for his father, even if it did not contain a separate clause explicitly requiring him to pay maintenance.</p>
+<p>A bench comprising Justice Aarti Aathe said that “along with the right to residence comes a right to maintain the senior citizens.” The court set aside orders of the senior citizens tribunal and the appellate tribunal, which had earlier directed the son to pay his father monthly maintenance but refused to cancel the gift deed. It revoked the deed and directed the son to hand over the possession of the flat to his father within two weeks.</p><div class="ie-premium-content-block paywall container-wall-exclusive"><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<h2><strong>Facts of the case</strong></h2>
+<p>The dispute arose due to the division of family business and property. In 1993 Devchand and other family members divided the family business and assets. The following year Devchand became the sole proprietor of Ajanta Emporium, a stationery business in <a class="" href="https://indianexpress.com/section/cities/mumbai/" rel="noamphtml">Mumbai</a>. In 1999, he purchased a flat in Malad, which was registered in the names of Devchand and his wife.</p> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>His elder son, Shiban, claimed he had contributed Rs. 13.5L towards the purchase. The son also said he contributed Rs 5L towards a separate flat purchased jointly with Devchand’s younger son in 2007. The dispute subsequently arose in 2015 over the ownership and share certificates relating to the Malad flat. Devchand alleged that he was made to sign a gift deed in favour of Shiban in 2018, on the assurance that he would be allowed to live with his son for the rest of his life and that his daily needs would be met.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-law/bombay-hc-senior-citizen-health-insurance-premium-hike-irdai-10992612/">Can health insurers hike premiums by 75% for senior citizens? What the Bombay HC ruled</a></span></div>
+<p>Devchand later alleged that he was ill-treated, denied access to the flat and moved between uninhabitable accommodations before his younger son shifted him to an old age home in Gorai. In March 2024, the Maintenance Tribunal under the Maintenance and Welfare of Parents and Senior Citizens Act, 2007, directed Shiban and his wife to pay Devchand Rs 10,000 per month as maintenance. However, it refused to revoke the gift deed.</p>
+<p>The appellate tribunal upheld this decision in July 2024. By the time the matter came before the current HC bench, Devchand, aged 88, was still living in the old-age home and suffering from cellulitis and was confined to bed for most of the day.</p>
+<h2><strong>Legal Framework</strong></h2>
+<p>Section 23(1) of the Maintenance and Welfare of Parents and Senior Citizens Act, 2007, allows a senior citizen to seek cancellation of a property transfer made by any way, including a gift, which was subject to a condition that the recipient would provide basic amenities and basic physical needs but later refuses or fails to do so. In such cases, the transfer can be declared void.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p>Section 2(b), defines maintenance to include “provision for food, clothing, residence and medical attendance and treatment”, Sections 4 and 5 provide for mechanisms for parents and senior citizens to seek maintenance from their children or relatives, who are unable to maintain themselves. The objective is that such a person/senior citizen may lead a normal life.</p>
+<h3><strong>Court’s observation</strong></h3>
+<p>The bench held that the gift deed was conditional because it assured Devchand the right to reside in the flat during his lifetime. It also noted that the gift deed only recorded that symbolic possession had been handed over to the son.</p>
+<p>“Once it is clearly provided in the gift deed that the petitioner has a right of residence during his lifetime, the same has to be honoured,” the bench said. The court also held that the circumstances that made it impossible for Devchand to live with his son were themselves grounds for the revocation of the gift deed.</p>
+<p>The bench said that the tribunal’s and appellate tribunal’s decision to not revoke the deed for the lack of a specific clause that would have required the son to maintain his father was “perverse and ought to be set aside.” It pointed out that the same authorities had recognised Devchand’s financial difficulties and directed the son to pay a monthly maintenance of Rs. 10,000.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>It said that this reasoning was contradictory and “smacks of perversity in the findings made by Appellate Tribunal and Tribunal.”</p>
+<p>It said that “it would be an absurd situation that…a senior citizen unable to maintain himself or fend for himself should not be maintained by his children in whose favour the said flat has been gifted.” The bench held that the right to reside in the flat necessarily included the right to be maintained.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-law/bombay-hc-senior-citizen-health-insurance-premium-hike-irdai-10992612/">Can health insurers hike premiums by 75% for senior citizens? What the Bombay HC ruled</a></span></div>
+<p>The bench relied on HC’s earlier decision in Bholenath Mevalal Nishad v Shyamdulari Mevalal Nishad, which had held that “the right to residence is an integral component of the statutory right to maintenance” and that the eviction of a child may be ordered where necessary to project those rights.</p>
+<p>The court in the present case also explained that the obligation to ensure a senior citizen can lead a “normal life” goes beyond just providing money for maintenance. It said that the Act was intended to protect elderly people from neglect and harassment and the denial of basic physical needs. It said that their right to live with dignity also requires protection from physical and emotional distress.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p>The bench also relied on the apex ruling in Ravi Kant Gupta v State of UP in which the court had held that a tribunal under the Act has the power to order eviction where necessary to ensure the maintenance and protection of senior citizens. It linked this to the right to live with dignity enshrined under Article 21 of the Constitution.</p>
+<p>It held that once the gift deed guaranteed Devchand a right of residence for his lifetime, the corresponding obligation to maintain him followed. The absence of a separate maintenance clause did not change the conditional nature of the transfer. The court also took note of the breakdown of the relationship between Devchand and his son, holding that it was no longer practical for him to live together.</p>
+<p>The court thus revoked the gift deed and said that Devchand “requires a dignified living in the sunset years of his life and cannot be made to stay at an old age home, which cannot be compared to the comfort and security which one’s own house provides especially when a person is old and ailing.”</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_10996260"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div><p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December eighth, twenty twenty-six, at twenty-seven minutes past eleven in the morning."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-law/" href="https://indianexpress.com/about/explained-law/">Explained Law</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-law/bombay-hc-son-failure-to-maintain-father-cancellation-of-gift-deed-10996260/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-10 03:43 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>
