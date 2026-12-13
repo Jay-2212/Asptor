@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>From exit after Op Sindoor to arbitration: Why Turkey’s Celebi is seeking damages from India | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>From exit after Op Sindoor to arbitration: Why Turkey’s Celebi is seeking damages from India</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-12</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/ex-celebi-airport-ground-handling_expl-econ.jpg?w=1024" alt="From exit after Op Sindoor to arbitration: Why Turkey’s Celebi is seeking damages from India">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Celebi" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/ex-celebi-airport-ground-handling_expl-econ.jpg?w=1024" width="650"/><span class="ie-custom-caption">After Celebi had to effectively exit the Indian market following the India-Pakistan conflict last year, it is now seeking compensation. Photo: Wikimedia Commons</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11003083" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-audio tts-hindi-treatment" style="display:none;">
+<div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+</div>
+<div class="tts-hindi-control"></div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11003083\/en\/audio-v1-e37e56c0.m4a","aac":"https:\/\/audio.indianexpress.com\/11003083\/en\/audio-v1-e37e56c0.aac","mp3":"https:\/\/audio.indianexpress.com\/11003083\/en\/audio-v1-e37e56c0.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11003083/en/audio-v1-e37e56c0.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11003083\/hi\/audio-v1-20365f77.m4a","aac":"https:\/\/audio.indianexpress.com\/11003083\/hi\/audio-v1-20365f77.aac","mp3":"https:\/\/audio.indianexpress.com\/11003083\/hi\/audio-v1-20365f77.mp3"}' data-hindi-url="https://audio.indianexpress.com/11003083/hi/audio-v1-20365f77.m4a" data-is-premium="0" data-post-id="11003083" id="translation-audio-11003083" preload="metadata">
+<source src="https://audio.indianexpress.com/11003083/en/audio-v1-e37e56c0.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11003083/en/audio-v1-e37e56c0.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11003083/en/audio-v1-e37e56c0.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11003083">
+<div id="translation-content-body-11003083">
+<p><span style="font-weight: 400">One-and-a-half years after its security clearance withdrawal forced an end to its operations in India, Turkish aviation services major <strong><a class="" href="https://indianexpress.com/article/business/aviation/delhi-mumbai-ahmedabad-airports-terminate-contracts-celebi-turkey-10009820/">Celebi Hava Servisi</a></strong> has initiated international investment arbitration proceedings against India, according to regulatory filings by the company.</span></p>
+<p><span style="font-weight: 400">In a regulatory disclosure on Tuesday (December 8), the Istanbul Stock Exchange-listed Celebi said it had served an arbitration notice to the government under the 1998 bilateral investment protection treaty between India and Turkey. The proceedings will be conducted under the arbitration rules of the United Nations Commission on International Trade Law (UNCITRAL).</span></p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p><span style="font-weight: 400">The company had to effectively exit the Indian market following the India-Pakistan conflict last year. It is now seeking compensation, along with interest and legal costs, for losses arising from the revocation of its security clearances and the subsequent termination of its concession agreements at Indian airports. Here’s what to know.</span></p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<h2><b>How Celebi lost India market after Operation Sindoor</b></h2>
+<p><span style="font-weight: 400">In May 2025, India and Pakistan were embroiled in a four-day military conflict after a terrorist attack on tourists in Pahalgam the previous month, carried out by Pakistan-backed operatives. India responded to the attack with targeted missile strikes on terrorism-related infrastructure in Pakistani territory under a military campaign called “Operation Sindoor”.</span></p><div class="" id="taboola-mid-article-personalisation"></div>
+<p><span style="font-weight: 400">Turkey’s pro-Pakistan position in the conflict had triggered calls in India for a boycott of Turkish businesses, products, and tourism. There were also questions raised from various quarters about the Turkish presence in Indian aviation, which is seen as a strategically important and sensitive sector.</span></p>
+<p><span style="font-weight: 400">Amid the backlash, India’s aviation security regulator, the Bureau of Civil Aviation Security (BCAS), revoked the security clearance of Celebi’s Indian arm — Celebi Airport Services India — on grounds related to “national security”. The revocation, which came a few days after India and Pakistan announced a ceasefire, also applied to other associate entities of Celebi in India, and resulted in Indian airports terminating their contracts with Celebi group companies.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/business/aviation/india-cancels-security-clearance-turkish-celebi-aviation-security-airports-10008586/">India revokes security clearance of Turkey-based Çelebi’s India arm on ‘national security’ grounds</a></span></div>
+<p><span style="font-weight: 400">Defending itself, Celebi Airport Services India had said that it is “truly an Indian enterprise” led and managed by Indian professionals, and is “not a Turkish organisation by any standard”.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p><span style="font-weight: 400">Immediately after that, the airports and airlines that were working with Celebi turned to the other major ground handling players. Ground handling refers to operations that are critical for flights to be prepared and operated. These include passenger handling and check-in, baggage handling, cargo handling and management, aircraft servicing and maintenance, ramp services, and catering.</span></p>
+<p><span style="font-weight: 400">In some cases, Celebi’s operations were taken over by agencies associated with airport operators.</span></p>
+<p><b>Why India was a key market for Celebi</b></p>
+<p><span style="font-weight: 400">India was a key market for the Turkish company. According to Celebi’s regulatory filings from May 2025, in its consolidated revenue of around $585 million in 2024, the company’s five Indian arms — Celebi Airport Services India, Celebi GH India, Celebi Nas Airport Services India, Celebi Delhi Cargo Terminal Management India, and Celebi GS <a class="" href="https://indianexpress.com/section/cities/chennai/" rel="noamphtml">Chennai</a> — cumulatively accounted for a 33.8% share, which comes out to over $195 million.</span></p>
+<p><span style="font-weight: 400">Celebi operated at nine Indian airports — <a class="" href="https://indianexpress.com/section/cities/mumbai/" rel="noamphtml">Mumbai</a>, Delhi, Kochi, Kannur, <a class="" href="https://indianexpress.com/section/cities/bangalore/" rel="noamphtml">Bengaluru</a>, <a class="" href="https://indianexpress.com/section/cities/hyderabad/" rel="noamphtml">Hyderabad</a>, Ahmedabad, Chennai, and North Goa (Mopa) — and its operations at these airports were distributed among the five subsidiaries, the biggest being Celebi Airport Services India that was operating at six Indian airports.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<span class="custom-caption"><img alt="ground handling" class="lazyloading size-medium wp-image-11003112" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/Airbus_A321-231_-_British_Airways_-_G-EUXH_-_EHAM_2.jpg?resize=600,400" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/Airbus_A321-231_-_British_Airways_-_G-EUXH_-_EHAM_2.jpg 3244w, https://indianexpress.com/wp-content/uploads/2026/12/Airbus_A321-231_-_British_Airways_-_G-EUXH_-_EHAM_2.jpg?resize=450,300 450w, https://indianexpress.com/wp-content/uploads/2026/12/Airbus_A321-231_-_British_Airways_-_G-EUXH_-_EHAM_2.jpg?resize=600,400 600w, https://indianexpress.com/wp-content/uploads/2026/12/Airbus_A321-231_-_British_Airways_-_G-EUXH_-_EHAM_2.jpg?resize=768,512 768w, https://indianexpress.com/wp-content/uploads/2026/12/Airbus_A321-231_-_British_Airways_-_G-EUXH_-_EHAM_2.jpg?resize=607,405 607w, https://indianexpress.com/wp-content/uploads/2026/12/Airbus_A321-231_-_British_Airways_-_G-EUXH_-_EHAM_2.jpg?resize=1536,1025 1536w, https://indianexpress.com/wp-content/uploads/2026/12/Airbus_A321-231_-_British_Airways_-_G-EUXH_-_EHAM_2.jpg?resize=2048,1366 2048w" height="2164" sizes="(max-width: 3244px) 100vw, 3244px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="3244"/> Ground handling refers to operations that are critical for flights to be prepared and operated. Photo: Wikimedia Commons</span>
+<p><span style="font-weight: 400">Celebi had established a significant presence in India’s aviation services sector over the years. In a May 2025 disclosure, the company said it had invested more than $250 million in India since entering the market in 2009 and provided employment to approximately 10,000 Indian citizens. The company also said its Indian subsidiaries had never engaged in activities that violated India’s national security interests or applicable laws. The government, however, maintained that the decision was necessary in the interest of national security.</span></p>
+<p><b>Celebi’s attempts at legal relief from Indian courts</b></p>
+<p><span style="font-weight: 400">After the revocation, Celebi approached Indian courts challenging the BCAS decision. The company argued that it had not been given an opportunity to present its case before its security clearances were withdrawn. The government defended its decision, maintaining that national security considerations permitted it to revoke the clearances without notice.</span></p>
+<p><span style="font-weight: 400">The Delhi High Court dismissed petitions filed by two Celebi subsidiaries. The court said it had examined relevant information submitted by the government and found that there were “compelling national security considerations” behind the decision. The court referred to the need to eliminate the possibility of espionage and the potential dual use of logistics capabilities, which it said could be detrimental to India’s security.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-law/turkish-firm-celebi-security-clearance-10115832/">Why Delhi HC dismissed Turkish firm Celebi’s challenge to security clearance revocation</a></span></div>
+<p><span style="font-weight: 400">The court also observed that geopolitical considerations relating to national security were involved and that the government was better placed to assess India’s geopolitical relationships. A separate petition filed by another Celebi subsidiary was also dismissed by the Delhi High Court soon after.</span></p>
+<p><b>Behind Celebi’s arbitration move</b></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p><span style="font-weight: 400">Thus, despite knocking on the doors of courts, Celebi couldn’t get any relief. From having a significant presence, Celebi’s long-standing operations in India vapourised in a matter of days, leading to hefty losses.</span></p>
+<p><span style="font-weight: 400">“In order to protect all legal rights and interests of our Company and its investors, a Notice of Dispute was submitted to the Republic of India on 5 December 2025 pursuant to the ‘Agreement between the Republic of Türkiye and the Republic of India Concerning the Reciprocal Promotion and Protection of Investments’ signed in 1998,” Celebi said, adding that the public disclosure of this notice was postponed given the uncertainties surrounding the “amicable negotiation process” provided for under the said agreement.</span></p>
+<p><span style="font-weight: 400">“At this stage, no amicable settlement has been reached within the amicable negotiation period  provided for under the Agreement, and the grounds underlying the aforementioned postponement resolution have ceased to exist. Accordingly, in order to protect our Company’s rights and interests in relation to its investments in India and to seek compensation for the losses incurred, on 8 December 2026, our Company submitted a Notice of Arbitration to the Republic of India initiating international investment arbitration proceedings…” the company said.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/cities/delhi/turkey-celebi-moves-legal-battle-madras-high-court-10032211/">After cases in Delhi and Mumbai, Turkey-based Celebi takes legal battle to Madras High Court</a></span></div>
+<p><span style="font-weight: 400">Celebi also said that international investment arbitration proceedings may take several years to conclude, and at this stage, it is not possible to make any prediction on when the proceedings will be concluded, or the amount of any compensation that may be awarded or recovered.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p><span style="font-weight: 400">The domestic court proceedings and the investment treaty arbitration are two distinct legal processes. The international arbitration is not an appeal against judgments by Indian courts. It concerns whether India’s actions breached obligations owed to a foreign investor under an international investment agreement.</span></p>
+<p><b>The India-Turkey agreement of 1998</b></p>
+<p><span style="font-weight: 400">The legal basis for Celebi’s arbitration is the agreement between India and Turkey concerning the reciprocal promotion and protection of investments, signed in September 1998. It took effect in 2007 but India subsequently terminated it with effect from July 2019. But the pact had a sunset clause, allowing investments made before the treaty’s termination to continue enjoying its protections for 10 years from the date of termination.</span></p>
+<p><span style="font-weight: 400">This provision is particularly relevant to Celebi because the company entered India in 2009, after the treaty came into force and before it expired. The company is now seeking to invoke the treaty’s continuing protections for its Indian investments. It remains to be seen how India responds and the view the arbitral tribunal takes on whether Celebi’s claims satisfy the treaty’s terms and requirements.</span></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11003083"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/sukalp-sharma/">
+<figure>
+<img alt="Sukalp Sharma" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://indianexpress.com/wp-content/themes/indianexpress/images/avatar-default.png?w=40" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/sukalp-sharma/"><span></span>Sukalp Sharma</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="8418961"></div><div class="follow_author_title" data-id="Sukalp Sharma"></div><div class="follow_author_slug" data-id="sukalp-sharma"></div></div></div></span>
+<div class="author-social">
+<div class="author-twitter">
+<a href="https://twitter.com/sukalp4">
+<img alt="twitter" height="20" loading="lazy" src="https://indianexpress.com/wp-content/themes/indianexpress/images/x-story.svg" width="20"/>
+</a>
+</div>
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Sukalp Sharma is a Deputy Associate Editor with The Indian Express and writes on a host of subjects ...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/sukalp-sharma/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twelfth, twenty twenty-six, at zero minutes past eight at night."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-economics/" href="https://indianexpress.com/about/explained-economics/">Explained Economics</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-economics/celebi-arbitration-india-turkey-operation-sindoor-11003083/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-13 01:10 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>
