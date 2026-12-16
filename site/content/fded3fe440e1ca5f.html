@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Sardar’s ‘final mission’: Why Patel backed Nehru’s 1950 pact with Pakistan | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Sardar’s ‘final mission’: Why Patel backed Nehru’s 1950 pact with Pakistan</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-16</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/ex-nehru-patel-1950-jnmf_expl-hist.jpg?w=1024" alt="Sardar’s ‘final mission’: Why Patel backed Nehru’s 1950 pact with Pakistan">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Sardar Patel Jawaharlal Nehru" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/ex-nehru-patel-1950-jnmf_expl-hist.jpg?w=1024" width="650"/><span class="ie-custom-caption">Sardar Vallabhbhai Patel with Jawaharlal Nehru in 1950. Photo: The Nehru Archive</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11005842" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11005842\/en\/audio-v1-2b941452.m4a","aac":"https:\/\/audio.indianexpress.com\/11005842\/en\/audio-v1-2b941452.aac","mp3":"https:\/\/audio.indianexpress.com\/11005842\/en\/audio-v1-2b941452.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11005842/en/audio-v1-2b941452.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11005842\/hi\/audio-v1-90f97715.m4a","aac":"https:\/\/audio.indianexpress.com\/11005842\/hi\/audio-v1-90f97715.aac","mp3":"https:\/\/audio.indianexpress.com\/11005842\/hi\/audio-v1-90f97715.mp3"}' data-hindi-url="https://audio.indianexpress.com/11005842/hi/audio-v1-90f97715.m4a" data-is-premium="0" data-post-id="11005842" id="translation-audio-11005842" preload="metadata">
+<source src="https://audio.indianexpress.com/11005842/en/audio-v1-2b941452.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11005842/en/audio-v1-2b941452.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11005842/en/audio-v1-2b941452.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11005842">
+<div id="translation-content-body-11005842">
+<p><span style="font-weight: 400">“What has been troubling me is something more basic and fundamental… in spite of our affection and respect for each other, we do things differently and therefore tend to pull differently in regard to many matters.”  </span><span style="font-weight: 400">This is what Jawaharlal Nehru, independent India’s first Prime Minister, wrote in a letter dated March 29, 1950, to Sardar Vallabhbhai Patel, his deputy and the Home Minister, regarding their differences on various matters, but most importantly the one at hand: the question of refugees spilling over from East Pakistan into West Bengal. </span></p>
+<p><span style="font-weight: 400">And yet, less than a month later, Patel would fight another of Nehru’s battles when the latter himself appeared hesitant, risking his failing health mere months before his death.</span></p><div class="ie-premium-content-block paywall container-wall-exclusive"><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p><span style="font-weight: 400">As India remembers the “Iron Man of India” on his 76th death anniversary on Tuesday (December 15), we recall how Patel, despite his initial misgivings regarding Pakistan, stood with Nehru in the latter’s quest to make peace with his Pakistani counterpart, Liaquat Ali Khan, in the form of the <strong><a class="" href="https://indianexpress.com/article/explained/explained-what-was-the-nehru-liaquat-agreement-of-1950-referred-to-in-the-cab-debate-6162191/">1950 Nehru-Liaquat pact</a></strong>.</span></p>
+<p><b>Patel and Nehru on the East Pakistan crisis</b></p> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p><span style="font-weight: 400">On January 26, 1950, India had adopted its Constitution and become a Republic. But that initial jubilation subsided soon, owing to a developing crisis in India’s relations with Pakistan. Hindus started leaving East Pakistan (present-day Bangladesh) in numbers far greater than Muslims going the other way, placing immense pressure on West Bengal’s economy and evoking communal sentiments not just in Bengal but across the country.</span></p><div class="" id="taboola-mid-article-personalisation"></div>
+<p><span style="font-weight: 400">V Shankar, who served as Patel’s personal secretary from August 1947 until his death in December 1950, wrote in his memoir </span><i><span style="font-weight: 400">My Reminiscences of Sardar Patel</span></i><span style="font-weight: 400">: “The exodus of refugees from East Pakistan which was a trickle to begin with, was transformed into a flood… Pressure in the form of persecution was being employed by the Muslim community as well as the ruling West Pakistan officials who occupied all strategic and important positions, to force the Hindus out and convert East Bengal into a homogeneous Muslim population.”</span></p>
+<span class="custom-caption"><img alt="Sardar Patel Nehru" class="lazyloading size-medium wp-image-11005848" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/ex-nehru-patel-delhi-1950.jpg?resize=600,338" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-patel-delhi-1950.jpg 1600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-patel-delhi-1950.jpg?resize=450,253 450w, https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-patel-delhi-1950.jpg?resize=600,338 600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-patel-delhi-1950.jpg?resize=768,432 768w, https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-patel-delhi-1950.jpg?resize=720,405 720w, https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-patel-delhi-1950.jpg?resize=1536,864 1536w, https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-patel-delhi-1950.jpg?resize=150,83 150w" height="900" sizes="(max-width: 1600px) 100vw, 1600px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="1600"/> Sardar Vallabhbhai Patel with Jawaharlal Nehru in April 1950. Photo: The Nehru Archive</span>
+<p><span style="font-weight: 400">According to Shankar, Patel understood the risks and dangers of such a situation all too well. In his biography </span><i><span style="font-weight: 400">Patel: A Life</span></i><span style="font-weight: 400">, historian Rajmohan Gandhi wrote that during the Congress’ December 1948 session in Jaipur, Patel had asked Pakistan to do one of two things: “either take back and resettle the refugees or cede sufficient territory contiguous to West Bengal”. Before that, he had even suggested a third solution in a letter to Nehru: that should such immigration continue, a clear indication be given to Pakistan’s government that “we would have no alternative left except to send out Muslims in equal numbers”.</span></p>
+<p><span style="font-weight: 400">Nehru objected to the third proposal, saying that such an action “would create communal trouble all over India” and that “every Muslim in India would feel an alien and in effect we would have established a Hindu State”. Although Patel, whom Rajmohan Gandhi described as one who “seldom spoke of secularism but was no proponent of Hindu rule”, believed “that was the only language Pakistan understood”, he accepted Nehru’s reasoning. He yielded from his previous position, willing to explore the possibility of persuading Pakistan to take back the refugees.</span></p>
+<p><b>Discontent within the Congress</b></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p><span style="font-weight: 400">But trouble was brewing within the Congress party as well, especially among its members from West Bengal. Nehru’s adoption of restraint in such a communally charged scenario was perceived as a sign of weakness, and his diplomatic representations to his Pakistani counterpart — including a joint tour of both West and East Bengal — didn’t yield any fruit.</span></p>
+<p><span style="font-weight: 400">“Opinion in the Congress became so rebellious that a representative section of the members sought a hearing from Sardar… Sardar was quite forceful and forthright at that gathering and that assuaged the temper of those present. The news reached Pandit Nehru and he felt upset and unhappy, particularly at the thought that his policy of peace and secularism was going to suffer a rude shock,” Shankar wrote.</span></p>
+<p><span style="font-weight: 400">Nehru had even considered war as a response to the continuing exodus of Hindus from East Pakistan, according to historian Sarvepalli Gopal’s three-volume </span><i><span style="font-weight: 400">Jawaharlal Nehru: A Biography</span></i><span style="font-weight: 400">: “…Nehru, instead of being a messenger of peace, was forced to think in terms of even war being better than a tame submission to fate and tragedy.” In a signal of intent to Pakistan, the government even redeployed the army in fresh dispositions.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/opinion/columns/nehru-liaquat-pact-india-pakistan-khaled-ahmed-6411909/">Nehru-Liaquat Pact is testimony to an India-Pakistan relationship less rancorous</a></span></div>
+<p><span style="font-weight: 400">The prime minister was also distressed after hearing rumours that Patel was inspiring discontent within the party. Feeling that the party wasn’t on his side, he contemplated resigning from office and touring East Bengal the way Gandhi had done around the time of Partition — with Patel taking over as prime minister in his place.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p><span style="font-weight: 400">But “it took Vallabhbhai not a minute to turn down Jawaharlal’s proposal”, wrote Rajmohan Gandhi. Patel, who was by then increasingly suffering from ill health, believed that “Nehru’s leadership, with all its deficiencies and its capacity to vex him personally, seemed to be what India needed. Expressing his unwillingness to accept the burden, Patel reiterated his support to Nehru, who dropped his idea as quickly as he mentioned it.”</span></p>
+<h2><b>The Nehru-Liaquat pact</b></h2>
+<p><span style="font-weight: 400">Both Nehru and Patel agreed that while “a non-peaceful alternative” was not to be dismissed altogether, they would give negotiation a chance and invite Liaquat Ali Khan to Delhi for talks. The Pakistani premier accepted the invitation and arrived in early April — according to Gopal, “what made this easier was that Liaqat Ali Khan too seemed to shy away from the brink of war and was as keen on a settlement as Nehru”.</span></p>
+<p><span style="font-weight: 400">Shankar wrote that once the talks began, Nehru tried to bring Patel into the discussions, but the latter refused to be drawn into them. Foremost on Patel’s mind was the fact that 250,000 Hindus had crossed over from East Pakistan into West Bengal in the previous three months. Nehru, however, was insistent and told Patel of Liaquat’s eagerness to meet him — so much so that he would sign any pact “only if he was sure of Sardar’s acceptance of the same”.</span></p>
+<p><span style="font-weight: 400">Patel finally relented and met Liaquat on April 5, 1950, realising that this could be an opportunity to “say a few home-truths” to the Pakistani premier.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<span class="custom-caption"><img alt="Nehru Liaquat Pact" class="lazyloading size-medium wp-image-11005847" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/ex-nehru-liaquat-pact.jpg?resize=600,315" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-liaquat-pact.jpg 1200w, https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-liaquat-pact.jpg?resize=450,236 450w, https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-liaquat-pact.jpg?resize=600,315 600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-liaquat-pact.jpg?resize=768,403 768w, https://indianexpress.com/wp-content/uploads/2026/12/ex-nehru-liaquat-pact.jpg?resize=728,382 728w" height="630" sizes="(max-width: 1200px) 100vw, 1200px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="1200"/> The signing of the Nehru-Liaquat Pact on April 8, 1950. Photo: Wikimedia Commons</span>
+<p><span style="font-weight: 400">In his account of the Patel-Liaquat meeting, Shankar wrote: “Sardar on his part did not mince matters. He recalled the history of Indo-Pak relations: the way in which Pakistan at every conceivable opportunity had tried to exploit the situation to India’s disadvantage and the fact that his own attempts to ensure that Partition should be as between two brothers had been rebuffed.”</span></p>
+<p><span style="font-weight: 400">Patel, according to Shankar’s telling, concluded by saying: “I am nearing the completion of the mission destined for me. I am convinced that the two countries have to seek their own destiny but that destiny is in our own hands. We can fulfil it easier and better if we shed our hostility and live in peace and amity. It would be much more difficult if we are motivated by hatred and bitterness. Whatever the course of relationship between the two countries may be, I for one am not prepared to shed the ambition to see India great and prosperous. That would have to be achieved whether we remain friends or otherwise with Pakistan.”</span></p>
+<p><span style="font-weight: 400">Liaquat, on his part, told Patel that he fully appreciated his response. On April 8, 1950, Nehru and Liaquat signed an agreement reiterating the policy of both governments to ensure complete equality of citizenship to minorities. Additionally, migrants would not be deprived of their immovable property, minority commissions and commissions of inquiry would be established to report on disturbances, and representatives of minorities would be included in the cabinets of West Bengal, Assam, and East Pakistan.</span></p>
+<p><b>How Patel publicly defended Nehru</b></p>
+<p><span style="font-weight: 400">The immediate fallout of the Nehru-Liaquat Pact was visible in Nehru’s own Cabinet: two Ministers from West Bengal, Syama Prasad Mookerjee and K C Neogy, resigned, having already expressed their disapproval of the talks with Liaquat. Despite Patel and Nehru’s efforts to dissuade them, both refused to go back on their decision. According to Shankar, they felt aggrieved at not being individually consulted by Nehru on the pact, even though both Maulana Azad and Rafi Ahmed Kidwai had been.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">More in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-history/liaquat-nehru-pact-syama-prasad-mookerjee-resigned-8682347/">What was the Liaquat-Nehru pact, due to which Syama Prasad Mookerjee resigned from the Union cabinet?</a></span></div>
+<p><span style="font-weight: 400">Mookerjee, once he returned to West Bengal, received “a hero’s welcome… the scenes of his reception at Calcutta were unprecedented in terms of the number of people who came to receive him”. Initial reaction to the pact in the press and the general public was also hostile, whereupon Nehru was advised to convince Patel to go to Calcutta (now <a class="" href="https://indianexpress.com/section/cities/kolkata/" rel="noamphtml">Kolkata</a>) and “sell” the pact to West Bengal. When Patel cited his failing health and suggested that Nehru himself should go, the latter responded that “the general feeling was that he would be stoned if he went there”. Shankar wrote that despite his apprehensions, “Sardar agreed to accept the tremendous responsibility”.</span></p>
+<p><span style="font-weight: 400">“At this moment,” Gopal wrote, “it was Patel who stole the scene.” In a stirring defence of the pact, Patel made an earnest appeal to “give the Indo-Pakistan Agreement a fair trial”, exhorting his audience to “make a constructive, helpful and whole-hearted contribution to the relief of suffering humanity on both sides of the border and help make their lot a more tolerable one”. Patel had once again fought Nehru’s battle and, according to Gopal, “calmed Bengali opinion and secured support for the agreement from quarters which refused to listen to Nehru”.</span></p>
+<p><span style="font-weight: 400">Rajmohan Gandhi wrote that by August 1950, about 100,000 Hindus returned to East Bengal, and there was a flow of Muslims back to West Bengal. Even the Pakistani newspaper </span><i><span style="font-weight: 400">Dawn</span></i><span style="font-weight: 400"> (founded by Pakistan’s first Governor-General Muhammad Ali Jinnah) sounded more friendly towards India, and a trade agreement would be signed soon.</span></p>
+<p><span style="font-weight: 400">“Patel proved that, whatever his personal prejudices, he would abide by his last promise to Gandhi to support Nehru, and was equal to the demands of circumstance,” Gopal wrote. “It was at this time that he stood forth in the full stature of his greatness.”</span></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11005842"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/abhinav-chakraborty/">
+<figure>
+<img alt="Abhinav Chakraborty" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2026/02/Untitled-design-2-1.jpg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/abhinav-chakraborty/"><span></span>Abhinav Chakraborty</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="10517613"></div><div class="follow_author_title" data-id="Abhinav Chakraborty"></div><div class="follow_author_slug" data-id="abhinav-chakraborty"></div></div></div></span>
+<div class="author-social">
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Abhinav Chakraborty is a journalist with a keen interest in politics, world affairs, features, and l...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/abhinav-chakraborty/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December fifteenth, twenty twenty-six, at sixteen minutes past six in the morning."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-history/" href="https://indianexpress.com/about/explained-history/">Explained History</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/jawaharlal-nehru/" href="https://indianexpress.com/about/jawaharlal-nehru/">Jawaharlal Nehru</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/sardar-vallabhbhai-patel/" href="https://indianexpress.com/about/sardar-vallabhbhai-patel/">Sardar Vallabhbhai Patel</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-history/sardar-vallabhbhai-patel-nehru-liaquat-pact-1950-refugee-crisis-11005842/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-16 10:36 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

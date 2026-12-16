@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>$500 billion in US purchases: What India has committed to under trade deal | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>$500 billion in US purchases: What India has committed to under trade deal</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-16</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/ex-india-us-trade-deal_expl-econ.jpg?w=1024" alt="$500 billion in US purchases: What India has committed to under trade deal">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="disc-paragraph story_details" id="pcl-full-content">
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="translation-content translation-content-en" id="translation-content-en-11006061">
+<div id="translation-content-body-11006061">
+<p><span style="font-weight: 400">Prime Minister Narendra Modi and US President Donald Trump on Monday announced a “<a href="https://indianexpress.com/article/india/india-us-trade-deal-signed-narendra-modi-donald-trump-11005811/" rel="noopener" target="_blank"><strong>substantial conclusion” in the negotiations for an Interim Bilateral Trade Agreement</strong></a> (BTA). This comes after months of trade tensions, which saw India slapped with 50% tariffs between August 2025 and February this year, triggering capital flight and currency volatility.</span></p>
+<p><span style="font-weight: 400">“The Interim Agreement will strengthen the bilateral economic relationship and is the first component of the broader US-India BTA negotiations. The United States and India will now begin their respective necessary internal processes to prepare the Interim Agreement for signature and entry into force,” the joint statement following the leaders’ meeting said.</span></p><div class="ie-premium-content-block paywall container-wall-exclusive" style="display: none;"><div class="adboxtop adsizes"><div class="ie-adtext">Advertisement</div><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250"></div></div><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p><span style="font-weight: 400">Trump, during a press briefing, told reporters that the India-US agreement is one of the biggest trade deals, worth over $500 billion, under which India will be buying “Boeing and lots of other things”. PM Modi said the deal will offer opportunities and strengthen India-US ties. </span></p>
+<p><span style="font-weight: 400">While Goyal said both countries have agreed on the goods part of the deal and the agreement will now go for legal scrubbing, the implementation of the interim BTA could happen by mid-2027, when the US completes a Section 301 review about structural excess manufacturing capacity and forced labour on the Indian side. This could follow state elections in UP and Punjab.</span></p><div class="" id="taboola-mid-article-personalisation"></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/india-us-trade-deal-negotiations17-percent-tariff-piyush-goyal-11007408/">India-US trade deal: Farm shield, $500-billion goal, 17% tariff or less</a></span></div>
+<p><span style="font-weight: 400">To be sure, the India-US agreement is not a traditional World Trade Organisation-compliant free trade agreement (FTA) where both countries liberalise tariffs on each side. The US has sought unilateral concessions from most trade partners. And US tariffs are expected to go up from 10% to 17% after the deal comes into effect. </span></p><div class="desktop-full-ad"><div class="adsbox970x90" style=""><div class="ie-adtext">Advertisement</div><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_728X90"></div></div></div>
+<p><span style="font-weight: 400">The first tranche of the India-US deal covers goods and the talks on services are expected to follow next year.</span></p>
+<p><span style="font-weight: 400">United States Trade Representative (USTR) Jamieson Greer indicated deep gains in the Indian market. He said India has committed to “eliminate or reduce tariffs” on all US industrial goods and a “wide range of US food and agricultural products”. “In addition, India committed to purchase $500 billion of US energy products, aircraft and aircraft parts, technology products, and coal over the next 5 years,” he said.</span></p>
+<p><span style="font-weight: 400">However, Commerce and Industry Minister Piyush Goyal clarified that $500 billion is an ‘intent’ and India is not bound by it “legally”.</span></p>
+<h2><strong>What PM Modi and Trump agreed on</strong></h2>
+<p><span style="font-weight: 400">Since the leaders announced only the substantial conclusion of the deal, no information on final tariffs was given out. The USTR proposed a 25% tariff on India, suggesting that it could drop to 17% when New Delhi signs the deal.</span></p>
+<p></p>
+<p><span style="font-weight: 400">However, countries like Pakistan and Turkey face a 12.5% tariff rate since they were not part of the Section 301 investigation on overcapacity. The rates offered to other close US partners, such as the European Union, Japan, Taiwan, Switzerland, and South Korea, remain at 15%, with an even lower rate for Singapore at 10% under its reciprocal trade deal.</span></p>
+<p><span style="font-weight: 400">Government officials said that India is pushing for even lower tariffs but US has indicated that 17% is non negotiable. Much depends on how investigation on Section 301 tariffs ends. “That process takes two to three months. So, I assume signing of the deal will be linked to those kinds of timeframes; whether we close it right now or close it later on is something that … but we are very close on issues. I don’t think there is a challenge now,” Commerce Secretary Rajesh Agrawal said on Monday prior to the Trump-Modi meet.</span></p>
+<p><span style="font-weight: 400">While industry executives said that a final rate is necessary for signing long-term contracts with US clients, the leaders’ handshake on the deal reassured traders.</span></p>
+<span class="custom-caption"><img alt="US-India trade deal" class="lazyloading size-medium wp-image-11007977" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/trade-timeline.jpg?resize=215,600" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/trade-timeline.jpg 960w, https://indianexpress.com/wp-content/uploads/2026/12/trade-timeline.jpg?resize=161,450 161w, https://indianexpress.com/wp-content/uploads/2026/12/trade-timeline.jpg?resize=215,600 215w, https://indianexpress.com/wp-content/uploads/2026/12/trade-timeline.jpg?resize=768,2142 768w, https://indianexpress.com/wp-content/uploads/2026/12/trade-timeline.jpg?resize=145,405 145w, https://indianexpress.com/wp-content/uploads/2026/12/trade-timeline.jpg?resize=551,1536 551w, https://indianexpress.com/wp-content/uploads/2026/12/trade-timeline.jpg?resize=734,2048 734w" height="2677" sizes="(max-width: 960px) 100vw, 960px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="960"/> Trade deal timeline.</span>
+<p><span style="font-weight: 400">Vinod Kumar, president, India SME Forum, said that MSME exports could jump by up to 30% after the trade deal comes into effect. “MSMEs can compete with tariffs and even adapt to higher tariffs, but they cannot sustainably operate in an environment of tariff uncertainty. A stable and predictable trade regime will go a long way in restoring entrepreneurial confidence, strengthening long-term relationships with American buyers,” Kumar said.</span></p>
+<p><strong>India’s gains in labour-intensive sectors</strong></p>
+<p><span style="font-weight: 400">The Commerce Ministry said that India has safeguarded sensitive sectors on the import side, including dairy, meat, poultry, genetically modified foods, maize, cereals, millets, fuel, ethanol and tobacco.</span></p>
+<p><span style="font-weight: 400">“Labour-intensive sectors accounting for approximately $30 billion in exports, including textiles and apparel, leather and footwear, gems and jewellery, home decor, toys, glass and ceramics, and artisanal products, will receive advantageous tariffs. Improved access for approximately $10 billion in exports to a US import market worth $111 billion, complemented by a Textile Mechanism for certain duty-free exports using US raw material,” the ministry said.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/business/india-us-interim-trade-deal-new-delhi-to-cut-tariffs-buy-500-billion-american-goods-says-ustr-jamieson-greer-piyush-goyal-g20-11006679/">India to cut or scrap tariffs on ‘all’ US industrial goods, ‘many’ farm items: US trade official</a></span></div>
+<p><span style="font-weight: 400">India would get preferential access for diamonds, lab-grown diamonds, precious stones and jewellery in a US import market worth approximately $44 billion, the ministry said, adding there will be a “concessional tariff” pathway into the US market.</span></p>
+<p><span style="font-weight: 400">Vijay Sankar, president, FICCI, said the US is the most important market for Indian exports, and this strong trade framework opens exciting opportunities. “The Agreement will help Indian enterprises expand their footprint in this key market, tap new areas of demand and integrate more deeply into global value chains. FICCI looks forward to its early signing and to the industry making the most of the opportunities it creates,” Sankar said.</span></p>
+<p><strong>Quota for automotive parts</strong></p>
+<p><span style="font-weight: 400">The ministry said India will get a tariff advantage for key exports, including plastics and rubber, organic chemicals, electrical and mechanical machinery and components, and high-technology equipment.<br/>
+<div id="ai-infographic-editor-content-1"><div class="infographic-tariffboard">
+<div class="infogenie_XXX_start"> </div>
+<h3>20 months of US tariffs on India, one parcel</h3>
+<div class="deck">Start at the top and follow the shipment down the board. The further right a square, the higher the extra duty.</div>
+<div class="legend">
+<div class="legend__i">
+<div class="legend__ic lg-lad"> </div>
+Ladder: duty goes up</div>
+<div class="legend__i">
+<div class="legend__ic lg-sl"> </div>
+Slide: duty comes down</div>
+<div class="legend__i">
+<div class="legend__ic lg-dash"> </div>
+Dashed: promised or proposed, not in force</div>
+<div class="legend__i">
+<div class="legend__ic lg-box parcel"> </div>
+The parcel: one shipment of Indian goods</div>
+</div>
+<div class="boardwrap">
+<div class="axiscap">Extra US duty on most Indian goods, % (further right is higher)</div>
+<div class="axis">
+<div>0</div>
+<div>10</div>
+<div>17–18</div>
+<div>25</div>
+<div> </div>
+<div>50</div>
+</div>
+<div aria-label="Ladders-and-slides board of US tariffs on India, read from the top down. The extra duty goes from none to 10 per cent in April 2025, 25 in August, 50 on August 27, back to 25 on February 7, 2026, to 10 after the Supreme Court ruling, stays at 10 under Section 301 from July 24, and faces a proposal of up to 25 per cent, or 17 with a trade deal. An 18 per cent rate promised in February 2026 was never applied." class="board" role="img">
+<div class="lad" style="left: 8.333% !important; top: 5.556% !important; width: 23.57% !important; height: 0 !important; padding-bottom: 4% !important; margin-top: -2% !important; transform-origin: 0 50% !important; transform: rotate(45.00deg) !important; background: linear-gradient(#f0883e,#f0883e) 0 0/100% 18% no-repeat,linear-gradient(#f0883e,#f0883e) 0 100%/100% 18% no-repeat,repeating-linear-gradient(90deg,transparent 0 26.667%,#f0883e 26.667% 33.333%) !important;"> </div>
+<div class="lad" style="left: 25% !important; top: 16.667% !important; width: 37.268% !important; height: 0 !important; padding-bottom: 4% !important; margin-top: -2% !important; transform-origin: 0 50% !important; transform: rotate(26.57deg) !important; background: linear-gradient(#f0883e,#f0883e) 0 0/100% 18% no-repeat,linear-gradient(#f0883e,#f0883e) 0 100%/100% 18% no-repeat,repeating-linear-gradient(90deg,transparent 0 16%,#f0883e 16% 20%) !important;"> </div>
+<div class="lad" style="left: 58.333% !important; top: 27.778% !important; width: 37.268% !important; height: 0 !important; padding-bottom: 4% !important; margin-top: -2% !important; transform-origin: 0 50% !important; transform: rotate(26.57deg) !important; background: linear-gradient(#f0883e,#f0883e) 0 0/100% 18% no-repeat,linear-gradient(#f0883e,#f0883e) 0 100%/100% 18% no-repeat,repeating-linear-gradient(90deg,transparent 0 16%,#f0883e 16% 20%) !important;"> </div>
+<div class="slide slide--dash" style="left: 91.667% !important; top: 38.889% !important; width: 52.705% !important; height: 0 !important; padding-bottom: 3% !important; margin-top: -1.5% !important; transform-origin: 0 50% !important; transform: rotate(161.57deg) !important;"> </div>
+<div class="slide-head slide-head--dash" style="left: 51.153% !important; top: 47.892% !important; transform: translate(-50%,-50%) rotate(161.57deg) !important;"> </div>
+<div class="slide" style="left: 91.667% !important; top: 38.889% !important; width: 47.14% !important; height: 0 !important; padding-bottom: 3% !important; margin-top: -1.5% !important; transform-origin: 0 50% !important; transform: rotate(135.00deg) !important;"> </div>
+<div class="slide-head" style="left: 65.404% !important; top: 56.397% !important; transform: translate(-50%,-50%) rotate(135.00deg) !important;"> </div>
+<div class="slide" style="left: 58.333% !important; top: 61.111% !important; width: 37.268% !important; height: 0 !important; padding-bottom: 3% !important; margin-top: -1.5% !important; transform-origin: 0 50% !important; transform: rotate(153.43deg) !important;"> </div>
+<div class="slide-head" style="left: 33.944% !important; top: 69.241% !important; transform: translate(-50%,-50%) rotate(153.43deg) !important;"> </div>
+<div class="slide slide--plain" style="left: 25% !important; top: 72.222% !important; width: 16.667% !important; height: 0 !important; padding-bottom: 3% !important; margin-top: -1.5% !important; transform-origin: 0 50% !important; transform: rotate(90.00deg) !important;"> </div>
+<div class="lad" style="left: 25% !important; top: 83.333% !important; width: 23.57% !important; height: 0 !important; padding-bottom: 4% !important; margin-top: -2% !important; transform-origin: 0 50% !important; transform: rotate(45.00deg) !important; background: repeating-linear-gradient(90deg,#9aa3b2 0 7px,transparent 7px 12px) 0 0/100% 18% no-repeat,repeating-linear-gradient(90deg,#9aa3b2 0 7px,transparent 7px 12px) 0 100%/100% 18% no-repeat,repeating-linear-gradient(90deg,transparent 0 26.667%,rgba(154,163,178,.8) 26.667% 33.333%) !important;"> </div>
+<div class="lad" style="left: 25% !important; top: 83.333% !important; width: 37.268% !important; height: 0 !important; padding-bottom: 4% !important; margin-top: -2% !important; transform-origin: 0 50% !important; transform: rotate(26.57deg) !important; background: repeating-linear-gradient(90deg,#9aa3b2 0 7px,transparent 7px 12px) 0 0/100% 18% no-repeat,repeating-linear-gradient(90deg,#9aa3b2 0 7px,transparent 7px 12px) 0 100%/100% 18% no-repeat,repeating-linear-gradient(90deg,transparent 0 16%,rgba(154,163,178,.8) 16% 20%) !important;"> </div>
+<div class="card" style="left: 19.167% !important; top: 0.7% !important; width: 79.167% !important; height: 9.711% !important;"><b>Before Apr 2025</b> The normal duty.</div>
+<div class="card" style="left: 53.333% !important; top: 11.811% !important; width: 45% !important; height: 9.711% !important;"><b>Apr 2, 2025</b> 26% paused; the 10% baseline sticks.</div>
+<div class="card" style="left: 1.667% !important; top: 22.922% !important; width: 45% !important; height: 9.711% !important;"><b>Aug 7</b> No deal: reciprocal rate hits 25%.</div>
+<div class="card" style="left: 1.667% !important; top: 34.033% !important; width: 70% !important; height: 9.711% !important;"><b>Aug 27</b> A second 25%, for buying Russian oil.</div>
+<div class="card" style="left: 1.667% !important; top: 45.144% !important; width: 30.833% !important; height: 9.711% !important;"><b>Feb 2, 2026</b> Promised, not charged.</div>
+<div class="card" style="left: 1.667% !important; top: 56.256% !important; width: 39.167% !important; height: 9.711% !important;"><b>Feb 7</b> Oil penalty ends.</div>
+<div class="card" style="left: 49.167% !important; top: 67.367% !important; width: 49.167% !important; height: 9.711% !important;"><b>Feb 20–24</b> Court rules out the tariffs; 10% stopgap.</div>
+<div class="card" style="left: 61.667% !important; top: 78.478% !important; width: 36.667% !important; height: 9.711% !important;"><b>Jul 24</b> Section 301: still 10%.</div>
+<div class="card" style="left: 69.167% !important; top: 89.589% !important; width: 29.167% !important; height: 9.711% !important;"><b>Nov 25</b> Proposed, not in force.</div>
+<div class="stn stn--start" style="left: 1% !important; top: 0.7% !important; width: 14.667% !important;">
+<div class="parcel"> </div>
+<div class="stn__big">0</div>
+</div>
+<div class="stn stn--up" style="left: 17.667% !important; top: 11.811% !important; width: 14.667% !important;">
+<div class="parcel"> </div>
+<div class="stn__big">10%</div>
+</div>
+<div class="stn stn--up" style="left: 51% !important; top: 22.922% !important; width: 14.667% !important;">
+<div class="parcel"> </div>
+<div class="stn__big">25%</div>
+</div>
+<div class="stn stn--up" style="left: 84.333% !important; top: 34.033% !important; width: 14.667% !important;">
+<div class="parcel"> </div>
+<div class="stn__big">50%</div>
+</div>
+<div class="stn stn--ghost" style="left: 34.333% !important; top: 45.144% !important; width: 14.667% !important;">
+<div class="stn__big">18%</div>
+<div class="stn__sm">never</div>
+</div>
+<div class="stn stn--down" style="left: 51% !important; top: 56.256% !important; width: 14.667% !important;">
+<div class="parcel"> </div>
+<div class="stn__big">25%</div>
+</div>
+<div class="stn stn--down" style="left: 17.667% !important; top: 67.367% !important; width: 14.667% !important;">
+<div class="parcel"> </div>
+<div class="stn__big">10%</div>
+</div>
+<div class="stn stn--now" style="left: 17.667% !important; top: 78.478% !important; width: 14.667% !important;">
+<div class="parcel"> </div>
+<div class="stn__big">10%</div>
+<div class="nowtag">Now</div>
+</div>
+<div class="stn stn--ghost" style="left: 34.333% !important; top: 89.589% !important; width: 14.667% !important;">
+<div class="stn__big">17%</div>
+<div class="stn__sm">deal</div>
+</div>
+<div class="stn stn--ghost" style="left: 51% !important; top: 89.589% !important; width: 14.667% !important;">
+<div class="stn__big">25%</div>
+<div class="stn__sm">no deal</div>
+</div>
+<div class="pill pill--up" style="left: 16.667% !important; top: 11.111% !important;">+10</div>
+<div class="pill pill--up" style="left: 41.667% !important; top: 22.222% !important;">+15</div>
+<div class="pill pill--up" style="left: 75% !important; top: 33.333% !important;">+25</div>
+<div class="pill pill--down" style="left: 73.5% !important; top: 52.667% !important;">−25</div>
+<div class="pill pill--down" style="left: 41.667% !important; top: 66.667% !important;">−15</div>
+<div class="pill pill--flat" style="left: 39.167% !important; top: 77.778% !important;">same</div>
+</div>
+</div>
+<div class="notes">
+<div class="notes__i"><b>Reading the rises and falls.</b> +/− figures are the change in the extra duty, in percentage points, from the previous square.</div>
+<div class="notes__i"><b>The proposal.</b> The 25% is expected to include the 10% already paid, a rise of 15 points. The 17% would be 17 in all, a rise of 7. Duties on steel, aluminium, copper, cars and patented medicines run separately.</div>
+</div>
+<div class="verdict"><b>Where it stands:</b> 10% is in force. A rate of up to 25%, or 17% with a trade deal, is proposed.</div>
+<div class="source">Source: The Indian Express, tariff timeline of November 26, 2026</div>
+<div class="infographic__branding"><a class="" href="https://indianexpress.com/infogenie">Express InfoGenIE</a></div>
+<div class="infogenie_XXX_end"> </div>
+</div></div></span></p>
+<p><span style="font-weight: 400">“The US will provide a preferential tariff rate quota for Indian automotive parts under Section 232 (the US law allowing tariffs on imports that threaten national security), remove additional Section 232 tariffs on certain aircraft and aircraft parts, and continue preferential tariff-free access for current exports of generic drugs and pharmaceutical ingredients from India,” the ministry said.</span></p>
+<h2><strong>Commitment to import US items worth ‘$500 bn’</strong></h2>
+<p><span style="font-weight: 400">Under the deal, if India were to purchase $500 billion worth of US items, they could include energy, aircraft and aircraft engines, GPUs and other data centre goods, coking coal, and other products. India has also opened several farm sectors, particularly apples and cotton, which directly compete with US exports.</span></p>
+<p><span style="font-weight: 400">As per the framework agreement that both countries agreed to in February, India agreed to eliminate or reduce tariffs on all US industrial goods and a wide range of US food and agricultural products, including dried distillers’ grains (DDGs), red sorghum, tree nuts, fresh and processed fruit, soybean oil, wine and spirits, and “additional products”.</span></p>
+<p><span style="font-weight: 400">Some farmers’ associations are anxious over the agreement. “Let us not forget that the per-farmer subsidies in the US were 12994 USD in 2020, which have since then increased, while India’s comparable subsidy is merely 236 USD. Similarly, the US has notified 4,998 sanitary and phytosanitary measures (SPSMs) to the WTO, compared to just 391 by India,” a farmers’ association said in a letter to PM Modi.</span></p>
+<p><span style="font-weight: 400">The association Desh Bachao Morcha claimed that the US may also attack our Minimum Support Price (MSP) system. Removal of both tariffs and non-tariff measures to subsidise agriculture and dairy exports from the US will sound the death knell for Indian farmers, they claimed.</span></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11006061"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-economics/modi-trump-g20-bilateral-whats-agreed-and-what-it-means-for-india-11006061/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-16 10:36 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

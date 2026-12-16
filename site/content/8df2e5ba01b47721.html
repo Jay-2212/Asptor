@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>How one element helped fuel the global population boom and the rise of big cities | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>How one element helped fuel the global population boom and the rise of big cities</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-16</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/ex-nitrogen-global-population_expl-econ.jpg?w=1024" alt="How one element helped fuel the global population boom and the rise of big cities">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="nitrogen fertiliser" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/ex-nitrogen-global-population_expl-econ.jpg?w=1024" width="650"/><span class="ie-custom-caption">More food per farm with less labour — a result of the industrial fixation of nitrogen as well as improved plant breeding and mechanisation — gave a boost to both population growth and mass urbanisation across the world. Photo: Express Archive</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11008070" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11008070\/en\/audio-v1-e96f3bac.m4a","aac":"https:\/\/audio.indianexpress.com\/11008070\/en\/audio-v1-e96f3bac.aac","mp3":"https:\/\/audio.indianexpress.com\/11008070\/en\/audio-v1-e96f3bac.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11008070/en/audio-v1-e96f3bac.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11008070\/hi\/audio-v1-502d6338.m4a","aac":"https:\/\/audio.indianexpress.com\/11008070\/hi\/audio-v1-502d6338.aac","mp3":"https:\/\/audio.indianexpress.com\/11008070\/hi\/audio-v1-502d6338.mp3"}' data-hindi-url="https://audio.indianexpress.com/11008070/hi/audio-v1-502d6338.m4a" data-is-premium="0" data-post-id="11008070" id="translation-audio-11008070" preload="metadata">
+<source src="https://audio.indianexpress.com/11008070/en/audio-v1-e96f3bac.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11008070/en/audio-v1-e96f3bac.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11008070/en/audio-v1-e96f3bac.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11008070">
+<div id="translation-content-body-11008070">
+<p><span style="font-weight: 400">How did the world’s population soar during the 20th century (from 1.7 billion to 6.1 billion) alongside mass urbanisation (from 16.2% to 46.8% of all people), and has continued growing (to 8.2 billion and 57.6% in 2024)?</span></p>
+<p><span style="font-weight: 400">The answer: By <strong><a class="" href="https://indianexpress.com/article/explained/explained-economics/iran-war-fossilisation-indian-farms-10657145/">cultivating surplus food</a></strong> with far fewer men and women working in farms, allowing more to move out and settle in towns and cities. That, in turn, was conditional upon addressing the nitrogen supply problem – making available this most critical nutrient required by plants to build proteins and develop stems and lush green leaves.</span></p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p><span style="font-weight: 400">A recent paper by Jeffrey D Sachs, American economist and professor at Columbia University, has shown that only after this problem was solved — through the Haber-Bosch process for “fixing” nitrogen at an industrial scale — dense populations, big cities and large states became a possibility the world over.</span></p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p><span style="font-weight: 400">Until the 20th century, “the overwhelming majority of human beings spent the overwhelming majority of their working lives producing food”, points out Sachs in a National Bureau of Economic Research working paper titled “Food Systems and The Wealth of Nations: Food, Nitrogen, People and Power over Twelve Thousand Years”.</span></p><div class="" id="taboola-mid-article-personalisation"></div>
+<p><span style="font-weight: 400">Since nitrogen set the ceiling on how much food a place or system could produce, it also determined population density (how many people that place/system could hold) and where urban centres could, if at all, come up. Nitrogen, to that extent, was “the master constraint of the pre-industrial world” and through the early part of last century.</span></p>
+<p><b>Fixing nitrogen</b></p>
+<p><span style="font-weight: 400">Nitrogen constitutes roughly 78% of the earth’s atmosphere. However, it exists there as an unreactive diatomic gas (N</span><span style="font-weight: 400">2</span><span style="font-weight: 400">) that cannot be taken up by plants.</span></p>
+<p><span style="font-weight: 400">To absorb and use nitrogen, the two atoms in the N</span><span style="font-weight: 400">2</span><span style="font-weight: 400"> molecule — held together by a super-strong triple bond — have to be split and converted into reactive compounds. Such reactive, biologically usable forms could be ammonia (NH</span><span style="font-weight: 400">3</span><span style="font-weight: 400">: one nitrogen atom bonded to three hydrogen atoms) or nitrates (NO</span><span style="font-weight: 400">3</span><span style="font-weight: 400">: one nitrogen atom bonded to three oxygen atoms).</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p><span style="font-weight: 400">Traditionally, there were only two ways of atmospheric nitrogen “fixation” or converting into reactive form.</span></p>
+<p><span style="font-weight: 400">The first was biological, involving specialised bacteria. These include rhizobium (present inside the root nodules of pulses, soyabean, and other such legume crops) and cyanobacteria (free-living microorganisms in flooded, low-oxygen fields such as rice paddies), which use a family of enzymes called nitrogenase to break N</span><span style="font-weight: 400">2</span><span style="font-weight: 400"> and combine the nitrogen atoms with hydrogen to form ammonia.</span></p>
+<p><span style="font-weight: 400">The second was natural atmospheric fixation through lightning, with the extreme heat and energy from it causing the N</span><span style="font-weight: 400">2 </span><span style="font-weight: 400">molecule to split and react with oxygen to form nitrates.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/opinion/columns/indian-agricultures-polycrisis-moment-10932297/">Indian agriculture’s polycrisis moment</a></span></div>
+<p><span style="font-weight: 400">According to Sachs, out of the world’s estimated population of 502.7 million in 1500 CE (Common Era), as much as 330.1 million or 65.7% were concentrated in lands along alluvial rivers and places of intensive paddy cultivation (the Nile, Tigris-Euphrates, Indus and Ganges, Mekong, Yangtze, Yellow and Red River) or where mixed farming with both croplands and pastures was practiced (most of Europe, northern China and a few tropical highland areas). These lands together accounted for just 12.1% of the world’s total habitable area. Thus, “the systems that fed two-thirds of humanity stood on an eighth of the land”.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p><span style="font-weight: 400">This was also mirrored in the rise of cities and empires. There were 24 cities with 100,000 or more people in 100 CE, which went up to 45 in 1000 CE, 48 in 1500 CE, and 116 in 1800 CE. Between 88% and 96% of these came up on intensive cropping or mixed farming lands.</span></p>
+<p><i><span style="font-weight: 400">Table 1</span></i><span style="font-weight: 400"> lists the great empires of the world at different historical benchmark years from 100 to 1800 CE. It can be seen that all of them had 90% or more of their subjects on settled agriculture lands, as opposed to animal herding ranges or long-fallow uncultivated lands.</span></p>
+<span class="custom-caption"><img alt="Table 1" class="lazyloading size-medium wp-image-11008138" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/ex-table-1-great-empires-at-historical-benchmark-years-.png?resize=522,600" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/ex-table-1-great-empires-at-historical-benchmark-years-.png 1240w, https://indianexpress.com/wp-content/uploads/2026/12/ex-table-1-great-empires-at-historical-benchmark-years-.png?resize=392,450 392w, https://indianexpress.com/wp-content/uploads/2026/12/ex-table-1-great-empires-at-historical-benchmark-years-.png?resize=522,600 522w, https://indianexpress.com/wp-content/uploads/2026/12/ex-table-1-great-empires-at-historical-benchmark-years-.png?resize=768,882 768w, https://indianexpress.com/wp-content/uploads/2026/12/ex-table-1-great-empires-at-historical-benchmark-years-.png?resize=353,405 353w" height="1424" sizes="(max-width: 1240px) 100vw, 1240px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="1240"/> Table 1.</span>
+<p><span style="font-weight: 400">The reason was simple: Cities and empires could only grow on the back of farming surpluses. The food, whether for kings or ordinary townspeople, had to come from the surplus of the country. And that meant being in the proximity of lands reasonably rich in nutrients for the cultivation of crops.</span></p>
+<h2><b>The Haber-Bosch breakthrough</b></h2>
+<p><span style="font-weight: 400">Crops draw nutrients from the soil through their roots and concentrate them in the parts that people eat — grain or fruit. The leftover crop residues (straw, leaves, and roots) and dung from animals are decomposed or broken down by earthworms, termites, and microbes into freshly-available nutrients. The decomposed organic matter helps replenish the nutrients that are removed by the harvested crops.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/the-scramble-for-fertilisers-10222977/">The scramble for fertilisers</a></span></div>
+<p><span style="font-weight: 400">Traditional crop agriculture was possible only on lands that enabled such replacement of nutrients that each harvest removed. Permanent cultivation was, then, dependent on alluvial lands (where flowing rivers regularly deposited nutrient-rich silt, clay, and organic matter), flooded fields (supporting free-living nitrogen-fixing bacteria in standing water), maintaining enough stock of cattle for dung, and growing pulses and legumes between main crops.</span></p>
+<p><span style="font-weight: 400">Of all the crop nutrients, the binding constraint was nitrogen. That major biogeographic constraint, as Sachs puts it, was relieved when a German chemist named Fritz Haber, in 1909, demonstrated a method to synthesise ammonia from atmospheric nitrogen and hydrogen gas at high pressure and elevated temperatures in the presence of an iron catalyst. This laboratory method was scaled up into commercial production by another German chemist and engineer, Carl Bosch, in 1913.</span></p>
+<p><span style="font-weight: 400">The Haber-Bosch process opened the doors for industrial fixation, as against biological and natural lightning-induced, of nitrogen. Sachs calculates that industrial fixation of nitrogen today, at about 150 million tonnes (mt) a year (of which 110 mt is applied as fertiliser), is more than twice that fixed by bacteria as ammonia (some 58 mt) and lightning as nitrates (5 mt).</span></p>
+<span class="custom-caption"><img alt="Table 2" class="lazyloading size-medium wp-image-11008144" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/ex-table-2-world-s-population-and-gdp-from-100-ce-.png?resize=600,434" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/ex-table-2-world-s-population-and-gdp-from-100-ce-.png 1240w, https://indianexpress.com/wp-content/uploads/2026/12/ex-table-2-world-s-population-and-gdp-from-100-ce-.png?resize=450,325 450w, https://indianexpress.com/wp-content/uploads/2026/12/ex-table-2-world-s-population-and-gdp-from-100-ce-.png?resize=600,434 600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-table-2-world-s-population-and-gdp-from-100-ce-.png?resize=768,555 768w, https://indianexpress.com/wp-content/uploads/2026/12/ex-table-2-world-s-population-and-gdp-from-100-ce-.png?resize=560,405 560w" height="896" sizes="(max-width: 1240px) 100vw, 1240px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="1240"/> Table 2.</span>
+<p><span style="font-weight: 400">The increase in the world’s population was gradual from 237 million to 960 million between 100 and 1800 AD. It was more marked, from 960 million to 1.7 billion, during the 19th century. Sachs attributes that largely to fewer deaths from smallpox, plague, and other infectious diseases — thanks to vaccination, sanitation, and clean water interventions — rather than to more food per person.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p><span style="font-weight: 400">The delivery of sizeable food surpluses from farms happened only after the Haber-Bosch process removed nitrogen as a constraint on supply. More food per farm with less labour — a result of the industrial fixation of nitrogen as well as improved plant breeding and mechanisation — gave a boost to both population growth and mass urbanisation across the world. Earlier, nitrogen limited what a hectare produced and restricted food availability limited how densely people could live or how much economies could grow beyond agriculture.</span></p>
+<p><span style="font-weight: 400">Those limits were broken during the 20th century, with the world’s population multiplying 3.7 times and GDP per head 4.8 times (</span><i><span style="font-weight: 400">Table 2</span></i><span style="font-weight: 400">). And that trend has persisted in the current century too.</span></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11008070"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/harish-damodaran/">
+<figure>
+<img alt="Harish Damodaran" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2014/10/harish1.jpg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/harish-damodaran/"><span></span>Harish Damodaran</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="2195331"></div><div class="follow_author_title" data-id="Harish Damodaran"></div><div class="follow_author_slug" data-id="harish-damodaran"></div></div></div></span>
+<div class="author-social">
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Harish Damodaran is National Rural Affairs &amp; Agriculture Editor of The Indian Express. A journal...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/harish-damodaran/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December sixteenth, twenty twenty-six, at fifty-five minutes past one in the afternoon."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-economics/" href="https://indianexpress.com/about/explained-economics/">Explained Economics</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-economics/nitrogen-fertilisers-haber-bosch-process-population-urbanisation-11008070/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-16 10:36 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Why the Geminid meteor shower is unique among sky shows | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Why the Geminid meteor shower is unique among sky shows</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-16</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/Cascading_Meteors_Over_KPNO_iotw2514a.jpg?w=1024" alt="Why the Geminid meteor shower is unique among sky shows">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Meteors from the annual Geminid shower streak across the night sky above the decommissioned McMath-Pierce Solar Telescope (Wikimedia Commons)" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/Cascading_Meteors_Over_KPNO_iotw2514a.jpg?w=1024" width="650"/><span class="ie-custom-caption">Meteors from the annual Geminid shower streak across the night sky above the decommissioned McMath-Pierce Solar Telescope (Wikimedia Commons)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11005422" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11005422\/en\/audio-v1-e3bc2133.m4a","aac":"https:\/\/audio.indianexpress.com\/11005422\/en\/audio-v1-e3bc2133.aac","mp3":"https:\/\/audio.indianexpress.com\/11005422\/en\/audio-v1-e3bc2133.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11005422/en/audio-v1-e3bc2133.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="11005422" id="translation-audio-11005422" preload="metadata">
+<source src="https://audio.indianexpress.com/11005422/en/audio-v1-e3bc2133.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11005422/en/audio-v1-e3bc2133.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11005422/en/audio-v1-e3bc2133.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11005422">
+<div id="translation-content-body-11005422">
+<p dir="ltr">Since the dawn of time, the occurrence of meteor showers has consistently captivated mankind’s attention. <a href="https://indianexpress.com/article/india/geminid-meteor-shower-2026-india-when-where-to-watch-how-best-time-11003988/"><strong>On December 14 and 15</strong></a>, the strongest and most reliable annual meteor shower display the Earth experiences shall reach its peak and light up the night sky.</p>
+<p dir="ltr">Active annually in the month of December, the Geminid showers can produce up to 120 meteors per hour at peak activity under ideal dark-sky conditions. This year, viewers also benefit from a waxing crescent moon, which sets by mid-evening, leaving clearer skies.</p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p dir="ltr">So, what exactly are the Geminid showers and why are they considered unique?</p> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<h3 dir="ltr">What is a meteor shower?</h3>
+<p dir="ltr">Meteor showers are commonly known as “shooting stars”. They are not, however, light emitted from a star but streaks of light created by the friction caused when Earth’s atmosphere interacts with space debris or other chunks.</p><div class="ie-premium-content-block paywall container-wall-exclusive"><div class="" id="taboola-mid-article-personalisation"></div>
+<p dir="ltr">When the Earth passes through streams of dust and rock during its revolution of the Sun, that meeting leads to a meteor shower. The dust and rock may be left by other matter, such as comets or asteroids. The pressure and friction vaporises the rock and causes the surrounding gas molecules to glow — appearing as a brief trail.</p>
+<h2 dir="ltr">Where does the Geminid shower come from?</h2>
+<p dir="ltr">The Geminid showers derive their name from the constellation Gemini, because the meteors appear to radiate outward from a star inside Gemini when traced backwards. But Gemini’s stars play no role. That is, however, untrue, and the stars of Gemini play no role.</p>
+<p dir="ltr">During the Geminids, sand- to pea-sized particles slam into Earth’s atmosphere at roughly 35 kilometres per second (about 126,000 km/h) — according to NASA and the American Meteor Society (AMS).</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p dir="ltr">Most meteors begin glowing at altitudes of 80 to 100 km above the ground, though dense Geminid fragments penetrate deeper, disintegrating at heights down to roughly 39 km.</p>
+<h3 dir="ltr">Why are the Geminids considered unique?</h3>
+<p dir="ltr">Of the multitude of meteor showers that take place, almost all of them owe their origins to fragile dust trails shed by icy comets. The Geminids, however, do not fall in this category.</p>
+<p dir="ltr">In 1983, a near-Earth object — one whose path is near Earth’s orbit — was discovered and designated 3200 Phaethon. Not so long after, 3200 Phaethon’s orbit was linked to the Geminid debris stream and in December 2017, it was shown that Phaethon was a spheroidal, rocky asteroid rather than an icy comet.</p>
+<p dir="ltr">The rocky body follows a 524-day cycle and swings closer to the Sun than Mercury, reaching a minimum distance of 20.9 million kilometers compared to Earth’s 147.1 million. The surface is baked at great temperatures and it has been given the nickname of a rock comet because of a faint tail it spouts.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p dir="ltr"><div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-what-is-perseid-meteor-shower-5900147/">Explained: What is Perseid Meteor Shower?</a></span></div></p>
+<p dir="ltr">A 2023 study in The Planetary Science Journal led by Qicheng Zhang of the California Institute of Technology (Caltech) — using data from the joint ESA–NASA Solar and Heliospheric Observatory (SOHO) — demonstrated that the tail actually consists of glowing sodium gas vaporizing out of the scorching rock.</p>
+<p dir="ltr">That discovery means a few things of note.</p>
+<p dir="ltr">First, rock chunks or meteoroids from Phaethon are denser than the usual “fluffy” comet dust. They also enter Earth’s atmosphere at slower speeds and produce bright streaks. They may also have distinct colours as trace metals burn in the sky.</p>
+<p dir="ltr">The Geminids, also a modern discovery, were first recorded in 1862 as a modest shower of 10 to 20 meteors per hour. Over the past 160 years, Jupiter’s gravitational pull has gradually nudged the thickest core of Phaethon’s debris stream closer to Earth’s orbit, steadily turning a faint 19th-century display into the strongest annual meteor shower visible today.</p>
+<p dir="ltr"><strong>Will the shower be visible in India?</strong></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p dir="ltr">A meteor shower’s visibility is better than that of other events, like a solar eclipse.</p>
+<p dir="ltr">The key component on which a region’s visibility depends is the latitude at which it lays or specifically, in this case, how high the constellation Gemini climbs above the local horizon. Given that Gemini sits in the northern celestial hemisphere, locations farther south see fewer showers. India’s position puts it at an advantage and across major cities, Gemini rises in the east-northeast between 6.05 pm and 7.40 pm while climbing overhead post 2 am.</p>
+<p dir="ltr">The showers will be visible throughout the country technically, though dry and unobstructed rural regions and areas well away from urban light centres shall have considerably better visibility.</p>
+<p dir="ltr">Even with favorable geometry, local sky darkness — measured on the nine-level scale created by astronomer John E Bortle in Sky &amp; Telescope in 2001 — dictates how many meteors are visible. Heavy urban light pollution (Class 8 to 9 on the Bortle scale in cities such as Delhi) and December winter smog across northern India wash out all but the brightest streaks.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p dir="ltr"><span id="gmail-docs-internal-guid-2abb731b-7fff-55e9-76da-d89a013742a0">In Ladakh, Hanle — where the Indian Institute of Astrophysics notified India’s first official Dark Sky Reserve in 2022 — offers dry, minimal glare skies. Another notable viewing option is the Dark Sky Park inside the Pench tiger reserve, which the Maharashtra Forest Department launched to curb artificial lighting around nocturnal wildlife and their habitat.</span></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11005422"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December fourteenth, twenty twenty-six, at twenty-seven minutes past six in the evening."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-sci-tech/" href="https://indianexpress.com/about/explained-sci-tech/">Explained Sci-Tech</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-sci-tech/why-the-geminid-meteor-shower-is-unique-among-sky-shows-11005422/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-16 10:36 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

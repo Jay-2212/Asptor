@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>The dam China is building in Tibet has a new engineering breakthrough: What it means for India | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>The dam China is building in Tibet has a new engineering breakthrough: What it means for India</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-16</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/Yarlung_Tsangpo.jpg?w=1024" alt="The dam China is building in Tibet has a new engineering breakthrough: What it means for India">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="disc-paragraph story_details" id="pcl-full-content">
+<div class="translation-content translation-content-en" id="translation-content-en-11004064">
+<div id="translation-content-body-11004064">
+<p>The world’s largest hydroelectric project, with a <a href="https://indianexpress.com/article/explained/why-china-is-building-the-worlds-largest-dam-on-the-tsangpo-how-india-may-be-impacted-9758927/"><strong>widely reported capacity of 60 GW</strong></a>, is taking shape at Medog in Tibet, close to Arunachal Pradesh. Satellite imagery shows heavy construction linked to its water diversion works.</p><div class="ie-premium-content-block paywall container-wall-exclusive" style="display: none;">
+<span class="custom-caption"><img alt="Figure 1: Construction activity at a site associated with the lower Yarlung Tsangpo project, including a tunnel works yard, tunnel-segment factory and spoil stockpiles. (Satellite image © 2026 Planet Labs PBC, 8 September 2026; annotation: Author)" class="lazyloading wp-image-11004118 size-medium" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/Figure-1-updated.jpeg?resize=486,600" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/Figure-1-updated.jpeg 920w, https://indianexpress.com/wp-content/uploads/2026/12/Figure-1-updated.jpeg?resize=365,450 365w, https://indianexpress.com/wp-content/uploads/2026/12/Figure-1-updated.jpeg?resize=486,600 486w, https://indianexpress.com/wp-content/uploads/2026/12/Figure-1-updated.jpeg?resize=768,947 768w, https://indianexpress.com/wp-content/uploads/2026/12/Figure-1-updated.jpeg?resize=328,405 328w" height="1135" sizes="(max-width: 920px) 100vw, 920px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="920"/> Figure 1: Construction activity at a site associated with the lower Yarlung Tsangpo project, including a tunnel works yard, tunnel-segment factory and spoil stockpiles. (Satellite image © 2026 Planet Labs PBC, 8 September 2026; annotation: Author)</span>
+<p>While India’s attention is on the Yarlung Tsangpo, an instructive advance is under way about 310 kilometres east, on the Yuqu River, a tributary of the Salween.</p><div class="adboxtop adsizes"><div class="ie-adtext">Advertisement</div><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250"></div></div><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<span class="custom-caption"><img alt="Figure 2: The locations of the two hydropower projects overlaid on satellite imagery. A. Medog (the world's largest hydropower project in the making); B. Zala hydropower project. Source: Base map, Google Earth; Map: Author." class="lazyloading size-full wp-image-11004073" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/Fig-2.jpg" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/Fig-2.jpg 512w, https://indianexpress.com/wp-content/uploads/2026/12/Fig-2.jpg?resize=450,197 450w" height="224" sizes="(max-width: 512px) 100vw, 512px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="512"/> Figure 2: The locations of the two hydropower projects overlaid on satellite imagery. A. Medog (the world’s largest hydropower project in the making); B. Zala hydropower project. (Base map, Google Earth; Map: Author)</span>
+<p>The two projects lie in different basins but rest on the same idea: tunnel across a sharp river bend and capture a fall the river takes many kilometres to descend.</p>
+<p>On December 6, China announced the installation of the runner for the world’s largest-capacity impulse turbine at the Datang Zala Hydropower Station. The runner is the wheel of buckets that high-speed water jets strike to turn the generator. At about 6.2 metres across and 80 tonnes, it drives a 500 MW unit, beating the previous record of 423 MW at Switzerland’s Bieudron power station. The first unit is now ready for testing.</p>
+<blockquote class="twitter-tweet">
+<p dir="ltr" lang="en">In my new explainer for @IndianExpress, I look at how China is turning river bends into power and why the Zala Hydropower Project matters for the Medog Mega Hydropower Project, near India’s Arunachal Pradesh.</p>
+<p>A river falls 671 m, and a turbine catches it at ~400 km/h. China’s Zala station now runs the world’s largest impulse turbines, 500 MW each. 🧵↓</p>
+<p>— Dr Y Nithiyanandam (@prof_nithiya) <a class="" href="https://x.com/prof_nithiya/status/2132164259237028277?ref_src=twsrc%5Etfw" rel="nofollow, noopener" target="_blank">December 13, 2026</a></p></blockquote>
+<p>For China, whose earlier domestic benchmark was 150 MW, this is a more than threefold jump. The next frontier appears to be 800 MW units for the Yarlung Tsangpo.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<span class="custom-caption"><img alt="Figure 3: The turbine runner of a 500 MW impulse hydropower unit at the Datang Zala Hydropower Station in Xizang (Tibet), photographed on December 6, 2026. Source: Xinhua." class="lazyloading size-full wp-image-11004087" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/Fig-3.jpg" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/Fig-3.jpg 512w, https://indianexpress.com/wp-content/uploads/2026/12/Fig-3.jpg?resize=450,295 450w" height="336" sizes="(max-width: 512px) 100vw, 512px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="512"/> Figure 3: The turbine runner of a 500 MW impulse hydropower unit at the Datang Zala Hydropower Station in Xizang (Tibet), photographed on December 6, 2026. (Xinhua)</span>
+<p><strong>Geography as an economic advantage</strong></p><div class="desktop-full-ad"><div class="adsbox970x90" style=""><div class="ie-adtext">Advertisement</div><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_728X90"></div></div></div>
+<p>At Zala, the Yuqu River makes a nearly 60-kilometre bend shaped like the Chinese character “ji” (几), falling nearly 700 metres along the way; about 671 metres of this is available at the turbines. The 1,015 MW project is expected to generate nearly four billion units a year.</p>
+<p>The same approach, on a far larger scale, is being used at the Great Bend of the Yarlung Tsangpo, where the river falls about 2,000 metres within a straight-line distance of roughly 50 kilometres. With an estimated investment of 1.2 trillion yuan ($168 billion) and five cascade stations, that project is expected to generate around 300 billion units a year.</p>
+<p>The power a turbine produces depends on the volume of water passing through it and the head, the height that water falls. Conventional projects build tall dams to create head; diversion projects borrow it from the terrain and need far less storage. Zala’s regulating storage is just 1.36 million cubic metres.</p>
+<span class="custom-caption"><img alt="Figure 4: Longitudinal elevation profiles of the Yuqu River at Zala and the Yarlung Tsangpo at the Great Bend, drawn on identical scales and compared with a direct intake–outlet connection. Representative figure only. (Author)" class="lazyloading wp-image-11004124 size-full" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/Bends-of-rivers.jpg" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/Bends-of-rivers.jpg 920w, https://indianexpress.com/wp-content/uploads/2026/12/Bends-of-rivers.jpg?resize=450,287 450w, https://indianexpress.com/wp-content/uploads/2026/12/Bends-of-rivers.jpg?resize=600,383 600w, https://indianexpress.com/wp-content/uploads/2026/12/Bends-of-rivers.jpg?resize=768,490 768w, https://indianexpress.com/wp-content/uploads/2026/12/Bends-of-rivers.jpg?resize=635,405 635w" height="587" sizes="(max-width: 920px) 100vw, 920px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="920"/> Figure 4: Longitudinal elevation profiles of the Yuqu River at Zala and the Yarlung Tsangpo at the Great Bend, drawn on identical scales and compared with a direct intake–outlet connection. Representative figure only. (Author)</span>
+<p>Impulse turbines are normally built for high heads and modest flows. Bieudron’s units work under a head of nearly 1,900 metres with only 25 cubic metres of water per second. Zala reverses that balance: a 671-metre head but 84.4 cubic metres per second, more than three times Bieudron’s flow. Handling that volume needs a far larger runner; earlier ones were little more than four metres across. That is the real engineering achievement.</p>
+<p>Diversion has a hydrological cost too. The water is not consumed; it rejoins the river below the powerhouse. But the bend itself is left with much less water, so Zala’s dam includes an ecological power station and a fishway to keep it flowing. At Medog, the stretch left short of water would be the Great Bend gorge, known for its rich biodiversity.</p>
+<p><strong>From 500 MW to 800 MW</strong></p>
+<p>A Chinese industry research report by Great Wall Securities, published in August 2025, describes the turbine work at Zala as technological preparation and an engineering demonstration for the lower Yarlung Tsangpo project. It expects impulse units of about 800 MW for the mega project, a further 60 per cent increase. The figure is not yet official, but it shows where China’s technology is heading.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/india/arunachal-pradesh-siang-valley-hydel-project-protests-10918645/">Once against dams, now backing one: China’s shadow over Arunachal politics</a></span></div>
+<p>How the runner was made is equally telling. According to Xinhua, more than 90 per cent of its manufacturing used digital and intelligent equipment, including laser and arc additive manufacturing, and its buckets are designed to withstand around 15 billion water-jet impacts over their life.</p>
+<p>Dongfang Electric and Harbin Electric each built one unit, and even the 240- to 300-tonne inlet valves, once imported, were made at home. The manufacturing process reflects broader gains in materials science, robotics and precision engineering. How the units perform under changing river conditions will be worth watching.</p>
+<p><strong>Scientific preparations began much earlier</strong></p>
+<p>Chinese reports show that geological studies for the lower Yarlung Tsangpo project began as early as 2009, sixteen years before construction. In 2022, researchers from Tsinghua University and the Chinese Academy of Sciences published a geospatial assessment of geological hazards and hydropower suitability across Tibet, identifying the Qiangna–Bangxin section of the Great Bend as the most suitable.</p>
+<p>The study’s funders included the Second Tibetan Plateau Scientific Expedition, the National Natural Science Foundation of China and the China Three Gorges Group. It is a telling example of how closely science, state funding and hydropower companies work together.</p>
+<p><strong>Risks and technology are progressing in parallel</strong></p>
+<p>The geology that creates this potential also makes the eastern Himalayas one of the hardest places in the world to build.</p>
+<p>A recent study mapped at least 2,390 landslides larger than a hectare across the Yarlung Tsangpo basin, covering nearly 1,088 square kilometres. In 2000, a giant landslide dammed the Yigong river; when the dam burst that June, a flash flood on the Siang killed 26 people in Arunachal Pradesh and swept away three bridges. In 2018, landslides at Sedongpu blocked the Yarlung Tsangpo itself.</p>
+<p>Sediment is another challenge. Fast, silt-laden water wears away turbine buckets and nozzles. At Tiechanghe, a Chinese station with a 725-metre head, sediment damaged the imported runner so badly that Dongfang Electric had to build a replacement. Dongfang has since opened a base in Nyingchi with a laboratory that tests sediment wear on impulse turbines.</p>
+<p>China, in short, is not proceeding blind. But technology does not remove geological uncertainty, and the effects of extreme events and changing river behaviour need not stop at China’s borders.</p>
+<p><strong>What should India be looking at?</strong></p>
+<p>India’s assessment must go beyond watching Medog or asking whether China can turn off the Brahmaputra. A diversion project returns its water to the river; what may change downstream is the flow pattern, the sediment load and the hazards that begin in the gorge.</p>
+<p>Even China is still looking for answers. Since 2019, its scientists have run a dedicated network observing water vapour, clouds and rainfall along the Great Bend, yet they report that satellites underestimate rainfall there and that heavy monsoon downpours remain hard to model.</p>
+<p>India works with less data, as China’s agreement to share Brahmaputra flood-season data lapsed in June 2023. Its existing work on glacial lakes, landslides and flood forecasting offers a base to build on. Expertise now spread across ministries, institutes and universities could come together in one national programme with a geospatial foundation, combining satellite observation with river gauging, sediment sampling and geological measurement on the Siang and the Brahmaputra.</p>
+<p>As Chinese engineering advances upstream, India’s priority should be building the scientific capacity to monitor what follows downstream.</p>
+<p><em>The author is a professor and Head of the Geospatial Research Programme at Takshashila Institution in <a class="" href="https://indianexpress.com/section/cities/bangalore/" rel="noamphtml">Bengaluru</a>.</em></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11004064"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/china-dam-tibet-arunachal-breakthrough-impact-india-11004064/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-16 10:36 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

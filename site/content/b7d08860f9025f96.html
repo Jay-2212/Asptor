@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Jensen Huang scandal: As more affairs emerge, a timeline of revelations, denials | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Jensen Huang scandal: As more affairs emerge, a timeline of revelations, denials</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-16</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/ex-jensen-huang-nvidia-scandal_expl-glob.jpg?w=1024" alt="Jensen Huang scandal: As more affairs emerge, a timeline of revelations, denials">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Jensen Huang" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/ex-jensen-huang-nvidia-scandal_expl-glob.jpg?w=1024" width="650"/><span class="ie-custom-caption">Nvidia CEO Jensen Huang during the Senate Committee hearing on Capitol Hill in Washington, DC, on December 3, 2026. Photo: AP/Mark Schiefelbein</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11007923" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11007923\/en\/audio-v1-bcb7851e.m4a","aac":"https:\/\/audio.indianexpress.com\/11007923\/en\/audio-v1-bcb7851e.aac","mp3":"https:\/\/audio.indianexpress.com\/11007923\/en\/audio-v1-bcb7851e.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11007923/en/audio-v1-bcb7851e.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11007923\/hi\/audio-v1-1e581a61.m4a","aac":"https:\/\/audio.indianexpress.com\/11007923\/hi\/audio-v1-1e581a61.aac","mp3":"https:\/\/audio.indianexpress.com\/11007923\/hi\/audio-v1-1e581a61.mp3"}' data-hindi-url="https://audio.indianexpress.com/11007923/hi/audio-v1-1e581a61.m4a" data-is-premium="0" data-post-id="11007923" id="translation-audio-11007923" preload="metadata">
+<source src="https://audio.indianexpress.com/11007923/en/audio-v1-bcb7851e.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11007923/en/audio-v1-bcb7851e.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11007923/en/audio-v1-bcb7851e.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11007923">
+<div id="translation-content-body-11007923">
+<p><span style="font-weight: 400">Nvidia chief executive <strong><a class="" href="https://indianexpress.com/article/world/us-news/jensen-huang-affairs-foreign-nationals-house-intelligence-testimony-nvidia-alice-huang-11007583/">Jensen Huang</a></strong> has acknowledged having extramarital affairs with more foreign nationals, including a woman in Taiwan and at least one other foreign woman, during a classified congressional hearing last week, according to reports by </span><i><span style="font-weight: 400">The New York Times</span></i><span style="font-weight: 400"> and </span><i><span style="font-weight: 400">Reuters</span></i><span style="font-weight: 400">.</span></p>
+<p><span style="font-weight: 400">The latest disclosures, the details of which remain sparse, add to a growing list of revelations about the personal conduct of the world’s most prominent artificial intelligence (AI) chipmaker’s chief executive. A spokesperson for Huang maintained that his earlier testimony before Congress, in which he said he had not had other affairs with foreign nationals after 2023, remained accurate.</span></p><div class="ie-premium-content-block paywall container-wall-exclusive"><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p><span style="font-weight: 400">Over the past several weeks, what began as revelations about Huang’s relationship with Alice Huang, a suspected Chinese spy, has snowballed into a scandal encompassing multiple extramarital affairs, allegations of sophisticated chip smuggling operations, corporate governance failures at Nvidia, and political intervention by US President <a class="" href="https://indianexpress.com/about/donald-trump/" rel="noamphtml">Donald Trump</a> to secure Huang’s return as CEO.</span></p> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p><span style="font-weight: 400">Here is a chronology of the key developments in the scandal.</span></p>
+<p><b>2024-25: The US investigation into Megaspeed</b></p><div class="" id="taboola-mid-article-personalisation"></div>
+<p><span style="font-weight: 400">The origins of the scandal can be traced to an investigation launched in 2024 by the US Department of Commerce into Megaspeed, a Singapore-based company suspected of diverting advanced Nvidia chips to China in violation of American export restrictions.</span></p>
+<p><span style="font-weight: 400">In May 2025, American investigators sought information from Nvidia about its sales to Megaspeed. The following month, Nvidia stopped selling chips to the company. In December 2025, US federal prosecutors served Nvidia with a grand jury subpoena seeking information about Megaspeed and associated entities and individuals.</span></p>
+<p><span style="font-weight: 400">Central to the controversy is Alice Huang, a former chief executive of Megaspeed, who was involved in an extramarital relationship with the Nvidia founder.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-global/jensen-huang-affairs-chips-china-testimony-10991046/">New affair, AI chips smuggled to China, and more: What Jensen Huang revealed in bruising testimony</a></span></div>
+<p><b>October 29, 2026: The suspected Chinese spy revelations</b></p>
+<p><i><span style="font-weight: 400">The New York Times</span></i><span style="font-weight: 400"> reported that American intelligence officials suspected Alice of working on behalf of Chinese intelligence and were concerned about her close relationship with the Nvidia CEO.</span></p>
+<p><span style="font-weight: 400">The revelations were particularly significant given Nvidia’s centrality to the geopolitical contest between the US and China over AI supremacy, and Jensen Huang’s sustained lobbying of the Trump administration to ease export restrictions on advanced chips to China.</span></p>
+<p><span style="font-weight: 400">The US has imposed restrictions on such shipments amid concerns that American technology could be used to advance China’s military and intelligence capabilities. Beijing has denied the allegations concerning Alice’s association with Chinese intelligence.</span></p>
+<p><b>November 8: Huang admits to an extramarital affair</b></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p><span style="font-weight: 400">As scrutiny over his relationship intensified, Huang acknowledged in a communication to Nvidia employees that he had been unfaithful to his wife and apologised to his family and colleagues.</span></p>
+<p><span style="font-weight: 400">That day, Nvidia’s board announced an independent investigation into reports that Huang had been targeted by a foreign intelligence operation. At the time, the board said it had no indication that American national security or Nvidia’s confidential information had been compromised.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-ai/what-jensen-huangs-return-means-for-nvidia-and-the-ai-ecosystem-10975374/">What Jensen Huang’s return means for Nvidia and the AI ecosystem</a></span></div>
+<p><b>November 11-12: Another affair surfaces, Huang resigns</b></p>
+<p><span style="font-weight: 400">Reports emerge that Huang had also been involved in an extramarital affair with Kimberly Powell, Nvidia’s vice president of healthcare, who reported to him.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p><span style="font-weight: 400">On November 12, Nvidia announced Huang’s resignation as CEO and board member, and appointed chief financial officer Colette Kress as interim CEO.</span></p>
+<p><span style="font-weight: 400">Subsequent regulatory disclosures revealed that the board had accepted Huang’s resignation the previous day, after determining that he had not been forthcoming about his relationships.</span></p>
+<h2><b>November 17-23: Trump intervenes, Huang returns</b></h2>
+<p><span style="font-weight: 400">Despite growing political pressure, Nvidia’s board publicly ruled out reinstating Huang on November 17 and said it was looking for a permanent successor. But Trump, who had publicly defended Huang since the scandal broke, expressed his desire to see the Nvidia founder return to the company.</span></p>
+<p><span style="font-weight: 400">On November 23, Nvidia announced that its board had unanimously decided to reinstate Huang, after receiving assurances from senior US government officials regarding national security concerns.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p><span style="font-weight: 400">Huang’s reinstatement drew criticism from lawmakers across party lines, with questions being raised about the independence of Nvidia’s board and the extent of the White House’s involvement in its decision.</span></p>
+<p><b>December 1-4: A series of bruising congressional hearings</b></p>
+<p><span style="font-weight: 400">In appearances before American lawmakers, Huang acknowledged that Nvidia’s advanced chips were being illegally diverted to China, although he maintained that the diversions were occurring further down the company’s supply chain.</span></p>
+<span class="custom-caption"><img alt="Jensen Huang" class="lazyloading size-medium wp-image-11007936" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/ex-jensen-huang.jpg?resize=600,338" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/ex-jensen-huang.jpg 1600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-jensen-huang.jpg?resize=450,253 450w, https://indianexpress.com/wp-content/uploads/2026/12/ex-jensen-huang.jpg?resize=600,338 600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-jensen-huang.jpg?resize=768,432 768w, https://indianexpress.com/wp-content/uploads/2026/12/ex-jensen-huang.jpg?resize=720,405 720w, https://indianexpress.com/wp-content/uploads/2026/12/ex-jensen-huang.jpg?resize=1536,864 1536w, https://indianexpress.com/wp-content/uploads/2026/12/ex-jensen-huang.jpg?resize=150,83 150w" height="900" sizes="(max-width: 1600px) 100vw, 1600px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="1600"/> Nvidia CEO Jensen Huang swears in to testify before the Senate Committee on Capitol Hill in Washington, on December 3, 2026. Photo: AP/PTI</span>
+<p><span style="font-weight: 400">During a public Senate hearing on December 3, Huang admitted to an additional extramarital affair with an executive at the chipmaker. He also acknowledged that he had held a US government security clearance but had not reported his relationship with Alice to federal authorities, maintaining that his lawyers had advised him against doing so.</span></p>
+<p><span style="font-weight: 400">He denied having knowingly shared sensitive information with Alice, or having been aware of her suspected intelligence links before the allegations appeared in the media.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p><b>December 9: Nvidia flags governance failures, cuts Huang’s salary to $1</b></p>
+<p><span style="font-weight: 400">In a delayed quarterly regulatory filing, Nvidia disclosed serious deficiencies in its financial reporting controls, deficiencies in the reporting of potential conflicts of interest involving executives, and problems with the escalation of internal whistleblower complaints.</span></p>
+<p><span style="font-weight: 400">The company also disclosed that Huang’s annual base salary had been reduced to $1 until the end of its 2028 financial year, and that he had forfeited unvested stock awards potentially worth $189 million following his resignation.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">More in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/nvidia-crisis-sec-filing-jensen-huang-us-probe-china-risks-10999445/">Why Jensen Huang’s salary has been cut to $1: What Nvidia said in its filings</a></span></div>
+<p><b>December 10-16: More affairs with foreign nationals come to light</b></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_6_300X250"></div></div>
+<p><span style="font-weight: 400">Huang appeared before the House Intelligence Committee in a classified hearing on December 10, during which he expressed regret over his handling of his electronic devices and his relationship with Alice.</span></p>
+<p><span style="font-weight: 400">According to the latest media reports, it was during this hearing that Huang disclosed additional sexual encounters with foreign nationals. The identities of the women and the period during which these relationships occurred have not been established publicly.</span></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11007923"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/soumyarendra-barik/">
+<figure>
+<img alt="Soumyarendra Barik" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://indianexpress.com/wp-content/themes/indianexpress/images/avatar-default.png?w=40" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/soumyarendra-barik/"><span></span>Soumyarendra Barik</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="7756264"></div><div class="follow_author_title" data-id="Soumyarendra Barik"></div><div class="follow_author_slug" data-id="soumyarendra-barik"></div></div></div></span>
+<div class="author-social">
+<div class="author-twitter">
+<a href="https://twitter.com/imsoumyarendra">
+<img alt="twitter" height="20" loading="lazy" src="https://indianexpress.com/wp-content/themes/indianexpress/images/x-story.svg" width="20"/>
+</a>
+</div>
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Soumyarendra Barik is a Special Correspondent with The Indian Express, specializing in the complex a...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/soumyarendra-barik/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December sixteenth, twenty twenty-six, at sixteen minutes past twelve in the afternoon."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-global/" href="https://indianexpress.com/about/explained-global/">Explained Global</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-global/jensen-huang-nvidia-scandal-timeline-affairs-chips-megaspeed-china-11007923/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-16 10:36 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>
