@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Nipah in Telangana: Is the virus spreading and forming new hotspots? | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Nipah in Telangana: Is the virus spreading and forming new hotspots?</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-21</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/nipah_b26aa7.jpg?w=1024" alt="Nipah in Telangana: Is the virus spreading and forming new hotspots?">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="The presence of Nipah virus in bats does not automatically translate into human outbreaks. (Magnific)" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/nipah_b26aa7.jpg?w=1024" width="650"/><span class="ie-custom-caption">The presence of Nipah virus in bats does not automatically translate into human outbreaks. (Magnific)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11007291" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11007291\/en\/audio-v1-d4a439af.m4a","aac":"https:\/\/audio.indianexpress.com\/11007291\/en\/audio-v1-d4a439af.aac","mp3":"https:\/\/audio.indianexpress.com\/11007291\/en\/audio-v1-d4a439af.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11007291/en/audio-v1-d4a439af.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="11007291" id="translation-audio-11007291" preload="metadata">
+<source src="https://audio.indianexpress.com/11007291/en/audio-v1-d4a439af.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11007291/en/audio-v1-d4a439af.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11007291/en/audio-v1-d4a439af.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11007291">
+<div id="translation-content-body-11007291">
+<p>The Nipah virus outbreak in Telangana has raised fresh concerns about the geographical spread of the infection in India, the possibility of human-to-human transmission, and the country’s ability to detect spillovers before they turn into outbreaks.</p>
+<p><a href="https://indianexpress.com/article/opinion/editorials/nipah-virus-telangana-one-health-approach-11000543/"><strong>Nipah is a zoonotic virus</strong></a>, meaning it can spread from animals to humans. Fruit bats, particularly<em> Pteropus medius</em> (the Indian flying fox), are recognised as its natural reservoir. Humans can become infected through exposure to contaminated food, including raw date-palm sap, as in Telangana, or through close contact with infected people.</p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>Although human-to-human transmission has been documented in previous outbreaks, the virus has not demonstrated sustained community transmission on the scale seen with more transmissible respiratory infections, according to <strong>Dr Gagandeep Kang</strong>, Director of Enterics, Diagnostics, Genomics and Epidemiology (Global Health) at the Gates Foundation.</p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>The presence of the virus in bats does not automatically translate into human outbreaks. The critical factor is the interface between wildlife, human activity, food practices and the healthcare system.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<h2>This is the first time that Nipah has spread beyond known hotspots of Kerala and Bengal and is being reported from Telangana. Which areas in India are geographically prone to becoming hotspots in the future?</h2>
+<p>Spillover risk requires overlap between <em>Pteropus medius</em> (the Indian flying fox) and human exposure. That points to three kinds of places:</p>
+<p>1) Date-palm-sap and toddy belts. These include the Gangetic plains of West Bengal and the toddy-consuming districts of Telangana, Andhra Pradesh, Karnataka, Tamil Nadu and Odisha.</p>
+<p>2) Fruit-orchard and plantation landscapes in Kerala and coastal Karnataka.</p>
+<p>3) Peri-urban areas where bat roosts sit near villages and farms.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p><em>P. medius</em> ranges across almost all of India, and past serosurveys (population-based studies that test blood samples for specific antibodies of infections) have found Nipah antibodies in bats in many states. The virus is probably much more widely present in bats than human cases suggest. Human spillover needs a specific exposure, such as raw sap, fallen fruit or a roost near homes.</p>
+<p>Naming individual districts is speculation. The better framing is “where bats, sap or fruit and people meet, and where surveillance is thin.”</p>
+<span class="embed-youtube" style="text-align:center; display: block;"></span>
+<h2>There have been reports of genetic mutations and differences between Nipah virus lineages, including the BD.2 and BD.3 lineages. What about the virus involved in the Telangana outbreak?</h2>
+<p>There is no information that any mutations are changing virus behaviour. Sequencing can be informative, but understanding virus behaviour requires careful tracking of infections in the community. We know that genotype M and genotype B behave differently, with the Malaysian strain passing through pigs before getting to humans and having a lower case fatality rate.</p>
+<p>Earlier Indian outbreaks (West Bengal, Kerala) belong to the Bangladesh-associated genotype (NiV-B), and the Kerala viruses form their own distinct cluster within it. The key question genomics can answer with a small number of cases is whether the virus is closely related to a local bat strain (a fresh spillover) or to a previous human outbreak.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p><strong>What evidence is emerging from Telangana about secondary transmission, or that between humans?</strong></p>
+<p>Evidence so far is limited but what we have seen is consistent with known Nipah behaviour. A staff nurse at a private Karimnagar hospital died after caring for a patient from Jagtial, which is a probable nosocomial or hospital-acquired infection. A seventh case was reported on December 12. Nearly 700 contacts are under quarantine or isolation, and the cluster remains confined to Jagtial and Karimnagar. Human-to-human spread via close contact and body fluids is known for Nipah and was seen in earlier outbreaks (Bangladesh, Siliguri 2001, Kerala 2018).</p>
+<p>To show increased transmissibility, you would need epidemiological evidence, which involves clear documentation of a higher secondary attack rate (person-to-person spread) and an effective reproduction number higher than the historical benchmarks, which are low (R well below 1 in most clusters). Longer transmission chains (person-to-person-to-person), spread outside household and hospital settings, and more transmission from mild cases would also count for showing changes in the transmission pattern.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/health-wellness/nipah-outbreak-in-telangana-no-approved-vaccine-oxford-moderna-indian-vaccines-11002363/">Nipah vaccine race: How close are Oxford, Moderna and Indian firms to a breakthrough?</a></span></div>
+<p>We need genomic evidence or the sequence data which links cases into chains. Changes in the viral attachment and fusion proteins would need to be seen and then tested in the lab for receptor binding and infectivity. Mutations alone prove nothing.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p><strong>What indicators should epidemiologists watch out for to determine whether this is a geographically contained outbreak or not?</strong></p>
+<p>Surveillance means identifying cases with no known link to the Jagtial toddy or hospital exposure. Track cases in new districts or states, including travellers. Study generations of transmission, meaning chains of three or more links. Secondary cases in healthcare workers and families, and the proportion of contacts who become cases, need monitoring. Study the days from onset to isolation, and the share of contacts traced and followed through the full 21-day period. Find out whether the toddy ban and bat sampling yield a clear common source. A single point source will make stopping the outbreak easier.</p>
+<p>Surveillance has been extended and <a class="" href="https://indianexpress.com/section/cities/hyderabad/" rel="noamphtml">Hyderabad</a> has reported no confirmed cases, which are all good signs.</p>
+<p><strong>Are we missing the source? How much do we know about the possible animal reservoir and routes of transmission in the Telangana outbreak?</strong></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p>Investigators have a lead but no confirmation. Six men shared fresh palm toddy from one container on November 15 in Oddelingapur village. Two fell ill on November 17 and later died. The toddy is suspected, but officials say it isn’t established. Bat specimens from Jagtial have been sent for testing.</p>
+<p>To assess the pathways, investigators will need to do the following:</p>
+<p>*Run structured exposure interviews for all cases, covering sap, fruit, animal contact and the full toddy supply chain.<br/>
+*Test sap and toddy, tapping pots and leftover samples (PCR plus culture where possible).<br/>
+*Survey roosts near the tapping sites, with bat urine and swab sampling and serology.<br/>
+*Sequence viruses from bats and cases and compare them.<br/>
+*Check whether cases without toddy exposure have another source, such as fruit or an intermediate animal.<br/>
+*A negative toddy test weeks later does not rule out that it was the source of infection because bat shedding is intermittent.</p>
+<h2>Is India’s existing One Health surveillance infrastructure adequate to detect Nipah spillovers before they become human outbreaks?</h2>
+<p>India has real assets. But routine animal surveillance is limited. It is largely reactive, started after human cases, rather than a standing system that monitors bat populations and sap collection. Coordination between health, animal husbandry, forest and agriculture departments is strongest during emergencies. The Telangana case suggests spillover was found through human cases and not before. We have good response capacity, but our early-warning capacity needs strengthening.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also in Express</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/cities/bangalore/nipah-virus-alert-karnataka-border-districts-surveillance-11000082/">Nipah virus: 5 Karnataka border districts on alert; public warned against toddy use</a></span></div>
+<p>Kerala has built protocols, isolation facilities and local diagnostic capacity over several outbreaks. Telangana did not have experience of Nipah and has had to improvise. It deployed a mobile BSL-3 lab, central teams and a surge in RT-PCR testing.</p>
+<p>Overall, in India, we have some areas that need consideration. There are few BSL-3 labs and confirmation still depends on a small number of reference labs. Hospital infection control depends on identification of risk. The nurse’s death suggests this is the weak link, and Nipah is often not suspected on admission. Genomic surveillance is needed for early outbreak identification, which is not yet routine for Nipah. Risk communication is important. Fear and misinformation are already evident.</p>
+<p><strong>How far have vaccine candidates, monoclonal antibodies and antiviral drug trials progressed?</strong></p>
+<p>Nipah was one of the three pathogens first identified for action by the Coalition for Epidemic Preparedness Innovations (CEPI). But as yet, there is no licensed Nipah vaccine or specific treatment. Oxford’s ChAdOx1 NipahB entered a Phase II trial in Bangladesh in early 2026, with doses made by the Serum Institute of India (EMA PRIME status). Other candidates, such as Moderna’s mRNA-1215, are earlier. Efficacy cannot be tested without outbreak-scale cases, and for Nipah, this was an expected challenge.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_6_300X250"></div></div>
+<p>As for monoclonal antibodies, m102.4 (from Australia and the US) has been used compassionately in India, including in Kerala, but not in a randomised trial. MBP1F5 is in Phase I and CEPI plans trials in India and Bangladesh.</p>
+<p>Among antivirals, Remdesivir has shown benefit in animal studies. Ribavirin and favipiravir have no proven benefit in people. Treatment is mostly supportive care.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11007291"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/columnist/rinku-ghosh/">
+<figure>
+<img alt="Rinku Ghosh" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2021/11/rinku.jpg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/columnist/rinku-ghosh/"><span></span>Rinku Ghosh</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="7625937"></div><div class="follow_author_title" data-id="Rinku Ghosh"></div><div class="follow_author_slug" data-id="rinku-ghosh"></div></div></div></span>
+<div class="author-social">
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Rinku Ghosh is the Health Section Lead at The Indian Express, where she oversees the publication’s c...                        <a class="more-abt-author" href="https://indianexpress.com/profile/columnist/rinku-ghosh/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December sixteenth, twenty twenty-six, at twenty minutes past six in the morning."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/an-expert-explains/" href="https://indianexpress.com/about/an-expert-explains/">An Expert Explains</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/nipah-virus/" href="https://indianexpress.com/about/nipah-virus/">Nipah virus</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-health/nipah-telangana-virus-spread-new-states-11007291/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-21 22:17 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>
