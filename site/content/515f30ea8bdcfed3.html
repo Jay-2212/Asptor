@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Why CLAT UG 2027 results are under fire: Faulty answers, disputed ranks, court cases | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Why CLAT UG 2027 results are under fire: Faulty answers, disputed ranks, court cases</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-22</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/clat-2027-delhi-hc.jpg?w=1024" alt="Why CLAT UG 2027 results are under fire: Faulty answers, disputed ranks, court cases">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="CLAT ug 2027" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/clat-2027-delhi-hc.jpg?w=1024" width="650"/><span class="ie-custom-caption">CLAT UG 2027: CLAT UG 2027 counselling has been put on hold amid legal challenges over the final answer key and examination process. (Illustration)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11016125" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11016125\/en\/audio-v1-d0728c35.m4a","aac":"https:\/\/audio.indianexpress.com\/11016125\/en\/audio-v1-d0728c35.aac","mp3":"https:\/\/audio.indianexpress.com\/11016125\/en\/audio-v1-d0728c35.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11016125/en/audio-v1-d0728c35.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="11016125" id="translation-audio-11016125" preload="metadata">
+<source src="https://audio.indianexpress.com/11016125/en/audio-v1-d0728c35.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11016125/en/audio-v1-d0728c35.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11016125/en/audio-v1-d0728c35.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11016125">
+<div id="translation-content-body-11016125">
+<p>The Consortium of National Law Universities (NLUs) told the Delhi High Court on Monday (December 21) that it would <a href="https://indianexpress.com/article/legal-news/clat-counselling-on-hold-after-plea-challenges-answer-key-and-results-11014790/"><strong>not proceed with counselling</strong></a> for the Common Law Admission Test (CLAT) UG 2027 until the dispute over the final answer key and results is resolved.</p>
+<p>Justice Jasmeet Singh recorded the statement and said it would be binding on the Consortium. Counsel representing the Consortium told the court that petitions challenging the examination have been filed in five High Courts and that it was “in the process of moving an application for transfer of all petitions before one high court”.</p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<h2><strong>What is the dispute over CLAT UG 2027?</strong></h2>
+<p>The issue centres on allegations that the final answer key contains incorrect answers, that some questions are ambiguous or have no correct option, and that the paper itself may not have undergone adequate scrutiny.</p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>CLAT UG 2027 was conducted on December 6 with 120 multiple-choice questions (MCQs) carrying one mark each, with a deduction of 0.25 marks for every incorrect answer.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<p>The Consortium released the provisional answer key on December 9 and invited objections until December 11. When the final answer key and results were published on December 18, it said four answers in the undergraduate examination had been modified following scrutiny by subject experts and an oversight committee.</p>
+<p>Students have flagged various questions as defective, pointed to options that do not answer the questions asked, and disputed answers in the final key that differ from those in the provisional key. They have also questioned whether AI was used to prepare some questions, citing the findings of AI detection tools. However, such tools cannot conclusively establish whether a passage was generated using AI.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-law/bombay-high-court-homeopaths-allopathy-maharashtra-law-explained-11015897/">Why Bombay HC struck down Maharashtra law allowing homeopaths to practise allopathy</a></span></div>
+<p>“Because the key is wrong, candidates who marked wrong answers now stand above candidates who marked the right answer, or who could not choose one because the options were flawed,” the plea filed before the Delhi High Court said.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p>“A comparative study of three candidates’ results, posted on social media on 19.12.2026, shows a candidate with lower marks ranked above a candidate with higher marks, for which there can be no rational basis,” it added.</p>
+<p>The quality of the question paper has also come under scrutiny. Candidates have questioned the absence of verifiable source references for several comprehension passages and pointed out that some questions could be answered by locating information directly in the passage rather than demonstrating comprehension and analytical ability.</p>
+<p>The ranking methodology has also come under scrutiny, with students questioning the impact of closely bunched scores and the possibility of small differences in marks translating into significant changes in ranks.</p>
+<h2>How does the Consortium of NLUs set and review the CLAT question paper?</h2>
+<p><em>The Indian Express</em> has learnt that the Consortium follows a confidential process for setting the examination. Every year, the general body elects a convenor, who chooses whom to engage in setting and reviewing the paper. The kind of checks used to verify the questions before the examination is not disclosed.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>People familiar with the Consortium’s functioning said concerns over the examination process had been raised multiple times over the past six years. However, this year, the Consortium received around 8,000 objections despite charging a fee for each objection raised.</p>
+<p>Those familiar with the process said that the courts were “pretty severe” in their criticism of the examination process in previous proceedings, following which an expert committee was constituted to recommend improvements. But “things have only gone worse since,” a person familiar with the process told <em>The Indian Express</em> on the condition of anonymity.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/legal-news/clat-ug-2027-plea-in-hc-challenges-answer-key-seeks-result-revision-11014258/">CLAT UG 2027 | 6 faulty questions, disputed answer key and opaque evaluation: Plea in Delhi High Court</a></span></div>
+<p><em>The Indian Express</em> has also learnt that concerns about the quality of this year’s paper and the tie-breaking mechanism were raised at a meeting of the Consortium’s governing body. However, none of these concerns were accepted.</p>
+<h2>Why are CLAT candidates approaching the courts?</h2>
+<p>One of the main points of contention is the grievance redressal mechanism introduced by the Consortium after declaring the results.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p>On December 18, the Consortium constituted a committee headed by former Supreme Court judge Justice M R Shah to examine grievances relating to CLAT 2027. But the committee’s mandate explicitly excluded complaints concerning the correctness of the final answer key.</p>
+<p>According to the Consortium, candidates were given time and opportunity to raise objections against the provisional answer key between December 9 and December 11, and these objections were examined by subject experts.</p>
+<p>The person familiar with the functioning of the Consortium said the grievance redressal process was divided between two sets of committees. The subject expert committee and the oversight committee examined objections to the provisional answer key, while the M R Shah committee was tasked with addressing other grievances.</p>
+<p>However, they pointed out a gap in the mechanism: “The weakness clearly in this process is that when I have a complaint against the paper as a whole, neither will the subject objection committee look at it nor will this grievance committee.”</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p>For the UG examination, the Subject Expert Committee was chaired by Prof Ishwar Bhatt, former Vice-Chancellor of NUJS, <a class="" href="https://indianexpress.com/section/cities/kolkata/" rel="noamphtml">Kolkata</a>, and Karnataka State Law University, Hubli.</p>
+<p>The notification said that “the recommendations of the respective Subject Expert Committees, following their examination of the objections received from candidates, were placed before the Oversight Committee for consideration and review. The Oversight Committee was chaired by Hon’ble Mr. Justice Krishna S. Dixit (Retd.), Former Judge, High Court of Karnataka and Orissa.”</p>
+<p>The Consortium modified the answer keys following this review.</p>
+<p>The petitioners, however, have said that “no reasons, no report, no number of objections received and no list of the questions examined were ever disclosed.”</p>
+<div id="ai-infographic-editor-content-1">
+<div class="ie-newsletter-widget">
+<div class="ie-newsletter-widget__icon">
+
+</div>
+<div class="ie-newsletter-widget__body">
+<div class="ie-newsletter-widget__label">Newsletter</div>
+<p class="ie-newsletter-widget__text">Follow our daily newsletter so you never miss anything important. On Wednesday, we answer readers' questions.</p>
+</div>
+<a class="" href="https://indianexpress.com/newsletters/explained/" rel="noopener" target="_blank">Subscribe</a>
+</div></div>
+<p>They said, “the result is a closed system: the candidate does not know why an objection failed, cannot object to a changed answer, and has nowhere to go.”</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p>The petitioners have also questioned the tie-breaking mechanism. When two candidates secure equal marks, preference is given to the candidate with higher marks in the legal reasoning section. If a tie persists, preference is given to the older candidate, followed by a computerised draw of lots if necessary. The petitioners argue that this gives older and repeat candidates an unfair advantage over younger candidates appearing for the examination for the first time.</p>
+<p>A separate petition filed before the Jharkhand High Court alleges errors in the answers across all four sets of the question paper.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11016125"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div><p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-second, twenty twenty-six, at forty-three minutes past twelve in the afternoon."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/clat/" href="https://indianexpress.com/about/clat/">CLAT</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-law/" href="https://indianexpress.com/about/explained-law/">Explained Law</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-law/clat-ug-2027-counselling-on-hold-answer-key-dispute-explained-11016125/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-22 22:47 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

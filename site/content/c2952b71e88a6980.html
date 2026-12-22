@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>India-EU FTA signed: What India gains, and the one major concern | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>India-EU FTA signed: What India gains, and the one major concern</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-22</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/modiEU.jpg?w=1024" alt="India-EU FTA signed: What India gains, and the one major concern">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="India-EU FTA" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/modiEU.jpg?w=1024" width="650"/><span class="ie-custom-caption">Prime Minister Narendra Modi, with President of the European Council António Luís Santos da Costa, and President of the European Commission Ursula von der Leyen in New Delhi in January 2026. (Wikimedia Commons)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11008454" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11008454\/en\/audio-v1-e090e102.m4a","aac":"https:\/\/audio.indianexpress.com\/11008454\/en\/audio-v1-e090e102.aac","mp3":"https:\/\/audio.indianexpress.com\/11008454\/en\/audio-v1-e090e102.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11008454/en/audio-v1-e090e102.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11008454\/hi\/audio-v1-d56c69e2.m4a","aac":"https:\/\/audio.indianexpress.com\/11008454\/hi\/audio-v1-d56c69e2.aac","mp3":"https:\/\/audio.indianexpress.com\/11008454\/hi\/audio-v1-d56c69e2.mp3"}' data-hindi-url="https://audio.indianexpress.com/11008454/hi/audio-v1-d56c69e2.m4a" data-is-premium="0" data-post-id="11008454" id="translation-audio-11008454" preload="metadata">
+<source src="https://audio.indianexpress.com/11008454/en/audio-v1-e090e102.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11008454/en/audio-v1-e090e102.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11008454/en/audio-v1-e090e102.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11008454">
+<div id="translation-content-body-11008454">
+<p><span style="font-weight: 400">India and the European Union (EU) <a href="https://indianexpress.com/article/india/india-eu-european-union-free-trade-agreement-signing-brussels-narendra-modi-2-billion-market-11006264/" rel="noopener" target="_blank"><strong>signed a historic free trade agreement</strong></a> (FTA) on Wednesday during Prime Minister Narendra Modi’s visit to Brussels.</span></p>
+<p><span style="font-weight: 400">Negotiations for what has been called the “the mother of all deals” took around two decades — a period of volatility that affected the competitiveness of India’s labour-intensive exports.</span></p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p><span style="font-weight: 400">Once implemented, likely from next year, the agreement will eliminate tariffs on 70% of tariff lines, covering 90.7% of India’s exports. These include key labour-intensive sectors such as textiles, leather and footwear, tea, coffee, spices, sports goods, toys, gems and jewellery, and certain marine products. </span><span style="font-weight: 400">It will also give India preferential access to European markets across 97% of tariff lines, covering 99.5% of trade value.</span></p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p><span style="font-weight: 400">In return, India will open up its highly protected sectors such as automobiles and alcoholic beverages, meeting a key demand from most Western trade partners.</span></p><div class="" id="taboola-mid-article-personalisation"></div>
+<p><span style="font-weight: 400">Unlike the US trade deal, which is not WTO-compliant, the EU deal is one of the most comprehensive agreements India has entered into. Beyond goods, India’s services sector would also gain from the integration with the EU service economy, which is one of the most advanced in the world. </span></p>
+<p><span style="font-weight: 400">Commerce Secretary Rajesh Agrawal said the trade deal has gone through legal scrubbing and the ratification process will take three to four months.</span></p>
+<p><strong> The China shadow</strong></p>
+<p><span style="font-weight: 400">A point of contention remains the EU’s growing regulations as the bloc aims to aggressively cut its reliance on China. One of the key reasons for India and the EU to restart negotiations in 2022 was China’s growing trade surplus.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p><span style="font-weight: 400">Much like other parts of the world, the EU and India import most of its industrial requirements from China. Beijing’s tightening grip on the manufacturing supply chain reflects China’s record trade surplus despite trade friction with the US.</span></p>
+<p><span style="font-weight: 400">However, New Delhi as well as Brussels have been trying to restrict Chinese products in the strategic sectors. On automobiles, for instance, Brussels in 2024 imposed tariffs of up to 35% on Chinese electric vehicles (EVs). </span></p>
+<p><span style="font-weight: 400">Similarly, India is opening its automobile sector for developed countries in free trade agreements and continues to impose over 100% duty on imported automobiles from China.</span></p>
+<span class="custom-caption"><img alt="India-EU FTA" class="lazyloading size-medium wp-image-11008982" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/Screenshot-2026-12-16-211336.png?resize=600,509" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/Screenshot-2026-12-16-211336.png 726w, https://indianexpress.com/wp-content/uploads/2026/12/Screenshot-2026-12-16-211336.png?resize=450,382 450w, https://indianexpress.com/wp-content/uploads/2026/12/Screenshot-2026-12-16-211336.png?resize=600,509 600w, https://indianexpress.com/wp-content/uploads/2026/12/Screenshot-2026-12-16-211336.png?resize=477,405 477w" height="616" sizes="(max-width: 726px) 100vw, 726px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="726"/> Who gains what from trade deal</span>
+<p><span style="font-weight: 400">The think tank Delhi Policy Group (DPG), in a 2025 report, said both India and the EU remain significantly dependent on China. “However, the <a class="" href="https://indianexpress.com/about/coronavirus/" rel="noamphtml">COVID-19</a> pandemic in 2020 starkly exposed the vulnerabilities of over-reliance on China-centric supply chains. This has prompted both actors to reassess their dependencies and pursue diversification and de-risking strategies to build more resilient, secure, and sustainable supply chains,” the report said.</span></p>
+<p><b>The CBAM question</b></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p><span style="font-weight: 400">The EU’s regulations are the single biggest concern for India. Within a span of a few months, as many as eight regulations are set to come into effect, threatening India’s current annual exports worth $72 billion. And India has been approaching the WTO on these issues since regulations don’t seem to be on the negotiating table.</span></p>
+<p><span style="font-weight: 400">Among the most controversial regulations threatening Indian exports is the Carbon Border Adjustment Mechanism (CBAM), which prevents European factories from relocating to countries with weaker climate laws by imposing a carbon fee on imports matching what EU producers pay.</span></p>
+<p><span style="font-weight: 400">India has not filed its own standalone WTO dispute against the CBAM, but it reserved third-party rights in Russia’s WTO case against the EU after a dispute panel was established on September 25, 2026. However, the European Union had announced €500 million over two years to support India’s greenhouse gas reductions and sustainable industrial transition.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/modi-trump-g20-bilateral-whats-agreed-and-what-it-means-for-india-11006061/">India-US interim trade deal: What both sides have agreed to</a></span></div>
+<p><span style="font-weight: 400">There is some progress on easing the impact as the EU member states backed the addition of two Indian ship recycling yards to the list of the bloc’s approved ship recycling facilities on Saturday. This marks the first time ship recycling facilities located outside Organisation for Economic Co-operation and Development (OECD) countries have received such backing.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p><span style="font-weight: 400">However, Pankaj Chadha, Chairman of Engineering Export Promotion Council of India (EEPC) said any addition to our scrapyard is welcome but how much its effect depends as scrap yard steel is basically impure steel.</span></p>
+<p><span style="font-weight: 400">“We are more worried about high stainless steel scrap we entirely import from the EU, and they are going to regulate the same,” Chadha said.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/the-india-canada-trade-deal-gains-on-tariffs-unknowns-11003747/">India-Canada trade deal: Gains on tariffs, agri concessions, and some unknowns</a></span></div>
+<p><span style="font-weight: 400">Currently covering iron and steel, aluminium, cement, fertilisers, electricity, hydrogen, and related goods, CBAM will gradually expand to all industrial goods over the next few years. Following emissions reporting that began in October 2023 and carbon payment rules that started on 1 January 2026, Indian exporters must share verified emissions data with EU buyers, who submit carbon certificates by the first annual deadline of 30 September 2027.</span></p>
+<p></p>
+<p><span style="font-weight: 400">On the carbon tax challenges, Agrawal said both countries have agreed on a forward MFN (most favoured nation) clause. This means that if the EU agrees to any future CBAM concession for any trade partner, India will be entitled to the same.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p><span style="font-weight: 400">“We are in dialogue about default carbon pricing, and there is also an MoU under which the EU has committed €500 million for the first two years towards India’s clean manufacturing transition. Under the FTA, we have created a rapid response mechanism. We can invoke the mechanism, and it goes up to the minister level,” Agrawal said. </span></p>
+<p><span style="font-weight: 400">On November 30, India joined 19 countries, including Argentina, Australia, Brazil, Canada, Japan, Mexico, Peru and the United States, among others last month to flag “anticipated adverse implications” in light of the European Commission’s proposal of December 2025 to change the EU Maximum Residue Level (MRL) framework.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/india-trade-deals-us-eu-canada-trade-policy-shift-11008932/">India-EU FTA: Five takeaways from India’s three trade agreements in one week</a></span></div>
+<p><span style="font-weight: 400">A Maximum Residue Limit (MRL) is the highest concentration of a chemical residue legally permitted in or on food or animal feed when agricultural inputs are applied according to Good Agricultural Practice (GAP). Indian exporters have long alleged that the EU uses strict MRL levels to block food product imports.</span></p>
+<p><span style="font-weight: 400">“Aspects of the proposal approved by the Council of the European Union on September 30, 2026, would introduce significant and unnecessary unpredictability into agri-food trade with the EU, with disproportionate effects on developing and exporting Members, and could give rise to legitimate questions regarding its compatibility with the EU’s multilateral trade obligations,” India and 19 other countries said in a communication.</span></p>
+<p><b>EU Deforestation Regulation flagged in July</b></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p><span style="font-weight: 400">Months after India and the EU concluded negotiations in January 2026, India in July told the WTO that the EUDR’s stringent requirements are likely to impact food security and price volatility, and disrupt global supply chains, including through unintended perverse environmental outcomes, such as wastage or destruction of otherwise sustainable products.</span></p>
+<p><span style="font-weight: 400">The EU has failed to disclose the scientific basis on which it has selected the relevant commodities and the evidence to demonstrate that the targeted products pose a high risk of deforestation. “We are concerned about the burdensome complexity and cost of the geolocation and traceability requirements under the EUDR,” India said.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/india-eu-trade-deal-wto-challenge-eu-regulations-cbam-10992970/">Why is India fighting European Union at WTO, right before signing ‘historic’ trade deal?</a></span></div>
+<p><span style="font-weight: 400">India’s agricultural and food exports to the European Union reached €3.8 billion in 2025. The EU emerged as the third-largest market for Indian seafood exports, accounting for 18.94 per cent of total export value, worth $1.593 billion, as per the Commerce and Industry Ministry.</span></p>
+<p><b>Supply chain regulations</b></p>
+<p><span style="font-weight: 400">While several EU regulations have already come into effect, a number of pieces of legislation are set to come into effect within a month of the India-EU trade deal coming into effect. EU’s Extended Producer Responsibility could impact India’s electronic exports as it shifts waste-management costs from taxpayers to manufacturers across electronics, single-use plastics, batteries, packaging, and clothing and footwear.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_6_300X250"></div></div>
+<p><span style="font-weight: 400">‘Mandatory rules began for batteries in August 2025 and packaging in August 2026, with textiles following in April 2028. Exporters must register in national databases, report product and packaging weights, and pay waste-management fees—facing higher penalties for hard-to-recycle items. Indian brands selling directly to EU consumers must hire local representatives and register across up to 27 countries,” GTRI said.</span></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11008454"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/ravi-dutta-mishra/">
+<figure>
+<img alt="Ravi Dutta Mishra" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://indianexpress.com/wp-content/themes/indianexpress/images/avatar-default.png?w=40" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/ravi-dutta-mishra/"><span></span>Ravi Dutta Mishra</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="9125751"></div><div class="follow_author_title" data-id="Ravi Dutta Mishra"></div><div class="follow_author_slug" data-id="ravi-dutta-mishra"></div></div></div></span>
+<div class="author-social">
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Ravi Dutta Mishra is a Principal Correspondent with The Indian Express, specializing in economic pol...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/ravi-dutta-mishra/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December sixteenth, twenty twenty-six, at fourteen minutes past four in the evening."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-economics/" href="https://indianexpress.com/about/explained-economics/">Explained Economics</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/indiaeu-free-trade-agreement/" href="https://indianexpress.com/about/indiaeu-free-trade-agreement/">India-EU free trade agreement</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/indiaeu-fta/" href="https://indianexpress.com/about/indiaeu-fta/">India-EU FTA</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-economics/india-eu-fta-trade-deal-exports-tariffs-eu-regulations-11008454/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-22 22:47 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>
