@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>PSL’s big-money overseas signings: Where is the money coming from? | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>PSL’s big-money overseas signings: Where is the money coming from?</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-24</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/PSL-foreign-signings.jpg?w=1024" alt="PSL’s big-money overseas signings: Where is the money coming from?">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="PSL" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/PSL-foreign-signings.jpg?w=1024" width="650"/><span class="ie-custom-caption">Players in action during a Pakistan Super League (PSL) match. The league expanded from six to eight teams in 2026. (PSL/File)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11017497" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11017497\/en\/audio-v1-6033a78c.m4a","aac":"https:\/\/audio.indianexpress.com\/11017497\/en\/audio-v1-6033a78c.aac","mp3":"https:\/\/audio.indianexpress.com\/11017497\/en\/audio-v1-6033a78c.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11017497/en/audio-v1-6033a78c.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="11017497" id="translation-audio-11017497" preload="metadata">
+<source src="https://audio.indianexpress.com/11017497/en/audio-v1-6033a78c.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11017497/en/audio-v1-6033a78c.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11017497/en/audio-v1-6033a78c.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11017497">
+<div id="translation-content-body-11017497">
+<p>The PSL is pursuing overseas stars with multi-year deals. Where is the money coming from, and can the league sustain the spending? We explain.</p>
+<p><strong>How does the PSL’s financial model work?</strong></p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>The PSL began in 2016 and expanded to eight teams in 2026, replacing the player draft with an auction. Under the PCB’s original rules, franchises could retain four players and directly sign one overseas player who had not featured in either of the previous two seasons.</p>
+<p>For 2027, the PCB first allowed one additional marquee signing outside the auction, then approved two more direct signings, taking the maximum to three per team. These two additional signings are outside the regular salary purse.</p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<h2><strong>How much money does the PSL make?</strong></h2>
+<p>The PCB generated more than PKR 10.19 billion (around Rs 341 crore) in revenue from the PSL in 2026, according to figures PCB officials presented to a Senate committee. Reported operating expenses were PKR 2.64 billion (around Rs 88 crore), leaving a pre-tax profit of PKR 7.54 billion (around Rs 252 crore).</p><div class="" id="taboola-mid-article-personalisation"></div>
+<p>Franchise fees accounted for PKR 8.8 billion (around Rs 294 crore) of the total revenue. Officials said 95 percent of broadcasting, sponsorship and ticket revenue goes to franchises, with the PCB retaining five percent.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/sports/cricket/pcb-psl-foreign-players-ipl-mitchell-marsh-jake-fraser-mcgurk-11005629/">How the Pakistan Super League is poaching players from the IPL</a></span></div>
+<h2><strong>How much does the PSL earn from broadcasting?</strong></h2>
+<p>The PCB secured a PKR 26.11 billion (around Rs 874 crore) deal for television broadcast and live-streaming rights in Pakistan for the 2026-29 cycle. The IPL’s media rights for 2023-27 were sold for Rs 48,390 crore.</p>
+<p><strong>How much do PSL franchises pay, and what is the player purse?</strong></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p>The two new teams, <a class="" href="https://indianexpress.com/section/cities/hyderabad/" rel="noamphtml">Hyderabad</a> and Sialkot, were sold for PKR 1.75 billion (around Rs 58.6 crore) and PKR 1.85 billion (around Rs 62 crore). For the 2026 season, each team had a base player salary purse of PKR 45 crore (around Rs 15.1 crore). This could increase to PKR 50.5 crore (around Rs 16.9 crore) for teams making an eligible direct signing.</p>
+<p>The IPL’s total salary cap for 2026 was Rs 151 crore.</p>
+<h2><strong>Who owns Hyderabad Kingsmen, and what is Mitchell Marsh’s deal?</strong></h2>
+<p>Hyderabad Kingsmen are owned by Fawad Sarwar through FKS Group. After studying computer science, the American businessman moved from Hyderabad, Sindh, to Houston, where he built a career in emergency medical services and other interests. Cricket, however, remained his first love.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/sports/cricket/ipl-psl-player-signings-tussle-money-basit-ali-11012294/">‘The camel will not sit on its right side…’: Basit Ali says PSL-IPL tussle will continue</a></span></div>
+<p>Sarwar owns the Chicago Kingsmen in US Minor League Cricket and helped revive the Jamaica Kingsmen in the Caribbean Premier League after its previous owner ran into financial difficulties. He wants to build a cricket empire under the Kingsmen name and has criticised rival franchises for not investing enough, saying teams should not act like victims while earning money and publicity. He urged owners to examine their losses and pursue more foreign sponsors rather than rely solely on the league.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>After signing <a class="" href="https://indianexpress.com/about/glenn-maxwell/" rel="noamphtml">Glenn Maxwell</a>, Sarwar floated names including Travis Head and Virat Kohli. He claimed he could offer Kohli US$50 million (around Rs 462 crore) over three years.</p>
+<p>Australian all-rounder Mitchell Marsh signed a three-year contract worth US$8.4 million (around Rs 78 crore). Sarwar initially said the first year’s payment had been made directly to Marsh, while the remaining two years’ payments had been placed with a neutral third party in an escrow arrangement. He later told Geo News that the entire contract amount had been paid, with the remaining payments held in escrow.</p>
+<p><strong>How much money do Pakistani cricketers earn in the PSL and playing for Pakistan?</strong></p>
+<p>In 2026, Saim Ayub was <a href="https://indianexpress.com/article/sports/cricket/mohammed-hafeez-slams-pcb-psl-overseas-pakistan-stars-pay-disparity-1947-mindset-11014427/"><strong>reportedly the highest-paid</strong></a> Pakistani player in the PSL, with a deal worth PKR 12.6 crore (around Rs 4.2 crore). Babar Azam, Shaheen Shah Afridi and Shadab Khan each earned PKR 7 crore (around Rs 2.3 crore).</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p>Pakistani players receive central-contract retainers and separate Test, ODI and T20I match fees. The PCB’s revised 2026-27 contracts divide players into five categories. Reported monthly retainers range from PKR 1 million (around Rs 3.35 lakh) for development-contract players to PKR 4.8 million (around Rs 16.1 lakh) for players in the top AB category.</p>
+<p><strong>Have there been payment disputes, and can the PSL sustain this spending?</strong></p>
+<p>In 2022, James Faulkner left the tournament, alleging that the PCB had not honoured his contract. The board rejected his claim, saying it had transferred 70 percent of his fee to his UK bank account, with the remaining 30 percent contractually due 40 days after the tournament.</p>
+<p>The PCB says higher franchise fees and a record broadcast deal have strengthened the league’s finances. But PSL commercial revenues remain far below the IPL’s, raising questions about sustainability. Financial experts have questioned whether the model can support such spending without additional investment or subsidies. Growth will depend on expanding revenues, stable ownership and ensuring local players benefit.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11017497"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/shankar-narayan/">
+<figure>
+<img alt="Shankar Narayan" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://indianexpress.com/wp-content/themes/indianexpress/images/avatar-default.png?w=40" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/shankar-narayan/"><span></span>Shankar Narayan</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="10486320"></div><div class="follow_author_title" data-id="Shankar Narayan"></div><div class="follow_author_slug" data-id="shankar-narayan"></div></div></div></span>
+<div class="author-social">
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Based in Mumbai, Shankar Narayan has over five years of experience and his reporting has ranged from...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/shankar-narayan/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-third, twenty twenty-six, at thirty-eight minutes past ten in the morning."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-sports/" href="https://indianexpress.com/about/explained-sports/">Explained Sports</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-sports/psl-finances-overseas-player-salaries-revenue-ipl-comparison-11017497/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-24 16:55 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

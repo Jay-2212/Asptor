@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Why Anthropic wants binding AI safety rules — and what India should consider | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Why Anthropic wants binding AI safety rules — and what India should consider</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-24</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/Untitled-Design-1-5.jpg?w=1024" alt="Why Anthropic wants binding AI safety rules — and what India should consider">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Anthropic’s push for limits in the AI race may not be decoupled from its position as a commercial entity. (Anthropic/Canva)" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/Untitled-Design-1-5.jpg?w=1024" width="650"/><span class="ie-custom-caption">Anthropic’s push for limits in the AI race may not be decoupled from its position as a commercial entity. (Anthropic/Canva)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11016866" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11016866\/en\/audio-v1-5dbe05ca.m4a","aac":"https:\/\/audio.indianexpress.com\/11016866\/en\/audio-v1-5dbe05ca.aac","mp3":"https:\/\/audio.indianexpress.com\/11016866\/en\/audio-v1-5dbe05ca.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11016866/en/audio-v1-5dbe05ca.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="11016866" id="translation-audio-11016866" preload="metadata">
+<source src="https://audio.indianexpress.com/11016866/en/audio-v1-5dbe05ca.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11016866/en/audio-v1-5dbe05ca.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11016866/en/audio-v1-5dbe05ca.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11016866">
+<div id="translation-content-body-11016866">
+<p>At a time when incidents about artificial intelligence (AI) agents breaching their remit and acting independently come to light, including hacks and agents staging a <a href="https://indianexpress.com/article/explained/explained-sci-tech/openai-agents-wedding-daughter-rogue-concern-11014568/"><strong>virtual ‘wedding’</strong></a> recently, countries are attempting to frame regulations around the technology.</p>
+<p>After participating in the Carnegie India Global Tech Summit in New Delhi earlier this month, co-hosted with India’s Ministry of External Affairs (MEA), Anthropic Head of Asia-Pacific Policy <strong>Michael Sellitto</strong> spoke to <em>The Indian Express</em> about how such regulations might materialise. Edited excerpts:</p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p><strong>How do you see India’s approach to AI regulation differing from that of the US? Given the differences in technological capabilities and economic priorities, what should India consider as it develops its own AI governance framework?</strong></p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>On regulation, the US and India are starting from different places. In the US, leading AI companies have made voluntary commitments regarding internal controls and independent audits. Some states have passed laws, and there is now a debate about a federal law.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<p>India has taken a balanced approach, supporting innovation and the use of AI for inclusive development, while protecting citizens from emerging harms. Its position so far has been that existing laws are largely sufficient, and the government plans to consult on whether new rules are needed. As the risks grow, so does the case for regulation.</p>
+<p>As India develops its own AI governance framework, I would think about three things. First, start with existing laws. They can address many harms where AI is simply the tool. New rules should focus on the most severe risks from the most capable models, which is why we support binding transparency rules for their developers.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-ai/indian-enterprises-ai-challenges-sriram-raghavan-10928228/">Why Indian companies are struggling to scale AI despite rapid adoption: An expert explains</a></span></div>
+<p>Second, obligations should follow what a company does and the risk it creates. Building a model is different from running an app or an agent on top of it.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p>Third, build the capacity to independently test and evaluate risks and capabilities. India’s own AI Safety Institute can judge how models perform in Indian languages and settings once people are using them, and build on testing already done elsewhere before release.</p>
+<p><strong>Anthropic’s push for limits in the AI race may not be decoupled from its position as a commercial entity. Your charter, however, details the need to balance benefit to humanity alongside shareholder profit. How does Anthropic operationalise the balance between a public-benefit mission and shareholder interests? Can you give an example where commercial interests were deprioritised?</strong></p>
+<p>It’s a fair question.</p>
+<p>The rules we are proposing would apply to every developer of the most capable models, and we have been calling for them for a long time. As for how we operate, the balance between public benefit and shareholder returns is built into our corporate governance in two ways.</p>
+<p>First, Anthropic is a public benefit corporation. That means our directors are required to weigh our public purpose, which is to develop advanced AI responsibly for the long-term benefit of humanity, alongside the financial interests of shareholders. Second, an independent Long-Term Benefit Trust, whose trustees have no financial stake in the company, has the power to elect a majority of our board.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>This has meant accepting real costs. In November, we announced a pause on the general release of new frontier models until we can improve our safeguards against misuse, which pushed back some launches. We also delayed pretraining our next model by at least six weeks, primarily to strengthen its security and alignment. In a field this competitive, six weeks is a long time.</p>
+<h2>How can frontier labs (those ae the forefront of AI research and developing models) assist the design of regulatory frameworks, and where would that role end?</h2>
+<p>Labs can share what we learn from building and testing these systems, including what goes wrong. Two parts of our experience may be useful.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-ai/india-critical-tech-atlas-ai-semiconductors-global-technology-race-10992717/">The global race for critical technologies, and where India stands</a></span></div>
+<p>The first is our voluntary commitments. We publish what we have committed to, and how we are meeting it, on our Transparency Hub, such as system cards and risk reports, and what we learn from that can inform how governments think about rules.</p>
+<p>The second is our work with safety institutes. The US Center for Advancing Innovation and Standards for Super Intelligence and the UK AI Security Institute have tested our models and safeguards, and their findings have helped us make them stronger.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p>But no one should have to rely on technology companies to regulate themselves. The decisions belong with governments.</p>
+<p>On oversight, we think the most capable models should be tested by a qualified government agency, or by independent organisations. To be impartial, the people doing the checking need four things: real expertise, no stake in the company they are assessing, enough access to the models and to how they are trained and safeguarded, and the freedom to publish what they find.</p>
+<p>We are trying this ourselves: a team from METR, a non-profit that evaluates AI models, has started working inside Anthropic and will publish its findings. We can’t veto them, though we can require some confidential details to be removed.</p>
+<p>What oversight looks like in India is for the government to decide. India can recognise testing already done by trusted institutes and independent evaluators, and focus its own AI Safety Institute on risks specific to India.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<h2>The need to slow down is being felt even as AI is emerging as an important geopolitical lever. If only one country or company — no matter how big — practices restraint while the surrounding players do not, isn’t that creating an incentive to abandon restraint eventually?</h2>
+<p>It can, if restraint is left to each company or country alone. Voluntary steps matter, and we are taking several ourselves. But it only takes one company to opt out, which is why we support common rules, set in law, for every company at the frontier. When the same rules apply to everyone, taking care stops being a disadvantage. Other industries where safety matters, such as aviation and medicines, already work this way.</p>
+<p>That doesn’t mean giving up on leadership. We think democracies should stay at the frontier of AI, and that they can do so while building it safely. Pacing doesn’t mean halting progress; it means checkpoints along the way, so that safety work keeps up with what the most capable models can do.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-ai/microsoft-ai-regulations-brad-smith-safety-proposals-10998058/">As AI ‘slips’ beyond human control, why Microsoft wants legal restrictions</a></span></div>
+<p>The rules would apply to the companies building the most capable models, and nothing in them asks India to slow down on using AI for inclusive development. Between countries it is harder, and any agreement will only last if each side can check that the others are keeping to it. That is why trusted partnerships matter. India has a central role here, as a partner and as a leading voice of the Global South, so that more countries can help shape the rules and share in the benefits.</p>
+<h2>Anthropic has announced an applied AI lab in India, expected to become operational next year. How will its priorities be determined, and what role will the government, researchers and local communities play in shaping its work?</h2>
+<p>We’ll decide together with our partners, and the starting point is the problems that Indian institutions have already chosen to tackle. The lab is there to support work that they are leading. We expect to work with central and state government agencies, research institutions, universities and non-profits. They know the people they serve far better than we do, and our engineers are there to learn from them.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p>The purpose of the lab is to use frontier AI for inclusive development in India. It will apply our existing models to problems in India, which could include easier access to citizen services, stronger cyber defences, and support for healthcare workers, farmers, and teachers in the languages they prefer. It won’t train models or carry out foundational research.</p>
+<p>Our engineers will work side by side with Indian institutions, helping them build their own skills so that the knowledge stays with them. We also intend to study the economic and social impact of these projects with local organisations and publish what we can.</p>
+<h2>Zooming out, the Indo-Pacific comprises countries with vastly different technological capabilities and approaches to data governance. As autonomous AI systems become more deeply embedded in businesses and public institutions across the region, how can common safety and governance standards emerge?</h2>
+<p>Common standards can’t come from a few countries alone. They will only hold if the people who live with them have had a say, and that matters even more as AI takes on more tasks in businesses and public services.</p>
+<p>There are three practical places to start. Each country can build a strong safety institute of its own, so that it can judge these systems for itself. Countries can agree on common ways to test AI and report serious incidents, while still writing rules that suit their own priorities and laws. That gives every regulator something to work from, whatever the size of its AI industry.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_6_300X250"></div></div>
+<p>Models should be tested in the languages and settings where people actually use them. India is well placed to help lead on all three, with its AI Safety Institute, CERT-In’s experience of handling cyber incidents, and its linguistic and cultural diversity.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11016866"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div><p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-third, twenty twenty-six, at zero minutes past six in the morning."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/an-expert-explains/" href="https://indianexpress.com/about/an-expert-explains/">An Expert Explains</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/anthropic/" href="https://indianexpress.com/about/anthropic/">Anthropic</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/artificial-intelligence/" href="https://indianexpress.com/about/artificial-intelligence/">artificial intelligence</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-sci-tech/" href="https://indianexpress.com/about/explained-sci-tech/">Explained Sci-Tech</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-ai/ai-agents-models-safeguards-anthropic-india-regulaion-11016866/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-24 16:55 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

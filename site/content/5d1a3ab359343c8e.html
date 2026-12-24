@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Why Bhopal’s royal cemetery, linked to the family of Saif Ali Khan, is at the centre of a Metro land dispute | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Why Bhopal’s royal cemetery, linked to the family of Saif Ali Khan, is at the centre of a Metro land dispute</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-24</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/qudsia-begum-saif.jpg?w=1024" alt="Why Bhopal’s royal cemetery, linked to the family of Saif Ali Khan, is at the centre of a Metro land dispute">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="bhopal royal cemetery, saif ali khan" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/qudsia-begum-saif.jpg?w=1024" width="650"/><span class="ie-custom-caption">Qudsia Begum’s tomb (left) at Bhopal’s Bada Bagh cemetery, now at the centre of a Metro land dispute. Actor Saif Ali Khan (right) is her descendant. (Wikimedia Commons, Express)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11017404" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11017404\/en\/audio-v1-d075be8f.m4a","aac":"https:\/\/audio.indianexpress.com\/11017404\/en\/audio-v1-d075be8f.aac","mp3":"https:\/\/audio.indianexpress.com\/11017404\/en\/audio-v1-d075be8f.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11017404/en/audio-v1-d075be8f.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="11017404" id="translation-audio-11017404" preload="metadata">
+<source src="https://audio.indianexpress.com/11017404/en/audio-v1-d075be8f.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11017404/en/audio-v1-d075be8f.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11017404/en/audio-v1-d075be8f.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11017404">
+<div id="translation-content-body-11017404">
+<p>A cemetery in the old city of Bhopal, where members of the erstwhile ruling family are buried, has become the centre of a dispute over the construction of an underground Metro corridor.</p>
+<p>Known as Bada Bagh or Shahi Qabristan, the burial ground is associated with the former royal family of <a class="" href="https://indianexpress.com/section/cities/bhopal/" rel="noamphtml">Bhopal</a>, whose descendants include actor Saif Ali Khan. The dispute concerns the ownership of the land, the acquisition of a portion of it for the Metro project, and the possible impact of the construction on the graves and other structures within the cemetery.</p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>The proposed underground section forms <a href="https://indianexpress.com/article/india/bhopal-enters-indias-metro-map-commercial-operations-on-citys-orange-line-priority-corridor-to-begin-today-10431021/"><strong>part of the Bhopal Metro’s Orange Line</strong></a>. Construction activity at Bada Bagh triggered protests in December, with local political representatives and members of the community objecting to the work at the cemetery.</p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>Congress MLA Atif Aqeel opposed the excavation, arguing that the authorities should obtain the necessary legal permissions before proceeding. He was taken into preventive custody as police secured the area for the construction work. AIMIM Madhya Pradesh president Mohsin Ali Khan was also stopped from reaching the site.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<p>Nearly 2,000 police personnel were deployed during the operation, while barricades were placed on several roads in the surrounding areas.</p>
+<p>The issue has also drawn attention because of the involvement of Auqaf-e-Shahi, the organisation that manages the former royal family’s waqf properties. Saba Sultan, Saif Ali Khan’s sister, was the mutawalli (custodian) of these properties and headed the organisation’s affairs.</p>
+<p>At the heart of the dispute is a 30.23-acre parcel of land at Bada Bagh in Shahjahanabad, recorded under Khasra No. 208. Auqaf-e-Shahi claims that the property belongs to the organisation and has been recognised as waqf land for decades. The organisation has challenged the MP government’s decision to acquire a portion of it for the Bhopal Metro, alleging that the acquisition was carried out without following the mandatory procedures under the Right to Fair Compensation and Transparency in Land Acquisition, Rehabilitation and Resettlement Act, 2013.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p>The petition, filed by Auqaf-e-Shahi through its administrative manager Farrukh Kibria, identifies three portions of the land — Khasra Nos. 208/1, 208/2 and 208/3 — measuring a combined 1.1859 hectares, as the property acquired for the project. It challenges a notification dated March 10, 2026, issued under Section 11 of the land acquisition law, and a subsequent order dated September 17, 2026, through which the Additional Collector, Bhopal, declared the land finally acquired and vested in the government.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/saif-ali-khan-nawab-of-pataudi-bhopal-what-court-has-said-10109935/">Fresh trouble for Saif Ali Khan: How Nawab of Pataudi also inherited Nawab of Bhopal’s properties, what court said about them</a></span></div>
+<p>The organisation has asked the Madhya Pradesh High Court to quash both orders and restrain the authorities from carrying out excavation or dismantling structures on the disputed land.</p>
+<h2><strong>A cemetery tied to Bhopal’s royal history</strong></h2>
+<p>The significance of the cemetery is connected to the history of the Bhopal princely state, which was ruled by the Nawab dynasty before its merger with the Indian Union in 1949.</p>
+<p>Bhopal’s royal history is particularly notable for the succession of women rulers who governed the princely state for more than a century. The Begums of Bhopal included Qudsia Begum, who assumed power in 1819, Shah Jahan Begum, and Sultan Jahan Begum. Their rule ended with the accession of Nawab Hamidullah Khan in 1926.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>Hamidullah Khan, born in 1894, was the last ruling Nawab of Bhopal. He succeeded his mother, Sultan Jahan Begum, and remained the ruler until Bhopal’s integration with India. He died in 1960.</p>
+<p>Hamidullah Khan’s second daughter, Sajida Sultan, married Iftikhar Ali Khan Pataudi, the former ruler of Pataudi and a cricketer who represented both England and India. Their son was Mansoor Ali Khan Pataudi, the former India cricket captain who married actor Sharmila Tagore. Their children include Saif Ali Khan, Soha Ali Khan and Saba Ali Khan or Saba Sultan.</p>
+<p>The cemetery’s historical association with the royal family is also reflected in the petition, which refers to graves of its members. The petition includes photographs that, it says, show graves, structures and excavation machinery on the property.</p>
+<p>The organisation’s claim to the land, however, is not based merely on its association with the royal family. It relies on a series of legal and administrative records dating back to the 1950s.</p>
+<p><strong>The ownership dispute and earlier court rulings</strong></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p>According to the petition, the entire land bearing Khasra No. 208, measuring 30.23 acres at Bada Bagh, was notified as waqf property through a Gazette notification dated January 10, 1958. It was also registered with the Madhya Pradesh Waqf Board under registration number 4/4.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/lifestyle/art-and-culture/last-begum-of-bhopal-how-begum-sultan-jahan-fought-patriarchy-and-educated-a-generation-of-women-7332398/">The last Begum of Bhopal: How Begum Sultan Jahan fought patriarchy and educated a generation of women</a></span></div>
+<p>The dispute over ownership subsequently reached the civil courts. Auqaf-e-Shahi says it filed Civil Suit seeking a declaration of ownership and possession. By a judgment dated March 20, 1990, the civil court declared the land to be waqf property belonging to Auqaf-e-Shahi, according to the petition.</p>
+<p>The state government challenged the decision. Following proceedings before the High Court, the matter was remanded to the Madhya Pradesh State Waqf Tribunal. The tribunal, in a judgment dated August 17, 2015, again declared the 30.23 acres under Khasra No. 208 to be waqf property, the petition states.</p>
+<p>The state subsequently filed a Civil Revision petition challenging the tribunal’s judgment. Auqaf-e-Shahi claims that the revision was ultimately dismissed on August 25, 2025, after the state failed to remove defects in the proceedings.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p>The petition argues that the dismissal gave finality to the tribunal’s 2015 judgment and that the government consequently had no right, title or interest in the land.</p>
+<p>“The judgment and decree passed by M.P. State Waqf Tribunal has attained finality,” the petition states, adding that the respondents had no right or interest in the land.</p>
+<p>The organisation also refers to another round of litigation initiated after Metro officials allegedly began excavation on the property. It filed a Civil Suit before the Madhya Pradesh State Waqf Tribunal, seeking a declaration and an injunction against interference with the land.</p>
+<p>On March 9, 2026, the tribunal passed an interim injunction restraining the respondents from excavating the land, dismantling structures or taking possession of the property without acquiring it in accordance with law, according to the petition.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p>The petition alleges that construction activity continued despite this order.</p>
+<h2><strong>Why Auqaf-e-Shahi has challenged the Metro acquisition</strong></h2>
+<p>The immediate dispute concerns the government’s acquisition of 1.1859 hectares out of the larger 30.23-acre property.</p>
+<p>Auqaf-e-Shahi alleges that the acquisition process violated several provisions of the 2013 land acquisition law. One of its principal objections is that the authorities did not conduct a Social Impact Assessment before issuing the preliminary acquisition notification.</p>
+<p>Under Section 4 of the Act, the government is required to undertake a Social Impact Assessment in consultation with local bodies. The assessment is intended to examine the public purpose of the proposed acquisition, the number of families likely to be affected or displaced, the extent of land and other properties affected, and whether alternative sites have been considered.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_6_300X250"></div></div>
+<p>The petition argues that none of these requirements was followed.</p>
+<p>It also alleges that the government did not constitute the expert group required under Section 7 of the Act to evaluate the Social Impact Assessment report. The organisation further claims that the authorities did not consult the Bhopal Municipal Corporation, the Madhya Pradesh Waqf Board or other local bodies before issuing the notification.</p>
+<p>Another objection concerns the extent of land being acquired. Auqaf-e-Shahi argues that the additional 1.1859 hectares were not required for the Metro project and that land already being used by the project was sufficient.</p>
+<p>“The area of 1.1859 hectare of land of khasra No. 208/1, 208/2, 208/3 is not required for Metro Rail Project,” the petition states.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_7_300X250"></div></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/saif-ali-khan-enemy-property-case-9793404/">Saif Ali Khan’s ‘enemy property’ case: what are these properties, and what is the law?</a></span></div>
+<p>It further alleges that no proper notice of the intended acquisition was served on the organisation, that the land was not marked out in accordance with the statutory provisions and that no award determining compensation was passed before the Additional Collector declared the land acquired.</p>
+<p>The petition also challenges the government’s decision to proceed with the acquisition despite the earlier Waqf Tribunal judgment and the subsequent dismissal of the state’s revision petition.</p>
+<p>In its prayer before the High Court, Auqaf-e-Shahi has sought the quashing of the March 10 notification and September 17 acquisition order. It has also asked the court to restrain the authorities from carrying out excavation or dismantling any structure on the land.</p>
+<p>The organisation has specifically sought protection for the graves, a maqbara, and a baoli located within the property.</p>
+<p><strong>Metro construction and competing claims over the land</strong></p>
+<p>The Metro Corporation and the district administration have maintained that the construction is being undertaken along an “approved alignment and that no graves will be disturbed.” Their position is that the “work is confined to vacant land recorded as government land.”</p>
+<p>Officials have also said that the “surface will be restored after the underground construction is completed.”</p>
+<p>The administration has maintained that the Metro project is necessary for Bhopal’s development and that construction will not damage existing graves.</p>
+<p>On Monday, the Jabalpur bench of the HC, hearing the matter, directed the respondents to ensure that the graveyards on the disputed land were not damaged until the next date of hearing.</p>
+<p>Justice Himanshu Joshi passed the direction after the state government’s counsel sought time to obtain instructions and file a response to the petition.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11017404"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/anand-mohan-j/">
+<figure>
+<img alt="Anand Mohan J" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2017/08/Anand-Mohan.jpg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/anand-mohan-j/"><span></span>Anand Mohan J</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="4802422"></div><div class="follow_author_title" data-id="Anand Mohan J"></div><div class="follow_author_slug" data-id="anand-mohan-j"></div></div></div></span>
+<div class="author-social">
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Anand Mohan J is an award-winning Senior Correspondent for The Indian Express, currently leading the...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/anand-mohan-j/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-third, twenty twenty-six, at forty-five minutes past nine in the morning."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/bhopal-metro-land-dispute-saif-ali-khan-royal-cemetery-explained-11017404/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-24 16:55 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

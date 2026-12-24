@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Trump says a new US Bill on AI chips could spark ‘large-scale’ trade war with China. Here’s why | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Trump says a new US Bill on AI chips could spark ‘large-scale’ trade war with China. Here’s why</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-24</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/trump-xi-ai-tariff.jpg?w=1024" alt="Trump says a new US Bill on AI chips could spark ‘large-scale’ trade war with China. Here’s why">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="US President Donald Trump and Chinese President Xi Jinping during a meeting in Busan, South Korea, in 2025. (Official White House Photo by Daniel Torok)" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/trump-xi-ai-tariff.jpg?w=1024" width="650"/><span class="ie-custom-caption">US President Donald Trump and Chinese President Xi Jinping during a meeting in Busan, South Korea, in 2025. (Official White House Photo by Daniel Torok)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11019998" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11019998\/en\/audio-v1-c2bb4845.m4a","aac":"https:\/\/audio.indianexpress.com\/11019998\/en\/audio-v1-c2bb4845.aac","mp3":"https:\/\/audio.indianexpress.com\/11019998\/en\/audio-v1-c2bb4845.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11019998/en/audio-v1-c2bb4845.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11019998\/hi\/audio-v1-4f1f60f2.m4a","aac":"https:\/\/audio.indianexpress.com\/11019998\/hi\/audio-v1-4f1f60f2.aac","mp3":"https:\/\/audio.indianexpress.com\/11019998\/hi\/audio-v1-4f1f60f2.mp3"}' data-hindi-url="https://audio.indianexpress.com/11019998/hi/audio-v1-4f1f60f2.m4a" data-is-premium="0" data-post-id="11019998" id="translation-audio-11019998" preload="metadata">
+<source src="https://audio.indianexpress.com/11019998/en/audio-v1-c2bb4845.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11019998/en/audio-v1-c2bb4845.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11019998/en/audio-v1-c2bb4845.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11019998">
+<div id="translation-content-body-11019998">
+<p>Days after the US Congress passed a Bill to restrict exports of semiconductors or chips — components crucial for building AI capabilities — to China, the two countries extended their trade truce on Wednesday (December 23).</p>
+<p><a href="https://indianexpress.com/article/world/us-china-trade-truce-six-months-11018964/"><strong>After the sky-high</strong></a> tit-for-tat tariffs that the countries imposed on each other in 2025, initiated by US President <a class="" href="https://indianexpress.com/about/donald-trump/" rel="noamphtml">Donald Trump</a>’s pitch for “liberation” from supposedly unfair trade, a pause was agreed to in October 2025. They have since extended the truce periodically, with the last extension in September 2026.</p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>This time, the truce is scheduled to hold for another six months, but it comes as an important law is being mulled over in the US, with major repercussions for China. The Export Controls Modernization Act of 2026 aims to restrict the sale of AI chips to the country, building on existing technological controls to keep China at bay over security and strategic aims.</p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>Trump, however, told <em>The Wall Street Journal</em> that the proposed law could spark a “large-scale trade war” and drive down stocks of US tech companies. He has yet to confirm that he will lend his signature to pass the measures.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<h2>What is the Export Controls Modernization Act?</h2>
+<p>It contains provisions from earlier proposals linked to the subject, including the Chip Security Act and the MATCH Act. It imposes limitations on the export of chips, requires companies to seek licensing from the US government, and asks for details of the end-user of chips, along with other restrictions and oversight measures.</p>
+<p>“It is the sense of Congress that… technology developed in the United States should serve as the foundation for the global ecosystem of artificial intelligence to advance the foreign policy and national security objectives of the United States and… allies,” the Act said.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-ai/expert-explains-us-china-ai-dialogue-frontier-ai-safety-regulation-10888511/">Why China’s answer to frontier AI risk looks different from America’s</a></span></div>
+<p>It flagged the “illegal diversion of advanced integrated circuits (that is, chips) and computing hardware, particularly… to the People’s Republic of China and the Russian Federation,” as “a significant and growing issue that undermines the United States’ export controls and threatens the United States’ national security.”</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p>Crucially, it also asks US allies, such as Europe and Japan, to “align countrywide controls on key chokepoint semiconductor manufacturing equipment” with those of the US.</p>
+<p>The European Union has already said in a statement that it “regrets” the legislative action. “The EU… shares the policy goals of ensuring economic security and preventing technological leakage. However, extraterritorial export control measures run counter to this principle and cannot be considered an appropriate approach between close partners,” it said.</p>
+<p>Nikkei Asia also reported that the provision could “push U.S. allies to tighten their own export restrictions on semiconductor-manufacturing equipment. The latter provisions could have significant implications for such Japanese and Dutch equipment suppliers as Tokyo Electron and ASML, which both count China as an important market.”</p>
+<p>ASML, for instance, holds the vast majority of the market for semiconductor lithography machines. “Our advanced lithography systems use light to print the tiny patterns that form the circuits inside modern chips,” its website says.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<h2>Why are chips so central to AI, and why has the Act come now?</h2>
+<p>Chips are silicon wafer-based circuits, used for processing vast amounts of data and carrying out massive calculations that form the basis of AI technology. The US is a world leader in designing such advanced chips, with Nvidia’s beginnings as a maker of video game graphics processing units powering its later rise in AI.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-ai/china-ai-models-nvidia-blackwell-chips-us-export-curbs-10964842/">Did China use export-banned Nvidia chips to train its most advanced AI models?</a></span></div>
+<p>And while China has sought to wean itself off dependence on US chips, especially with sudden restrictions on chips like Nvidia’s H200, it still needs access to them to run its frontier models. Chinese companies like Huawei have sought to develop their own advanced chips, which still lag behind the ones designed in the US. This also relates to another debate: should the US even announce more export controls, since it could trigger Chinese firms to speed up indigenous innovation?</p>
+<p>While the Act adds to existing export controls introduced in view of the China-US AI race, the immediate impetus is the revelations surrounding Nvidia, the highly valued American chipmaker.</p>
+<p>Nvidia CEO Jensen Huang has admitted to several extramarital affairs, including with a Chinese executive of a Singapore-based firm and an alleged Chinese spy. <a href="https://indianexpress.com/article/explained/explained-global/jensen-huang-affairs-chips-china-testimony-10991046/"><strong>That firm, Megaspeed,</strong></a> is alleged to have secured shipments of restricted advanced Nvidia chips and sold them to Chinese customers.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<span class="custom-caption"><img alt="Nvidia CEO Jensen Huang with Megaspeed executive Alice Huang. " class="lazyloading size-medium wp-image-11020013" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/alice-.jpg?resize=600,338" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/alice-.jpg 640w, https://indianexpress.com/wp-content/uploads/2026/12/alice-.jpg?resize=450,253 450w, https://indianexpress.com/wp-content/uploads/2026/12/alice-.jpg?resize=600,338 600w, https://indianexpress.com/wp-content/uploads/2026/12/alice-.jpg?resize=150,83 150w" height="360" sizes="(max-width: 640px) 100vw, 640px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="640"/> Nvidia CEO Jensen Huang with Megaspeed executive Alice Huang. (File)</span>
+<p>If the allegations are true, Nvidia did not technically violate existing export rules, but for many US legislators, it has laid bare the vulnerability of what is increasingly a critical technology. Democratic Senator Elizabeth Warren said, “Republicans and Democrats agree that we have more work to do… Congress has a responsibility to ensure that Big Tech billionaires do not put their profits over our Nation’s economic and national security.”</p>
+<p><strong>How has China responded?</strong></p>
+<p>By criticising the restrictions and threatening retaliation. Beijing said in a statement that the US was “imposing frantic restrictions and barriers on cooperation in technology sectors such as artificial intelligence.”</p>
+<p>“Through suppression and containment, it seeks to secure a fleeting technological monopoly and obstruct the development of AI for the common good, by fostering malicious competition,” the Chinese Commerce Ministry said.</p>
+<p>State media agency <em>Xinhua</em> said the legislative package risks erecting a “silicon curtain” across the global technology landscape, referencing the metaphorical Iron Curtain across Europe during the Cold War era.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Opinion</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/opinion/columns/on-ai-the-us-and-china-have-an-outdated-arms-race-mindset-10750886/">On AI, the US and China have an outdated arms race mindset</a></span></div>
+<p>The Chinese government further criticised the US for what it said was “overstretching the concept of ‘national security,’” and said it would act to protect its interests.</p>
+<p><strong>What happens now?</strong></p>
+<p>Citing sources, <em>Reuters</em> reported on Wednesday that “China is considering broad new rare earth export restrictions, including a possible outright ban, in retaliation for sweeping US legislation aimed at its access to advanced artificial intelligence chips and chipmaking equipment.”</p>
+<p>It was also considering “whether to extend its controls to foreign-made chipmaking equipment containing Chinese rare earths… potentially giving it leverage over semiconductor manufacturers worldwide, including in the US.”</p>
+<p>China has leveraged its dominance in processing rare earth minerals, used in industries ranging from defence to automobiles, during the earlier tariff war. The 2025 truce eased access to a degree, but the episode revealed the levers it could pull with impact on global trade and manufacturing.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p>Research from the Brookings Institution this month (“China’s growing retaliatory toolkit”) analysed how the two countries have reacted to each other since 2018 on tariffs and export controls. “Three key shifts stand out in China’s approach. Beijing is increasingly willing to hit back against U.S. actions. It is shifting from demand-side tools that leverage China’s market power to more potent supply-side tools that leverage China’s control over critical industrial inputs. And it is building a retaliatory toolkit that mirrors key aspects of U.S. economic statecraft,” it found.</p>
+<p>This, it said, risks entering “a cycle of escalating restrictions and retaliation that leaves both sides worse off.”</p>
+<p>It remains to be seen whether that cycle repeats now. Should Trump not sign the Act by January 1, 2027, it will become law. If he vetoes the Act, a two-thirds majority will be needed in both the Senate and House of Representatives to override it, <em>Reuters</em> reported.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11019998"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/rishika-singh/">
+<figure>
+<img alt="Rishika Singh" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2020/08/rishika-singh.jpg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/rishika-singh/"><span></span>Rishika Singh</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="6571542"></div><div class="follow_author_title" data-id="Rishika Singh"></div><div class="follow_author_slug" data-id="rishika-singh"></div></div></div></span>
+<div class="author-social">
+<div class="author-twitter">
+<a href="https://x.com/rishikas_">
+<img alt="twitter" height="20" loading="lazy" src="https://indianexpress.com/wp-content/themes/indianexpress/images/x-story.svg" width="20"/>
+</a>
+</div>
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Rishika Singh is a deputy copyeditor at the Explained Desk of The Indian Express. She enjoys writing...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/rishika-singh/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-fourth, twenty twenty-six, at forty-one minutes past seven in the evening."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/artificial-intelligence/" href="https://indianexpress.com/about/artificial-intelligence/">artificial intelligence</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-global/" href="https://indianexpress.com/about/explained-global/">Explained Global</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/nvidia/" href="https://indianexpress.com/about/nvidia/">Nvidia</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/us-china/" href="https://indianexpress.com/about/us-china/">US china</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/us-tariffs/" href="https://indianexpress.com/about/us-tariffs/">US Tariffs</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-global/trump-new-us-bill-ai-chips-china-trade-war-tariff-11019998/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-24 16:55 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

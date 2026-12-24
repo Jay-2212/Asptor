@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Saving a sinking submarine: Why India&#x27;s new pact with the US matters | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Saving a sinking submarine: Why India&#x27;s new pact with the US matters</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-24</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/KRI_Nanggala.jpg?w=1024" alt="Saving a sinking submarine: Why India&#x27;s new pact with the US matters">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="submarine KRI Nanggala" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/KRI_Nanggala.jpg?w=1024" width="650"/><span class="ie-custom-caption">Indonesia's KRI Nanggala. When it sank in April 2021, India’s DSRV and rescue ship were among the international assets that sailed to help Indonesia. (Photo: Wikimedia Commons)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11015336" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11015336\/en\/audio-v1-3be16963.m4a","aac":"https:\/\/audio.indianexpress.com\/11015336\/en\/audio-v1-3be16963.aac","mp3":"https:\/\/audio.indianexpress.com\/11015336\/en\/audio-v1-3be16963.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11015336/en/audio-v1-3be16963.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="11015336" id="translation-audio-11015336" preload="metadata">
+<source src="https://audio.indianexpress.com/11015336/en/audio-v1-3be16963.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11015336/en/audio-v1-3be16963.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11015336/en/audio-v1-3be16963.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11015336">
+<div id="translation-content-body-11015336">
+<p>The <strong><a class="" href="https://indianexpress.com/article/india/india-us-navies-sign-pact-for-submarine-rescue-assistance-11012135/" rel="noopener" target="_blank">Indian Navy and the US Navy have agreed to help rescue each other’s submariners</a></strong> in an emergency. Coming after a similar arrangement with Australia, the pact plugs a gap that few people outside the submarine world think about: when a submarine sinks, the odds of getting its crew out alive are slim, and the means to do it are scarce.</p>
+<h2><strong>What submarine pact has been signed by India and the US?</strong></h2>
+<p>On December 17, the Indian Navy and the US Navy signed a Memorandum of Arrangement (MoA) on Mutual Submarine Rescue Support and Cooperation in Washington, under the 10-year Framework for the US–India Major Defence Partnership the two governments signed on October 31, 2025.</p><div class="ie-premium-content-block paywall container-wall-exclusive"><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>Under the arrangement, either navy can call on the other’s submarine rescue assets to search for and rescue the crew of a submarine in distress, subject to the availability of systems and operational considerations. The two navies will follow international submarine-rescue standards or a jointly agreed procedure, hold annual tabletop exercises to refine those procedures, and work to make their rescue systems interoperable.</p> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>India and the US had a similar arrangement earlier; before India had its own submarine rescue capability, it depended on the US. In 1997, as an interim measure, the Indian Navy contracted with the US Navy for the Global Submarine Rescue Flyaway Kit (GSRFK) service. Under the arrangement, the US was to fly a rescue vehicle or rescue chamber to the Indian port or airfield nearest a stricken submarine within 72 hours.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<p>Indian submarines were fitted with padeyes (metal plates with holes) on their escape hatches to allow US equipment to lock on.</p>
+<h2>Why is submarining so perilous?</h2>
+<p>A submarine is built to survive in a medium that is constantly trying to crush it. At 300 metres, the sea presses on every square metre of hull with over 300 metric tonnes-force, roughly 30 times the force at the surface. A flood, a fire, or a collision can disable a boat in seconds, sending it rapidly beyond its operating depths, with almost no chance of survival.</p>
+<p>The historical toll is sobering. An analysis published in Professional Safety (2009) estimates that more than 1,800 submarines have been sunk and about 60,000 submariners have died, in peace and war, since the 18th century. Between 1946 and 2005 alone, 55 operational submarines sank. Flooding (21%) and collision (18%) were the leading causes of fatal accidents, followed by explosions and fires. Safety has improved markedly since the mid-1970s, but accidents have not stopped.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<h2>Why is submarine rescue so often impossible?</h2>
+<p>Because of depth. Most submarine rescue vehicles in service can operate only to about 600–650 metres. India’s two Deep Submergence Rescue Vehicle (DSRV) systems are rated to 650 metres; the US Navy’s Rescue Module Falcon to about 610 metres (2,000 feet); and Australia’s LR5 to 650 metres.</p>
+<div id="ai-infographic-editor-content-1"><div class="infographic-subrescue">
+<div class="infogenie_XXX_start"> </div>
+<div class="infographic-subrescue__head">
+<div class="infographic-subrescue__kicker">India’s submarine rescue agreements</div>
+<h3>Which agreements does India now have?</h3>
+</div>
+<div aria-label="India’s submarine rescue agreements" class="infographic-subrescue__table" role="table">
+<div class="infographic-subrescue__hrow" role="row">
+<div role="columnheader">Partner</div>
+<div role="columnheader">Instrument</div>
+<div role="columnheader">Date</div>
+</div>
+<div class="infographic-subrescue__row" role="row">
+<div class="infographic-subrescue__partner" role="cell">Singapore</div>
+<div class="infographic-subrescue__inst" role="cell">Implementing Agreement on Submarine Rescue Support and Cooperation</div>
+<div class="infographic-subrescue__date" role="cell">January 2021</div>
+</div>
+<div class="infographic-subrescue__row" role="row">
+<div class="infographic-subrescue__partner" role="cell">South Africa</div>
+<div class="infographic-subrescue__inst" role="cell">Implementing Agreement on submarine rescue support</div>
+<div class="infographic-subrescue__date" role="cell">September 2024</div>
+</div>
+<div class="infographic-subrescue__row" role="row">
+<div class="infographic-subrescue__partner" role="cell">Australia</div>
+<div class="infographic-subrescue__inst" role="cell">Implementing Arrangement on Mutual Submarine Rescue Support and Cooperation</div>
+<div class="infographic-subrescue__date" role="cell">October 9, 2025</div>
+</div>
+<div class="infographic-subrescue__row" role="row">
+<div class="infographic-subrescue__partner" role="cell">Vietnam</div>
+<div class="infographic-subrescue__inst" role="cell">MoA on Mutual Submarine Search, Rescue Support and Cooperation</div>
+<div class="infographic-subrescue__date" role="cell">November 10, 2025</div>
+</div>
+<div class="infographic-subrescue__row" role="row">
+<div class="infographic-subrescue__partner" role="cell">United States</div>
+<div class="infographic-subrescue__inst" role="cell">MoA on Mutual Submarine Rescue Support and Cooperation</div>
+<div class="infographic-subrescue__date" role="cell">December 17, 2026</div>
+</div>
+</div>
+<div class="infographic-subrescue__credit">Express Graphic</div>
+<div class="infographic-subrescue__branding"><a class="" href="https://indianexpress.com/infogenie">Express InfoGenIE</a></div>
+<div class="infogenie_XXX_end"> </div>
+</div></div>
+<p>The ocean, however, is mostly far deeper. Seafloor data compiled by the US National Oceanic and Atmospheric Administration show that only about 7.3% of the seabed lies within 200 metres of the surface, and a further 4.4% between 200 and 1,000 metres. In other words, nearly 88% of the ocean floor lies deeper than 1,000 metres, far beyond the reach of any submarine rescue vehicle. Submarine Escape, in which the crew leaves the boat on their own wearing breathing suits, is even more limited, with a maximum depth of around 180-190 metres.</p>
+<p><strong>What does the record of rescues tell us?</strong></p>
+<p>The successes are few, and they share two features: the boat came to rest in relatively shallow water and the rescue was undertaken in time.</p>
+<p><strong><span style="color: #ff0000">• USS Squalus (1939):</span> </strong>The submarine flooded during a test dive off New Hampshire and settled at about 73 metres. Twenty-six men died, but the US Navy’s newly developed rescue chamber, a diving bell lowered from a rescue ship, brought 33 survivors up in four trips.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p><strong><span style="color: #ff0000">• HMS Thetis (1939):</span> </strong>Barely a week later, the British submarine sank in Liverpool Bay with her stern visible above the water. Ninety-nine men died; there was no means of reaching them in time.</p>
+<p><span style="color: #ff0000"><strong>• <a class="" href="https://indianexpress.com/section/horoscope/pisces/" rel="noamphtml">Pisces</a> III (1973):</strong> </span>In the deepest rescue on record, two men trapped in a commercial submersible at about 480 metres off Ireland were recovered alive after 76 hours.</p>
+<p><span style="color: #ff0000"><strong>• USS Thresher (1963)</strong> </span>and <strong><span style="color: #ff0000">USS Scorpion (1968):</span> </strong>Both were lost with all hands (129 and 99) in waters thousands of metres deep. Rescue was never an option; the losses spurred the US Navy to develop dedicated rescue vehicles.</p>
+<p><span style="color: #ff0000"><strong>• Kursk (2000):</strong> </span>The Russian nuclear submarine sank in the Barents Sea after explosions on August 12, with 118 aboard. She lay at only 108 metres, well within the reach of the British LR5. At least 23 men survived the explosions in the aft compartments. Britain offered help on August 14; Moscow accepted only on August 16. When Norwegian and British divers finally opened the escape hatch on August 21, the compartment was flooded, and no one was alive.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p>As Executive Officer of an Indian submarine then under refit in Severodvinsk, I watched the grief settle over that submarine town as hope faded.</p>
+<p><span style="color: #ff0000"><strong>• AS-28 Priz (2005):</strong> </span>Five years later, a Russian mini-submarine with seven aboard snagged on a cable and fishing nets off Kamchatka at about 190 metres. This time Russia asked for help quickly. A British Royal Navy team flew a <a class="" href="https://indianexpress.com/section/horoscope/scorpio/" rel="noamphtml">Scorpio</a> remotely operated vehicle in by C-17, the US airlifted its Super Scorpio by C-5, and Japan sent ships. The Scorpio cut the vessel free on August 7, about three days after it was trapped, with the crew down to their last hours of air. All seven survived.</p>
+<p><span style="color: #ff0000"><strong>• ARA San Juan (2017) and KRI Nanggala (2021):</strong> </span>Argentina lost 44 men and Indonesia 53. Both wrecks were eventually found broken apart, with San Juan at about 907 metres and Nanggala at 838 metres, both beyond rescue depth. India’s DSRV and rescue ship were among the international assets that sailed to help Indonesia.</p>
+<h2>Why is submarine rescue a humanitarian issue?</h2>
+<p>The contrast between Kursk and Priz is the whole argument for rescue pacts. In 2000, help was available, and the submarine lay in shallow water, but secrecy and pride consumed the days that mattered. In 2005, former adversaries had no agreement and no joint drills, yet a quick request and fast airlift saved every life.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p>The International Submarine Escape and Rescue Liaison Office (ISMERLO) was set up by NATO after Kursk and is based in Northwood, UK. Its standard manual, ATP-57, gives navies a common language for a rescue. Submariners have a saying: the boat may wear any flag, but on the seabed, everyone is a submariner.</p>
+<h2>How many submarines are out there?</h2>
+<p>According to the Global Firepower 2026 index, about 470 submarines serve in some 42 navies; ISMERLO’s network covers more than 40 submarine-operating nations. The world’s fleet is smaller than in the Cold War, but the number of nations operating submarines has more than doubled since 1946. The Indo-Pacific is where they are concentrated.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-global/uss-abraham-lincoln-aircraft-carrier-10836567/">Why the USS Lincoln stayed in the Arabian Sea for over 260 days</a></span></div>
+<p>Resident navies, China (61), North Korea (24), Japan (23), South Korea (22), India (18), Pakistan (8), Australia, Singapore and Vietnam (6 each), Indonesia and Taiwan (4 each), Myanmar (3), and Bangladesh and Malaysia (2 each), together operate about 190 boats. Add the US and Russian Pacific fleets and Iran, and well over half the world’s submarines operate in the region.</p>
+<p>The Indian Ocean littoral alone — India, Pakistan, Iran, Australia, Indonesia, Myanmar, Bangladesh, Malaysia, Singapore and South Africa — accounts for roughly 75–80 submarines, without counting the extra-regional Chinese, American, British and French boats that deploy there. With Pakistan inducting Chinese-built Hangor-class boats, Bangladesh and Myanmar already operating submarines, and Australia set to acquire nuclear-powered ones under AUKUS, the submarine numbers, and the risk, are rising.</p>
+<p><strong>How scarce is rescue capability?</strong></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p>Very scarce. Fewer than a third of submarine-operating nations can deploy a deep rescue vehicle. Among those that can are the US, Russia, China, Japan, South Korea, Singapore, Australia, India, Italy, Sweden and the joint NATO Submarine Rescue System of the UK, France and Norway.</p>
+<p>Even owning a system is not enough. A rescue is a chain: locate the submarine, fly or ship the equipment, embark it on a suitable mother ship, sail to the site, mate the rescue vehicle with the submarine’s hatch, and treat survivors for decompression sickness, which is caused by gas bubbles forming in the body when pressure drops too fast.</p>
+<p>India’s DSRV system, for example, travels in 24 containers, about 17 sorties by a C-17 or IL-76 aircraft. Every hour lost in seeking permissions, clearing airspace or finding a deck to operate from cuts into what may be a 72-to-96-hour window of survival.</p>
+<p><strong>What can India do?</strong></p>
+<p>India is now one of the few countries with a complete, two-coast rescue capability:</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_6_300X250"></div></div>
+<p>Two DSRV systems, inducted in 2018 and 2019, are based in <a class="" href="https://indianexpress.com/section/cities/mumbai/" rel="noamphtml">Mumbai</a> and Visakhapatnam. Each includes side-scan sonar and a remotely operated vehicle to locate and clear the submarine, a rescue vehicle capable of carrying up to 14 survivors per trip from 650 metres, and three deck decompression chambers for up to 90 people. The systems are air-transportable.</p>
+<p>Two purpose-built mother ships. INS Nistar, commissioned at Visakhapatnam on July 18, 2025, serves the Eastern Naval Command; INS Nipun, commissioned in Mumbai on August 31, 2026, serves the western seaboard. Both were built by Hindustan Shipyard Ltd, can support saturation diving to 300 metres, and are designed to embark and operate the DSRV. Nistar carried the Navy’s eastern rescue unit to Exercise Pacific Reach in the South China Sea in September 2025.</p>
+<p>India’s rescue system proved itself beyond home waters at Exercise Pacific Reach 2025, hosted by the Singapore Navy, with more than 40 nations participating or observing. On September 23, India’s rescue vehicle, operating from INS Nistar, made its first dive outside the Indian Ocean and mated with the South Korean submarine Shin Dol-seok. It also mated with Singapore’s RSS Invincible, completing three matings in three days.</p>
+<p>On September 25, the exercise staged its first-ever three-asset rescue. Nistar located and surveyed the ‘distressed’ submarine, then relayed the image to Singapore’s MV Swift Rescue and Japan’s JS Chiyoda. India’s ROV and DSRV then descended in quick succession and mated within an hour of diving.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_7_300X250"></div></div>
+<p><em><strong>Captain Anurag Bisen (Retd) is a former submarine commanding officer and Senior Fellow, Vivekananda International Foundation </strong></em></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11015336"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div><p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-second, twenty twenty-six, at fifty-three minutes past six in the morning."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/an-expert-explains/" href="https://indianexpress.com/about/an-expert-explains/">An Expert Explains</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/indian-navy/" href="https://indianexpress.com/about/indian-navy/">Indian Navy</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/submarine-accident/" href="https://indianexpress.com/about/submarine-accident/">Submarine accident</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/saving-a-sinking-submarine-india-pact-us-11015336/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-24 16:55 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>
