@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Why a fight over a Mumbai fish market has drawn Rahul Gandhi’s attention | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Why a fight over a Mumbai fish market has drawn Rahul Gandhi’s attention</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-25</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/Fish-market-1.jpg?w=1024" alt="Why a fight over a Mumbai fish market has drawn Rahul Gandhi’s attention">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Mayor Ritu Tawde removes the seal from the gate of Chhatrapati Shivaji Maharaj Fish Market following a Bombay High Court rebuke to the BMC over its handling of traders’ relocation concerns, Tuesday. (PTI)" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/Fish-market-1.jpg?w=1024" width="650"/><span class="ie-custom-caption">Mayor Ritu Tawde removes the seal from the gate of Chhatrapati Shivaji Maharaj Fish Market following a Bombay High Court rebuke to the BMC over its handling of traders’ relocation concerns, Tuesday. (PTI)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11017576" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11017576\/en\/audio-v1-8c1a3cb8.m4a","aac":"https:\/\/audio.indianexpress.com\/11017576\/en\/audio-v1-8c1a3cb8.aac","mp3":"https:\/\/audio.indianexpress.com\/11017576\/en\/audio-v1-8c1a3cb8.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11017576/en/audio-v1-8c1a3cb8.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="11017576" id="translation-audio-11017576" preload="metadata">
+<source src="https://audio.indianexpress.com/11017576/en/audio-v1-8c1a3cb8.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11017576/en/audio-v1-8c1a3cb8.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11017576/en/audio-v1-8c1a3cb8.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11017576">
+<div id="translation-content-body-11017576">
+<div dir="ltr">
+<p>For three days, hundreds of fisherwomen and traders from Mumbai’s <a href="https://indianexpress.com/photos/picture-gallery-others/koli-community-maintains-tradition-and-culture-through-the-ages/5/" rel="noopener" target="_blank"><strong>Koli community</strong></a> have been camping inside one of the city’s largest fish markets, resisting eviction from a space where generations of their families have earned a living.</p>
+<p>What began as a dispute over the relocation of the Chhatrapati Shivaji Maharaj (CSM) Fish Market in south <a class="" href="https://indianexpress.com/section/cities/mumbai/" rel="noamphtml">Mumbai</a> has snowballed into a political controversy, drawing the attention of Leader of Opposition in Lok Sabha Rahul Gandhi and prompting demands for a discussion in Parliament.</p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>On Tuesday, Gandhi accused the BJP of using police force against Koli women fighting to protect their livelihoods.</p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>The same day, the Bombay High Court pulled up the Brihanmumbai Municipal Corporation (BMC) over its approach towards the community. Subsequently, Mumbai Mayor and BJP leader Ritu Tawde visited the market, broke open the locks placed by civic officials and assured traders that they would not be relocated until their concerns were addressed.</p>
+<p>The relocation, however, is yet to be called off.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<h2><b>What is the fish market at the centre of the controversy?</b></h2>
+<p>Established in 1971, the CSM Fish Market is one of Mumbai’s largest fish trading hubs, with an estimated annual turnover of Rs 1,500 crore.</p>
+<p>From 4 am every day, the market draws fishermen, wholesalers and retailers from Maharashtra’s seven coastal districts and Gujarat. Traders from 108 smaller fish markets across Mumbai procure their stock from here.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/cities/mumbai/150-fisherwomen-mumbai-biggest-fish-markets-11014376/">Mumbai is moving a Rs 1,500-crore fish market to a basement. Sellers won’t go</a></span></div>
+<p>According to civic records, the market houses 87 licensed traders, 157 Koli fisherwomen vendors and 30 ice traders. It is estimated to directly and indirectly support the livelihoods of over one lakh people.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p>For the Kolis, among Mumbai’s earliest inhabitants, the market holds economic and cultural significance, with several fisherwomen being third or fourth generation vendors.</p>
+<h2><b></b><b>Why does the BMC want to relocate the market?</b></h2>
+<p>In 2014, a structural audit commissioned by the BMC classified the market building as dangerous and requiring demolition.</p>
+<p>In 2018, the civic body changed the plot’s reservation from a market to municipal office and chowki, and subsequently leased it to a private developer for 30 years for Rs 369 crore.</p>
+<span class="custom-caption"><img alt="An exterior view of Mahatma Jyotiba Phule Mandai (Crawford Market), where members of the Koli fishing community are to be relocated. (ANI)" class="lazyloading size-medium wp-image-11017634" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/crawford.jpg?resize=600,400" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/crawford.jpg 2300w, https://indianexpress.com/wp-content/uploads/2026/12/crawford.jpg?resize=450,300 450w, https://indianexpress.com/wp-content/uploads/2026/12/crawford.jpg?resize=600,400 600w, https://indianexpress.com/wp-content/uploads/2026/12/crawford.jpg?resize=768,512 768w, https://indianexpress.com/wp-content/uploads/2026/12/crawford.jpg?resize=608,405 608w, https://indianexpress.com/wp-content/uploads/2026/12/crawford.jpg?resize=1536,1023 1536w, https://indianexpress.com/wp-content/uploads/2026/12/crawford.jpg?resize=2048,1364 2048w" height="1532" sizes="(max-width: 2300px) 100vw, 2300px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="2300"/> An exterior view of Mahatma Jyotiba Phule Mandai (Crawford Market), where members of the Koli fishing community are to be relocated. (ANI)</span>
+<p>After an initial proposal to shift traders to Airoli in Navi Mumbai met with opposition, the BMC earmarked space in the basement and ground floor of the redeveloped Mahatma Jyotiba Phule Market, popularly known as Crawford Market, a short distance away.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>In 2021, the BMC began demolishing the old market. With the alternative premises still under construction, traders continued operating from the ground level of the demolished structure.</p>
+<p><b>Why are the fisherfolk opposing the shift?</b></p>
+<p>The primary concern is the size and suitability of the alternative premises.</p>
+<p>According to Devendra Tandel, president of the Akhil Maharashtra Machhimar Kruti Samiti (AMMKS), the existing market occupies 95,000 sq ft, while the new premises offer only 25,000 sq ft for trading.</p>
+<p>“The existing wholesale market handles approximately 100 tonnes of fish a day and the new premises are not equipped to handle that volume,” Tandel said.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/cities/mumbai/mumbai-fishermen-protest-bombay-high-court-csm-fish-market-11016543/">Mumbai fishermen protest: Bombay HC raps ‘insensitive’ officials, says ‘don’t sit in ivory tower’</a></span></div>
+<p>Fisherwomen have also flagged inadequate ventilation, drainage, storage facilities and arrangements for unloading fish.</p>
+<p>Besides seeking the withdrawal of an eviction notice issued by the BMC in December, the community has demanded restoration of the plot’s original market reservation.</p>
+<p><b>What triggered the protests and political backlash?</b></p>
+<p>Tensions escalated after the BMC issued the final eviction notice on December 17, directing traders to vacate by December 20, despite concerns over incomplete construction at the alternative premises.</p>
+<p>By Monday, an estimated 2,000 fisherfolk had gathered at the market. When civic officials attempted to seal its entrances, protesters alleged that police resorted to a lathicharge, injuring a fisherwoman aged 80.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p>The alleged police action turned a civic dispute into a political flashpoint, with Opposition parties accusing the BJP of marginalising Mumbai’s original inhabitants to favour developers.</p>
+<p>“The Koli fishermen who battle the ocean’s waves to feed Mumbai now have to fight the government to feed their own children. The BJP run BMC has locked down the market named after Chhatrapati Shivaji Maharaj. And they’ve crammed the fishermen into less than a third of the space, with no ventilation and nowhere to unload their catch,” Gandhi wrote on X.</p>
+<p>Shiv Sena (UBT) MP Arvind Sawant submitted an adjournment motion notice in the Lok Sabha, while Congress MP Varsha Gaikwad backed the protesters. Leaders of the Shiv Sena headed by <a class="" href="https://indianexpress.com/about/eknath-shinde/" rel="noamphtml">Eknath Shinde</a>, a constituent of the ruling alliance in the BMC, also extended support.</p>
+</div>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11017576"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/nayonika-bose/">
+<figure>
+<img alt="Nayonika Bose" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2023/06/WhatsApp-Image-2023-06-18-at-10.49.00-AM.jpeg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/nayonika-bose/"><span></span>Nayonika Bose</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="8670439"></div><div class="follow_author_title" data-id="Nayonika Bose"></div><div class="follow_author_slug" data-id="nayonika-bose"></div></div></div></span>
+<div class="author-social">
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Nayonika Bose is a Senior Correspondent with The Indian Express’ Mumbai bureau. While in the early s...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/nayonika-bose/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-third, twenty twenty-six, at fifty-four minutes past eleven in the morning."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/mumbai-koli-fisherfolk-protest-csm-fish-market-relocation-explained-11017576/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-25 22:37 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

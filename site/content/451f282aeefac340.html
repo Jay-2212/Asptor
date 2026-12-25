@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>How AI-powered hacking tools like ARTEX threaten banks and financial institutions | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>How AI-powered hacking tools like ARTEX threaten banks and financial institutions</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-25</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/ARTEX-cyberattack.jpg?w=1024" alt="How AI-powered hacking tools like ARTEX threaten banks and financial institutions">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="ARTEX" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/ARTEX-cyberattack.jpg?w=1024" width="650"/><span class="ie-custom-caption">As AI-powered tools make cyberattacks more sophisticated, banks and financial institutions face growing cybersecurity risks. (Magnific)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11017927" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11017927\/en\/audio-v1-30c45811.m4a","aac":"https:\/\/audio.indianexpress.com\/11017927\/en\/audio-v1-30c45811.aac","mp3":"https:\/\/audio.indianexpress.com\/11017927\/en\/audio-v1-30c45811.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11017927/en/audio-v1-30c45811.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="11017927" id="translation-audio-11017927" preload="metadata">
+<source src="https://audio.indianexpress.com/11017927/en/audio-v1-30c45811.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11017927/en/audio-v1-30c45811.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11017927/en/audio-v1-30c45811.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11017927">
+<div id="translation-content-body-11017927">
+<p>A Bengaluru-based bank faced repeated cyberattacks over a week in early December, with fraudsters allegedly attempting to siphon off lakhs of rupees from customers’ accounts. Although the bank managed to recover the money and reimburse affected customers through insurance, it did not want to file a police complaint, fearing that news of the breach could damage its reputation and drive customers to other banks.</p>
+<p>A senior police official at the <a class="" href="https://indianexpress.com/section/cities/bangalore/" rel="noamphtml">Bengaluru</a> police command centre confirmed the incident to <em>The Indian Express</em>. It is one of several instances, police officers say, in which organisations have chosen to handle cyber incidents internally rather than approach investigators.</p><div class="ie-premium-content-block paywall container-wall-exclusive"><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>“Organisations sometimes prefer to settle cyber incidents internally rather than report them to the police,” the officer said.</p> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>This reluctance comes even as cybersecurity agencies warn of increasingly sophisticated attacks using artificial intelligence or AI-powered tools that can identify vulnerabilities, automate hacking techniques and execute multiple stages of an attack with limited human intervention.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<p>Among the tools raising concern is ARTEX, an AI-powered penetration-testing framework that cybersecurity researchers have linked to attacks targeting financial institutions overseas.</p>
+<h2>What is ARTEX?</h2>
+<p>ARTEX is an open-source framework designed to automate penetration testing, the process of identifying weaknesses in a computer network or system to assess its security. Unlike a standalone AI model, it connects to external large language models (LLMs), such as ChatGPT, Claude and DeepSeek, and uses their reasoning capabilities along with cybersecurity tools.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-ai/post-ai-security-quantum-cryptography-anthropic-encryption-india-10996753/">Beyond quantum computing: Why cryptographers are now thinking about ‘post-AI security’</a></span></div>
+<p>Traditionally, a hacker would manually study a target’s infrastructure, identify vulnerable applications and systems, test weaknesses and decide how to proceed at each stage.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p>ARTEX can automate much of this work. It uses multiple AI agents that divide a larger objective into smaller tasks, examine different parts of a network, share findings and determine what to investigate next. For instance, after identifying a vulnerable application, the framework can assess the available information and decide the next step without an attacker having to manually issue every command.</p>
+<p>The framework was developed by a Chinese developer using the GitHub handle Autumn-27 and released publicly in 2026. After cybersecurity firms linked its use to attacks targeting South Korean financial institutions, the developer announced it would no longer be publicly maintained or updated. Its original GitHub repository was subsequently taken down.</p>
+<p>However, copies and forks of the framework may still be available, including modified versions. Other developers have also produced imitations and alternative tools.</p>
+<p>A November 4 advisory by the Indian Computer Emergency Response Team (CERT-In) flagged the use of several AI-driven offensive security tools against financial institutions, including the ARTEX family, PentAGI, Cairn and CyberStrikeAI.</p>
+<p><strong>What challenges do investigators face?</strong></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>While these tools can make attacks faster, investigators in some cases may not even become aware of an attack if the affected organisation chooses not to report it.</p>
+<p>For banks and companies, reporting a breach can mean facing customer scrutiny, losing business and damaging their reputation. Some may also fear the legal and regulatory consequences. Even when customers are reimbursed and the immediate financial loss is addressed, investigators say the decision to settle the matter internally leaves them without the information needed to establish how the attack happened.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-ai/cert-in-ai-agents-indian-firms-security-breach-10924050/">How rogue AI agents targeted Indian firms and accessed sensitive data</a></span></div>
+<p>C Vamsi Krishna, Commissioner of Police, South Bengaluru, who has worked on cybercrime investigations, said the reluctance of organisations to acknowledge breaches had affected investigations involving entities outside India as well.</p>
+<p>“In one Bitcoin-related hacking investigation, in which many entities were involved, we had approached more than 30 organisations across different countries through formal channels seeking information about suspected breaches. None acknowledged having been hacked,” he said.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p>Investigators say that without a formal complaint and access to the affected systems, it becomes difficult to establish how attackers entered a network, what information they accessed, how long they remained inside and whether they still have access.</p>
+<p>In some cases, attackers have allegedly remained inside compromised systems for over six months, studying their functioning before carrying out further activities. Investigators have also observed financially motivated attacks during weekends and public holidays, when organisations may have fewer staff monitoring their systems.</p>
+<p>The pattern of attacks during periods of reduced monitoring has been seen in earlier banking incidents too. In August 2018, <a class="" href="https://indianexpress.com/section/cities/pune/" rel="noamphtml">Pune</a>-based Cosmos Bank suffered a cyberattack on a Saturday, when fraudulent ATM transactions amounting to Rs 80.5 crore were undertaken. An additional Rs 13.92 crore was transferred through the SWIFT network two days later.</p>
+<p>More recently, cybersecurity researchers linked ARTEX to a campaign targeting South Korean financial institutions from late September 2026. Several financial organisations were reportedly affected, and researchers found evidence of the framework being used in the attacks.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p>The <a href="https://indianexpress.com/article/cities/pune/bank-of-maharashtra-cyberattack-17-crore-frozen-recovered-bcci-11013732/"><strong>recent cyberattack</strong></a> on Pune-headquartered Bank of Maharashtra, involving Rs 92.54 crore in unauthorised transactions between December 14 and 17, has also highlighted the vulnerability of financial systems. The attackers allegedly manipulated the bank’s maker-checker mechanism and OTP facility to access corporate accounts. Funds were routed through 1,113 transactions across 57 banks. Accounts linked to the BCCI and the Maharashtra government’s Chief Minister Gram Sadak Yojana were among those affected.</p>
+<p>One framework cybersecurity professionals use to understand and document cyberattacks is MITRE ATT&amp;CK, a knowledge base that maps the tactics and techniques threat actors use. Details gathered from individual investigations help security teams understand how attacks are executed, identify recurring patterns and strengthen their defences. When organisations choose not to report breaches, valuable information that could help prevent similar attacks remains unavailable to investigators and other potential targets.</p>
+<p>The lack of reporting also weakens what cybersecurity experts call ‘threat intelligence’ — information gathered from multiple incidents about the methods, tools and patterns used by cybercriminals. Without details of breaches, investigators may struggle to connect seemingly unrelated attacks, identify common vulnerabilities and issue timely warnings to other organisations facing similar threats.</p>
+<p>The Digital Personal Data Protection (DPDP) Act, 2023, also provides for mandatory reporting of personal data breaches. Section 8(6) requires Data Fiduciaries to intimate the Data Protection Board of India and affected individuals of personal data breaches in the prescribed manner. Failure to comply can attract a penalty of up to Rs 200 crore under the Act’s Schedule.</p>
+<p><strong>What should organisations watch out for?</strong></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p>Chetan Anand, National Cybersecurity Scholar and Cybercrime Intervention Officer, said organisations should look for unusual activity that could indicate an attacker has gained access to their systems.</p>
+<p>Repeated failed login attempts, unexpected successful logins, or access from unfamiliar locations and accounts at unusual hours are some warning signs. A sudden increase in network traffic, suspicious outgoing connections and unusually large data transfers could indicate attempts to extract information.</p>
+<p>Other indicators include the unexpected creation of administrator accounts, changes in user privileges, unknown processes running on systems, unauthorised scripts, alerts from security monitoring systems and unexplained changes to security settings. Unusual access to sensitive databases should also be monitored.</p>
+<p>Once a possible breach is detected, organisations should activate their cybersecurity incident response plans. “The first step is to validate the threat and establish whether the organisation’s network, applications, databases, devices or customer-facing systems have been affected,” Chetan said.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_6_300X250"></div></div>
+<p>The immediate priority should be to contain the attack by isolating affected systems, blocking suspicious connections and disabling compromised accounts. Organisations should also secure critical applications, databases and privileged accounts while preserving system logs, security alerts and other digital evidence for forensic investigation.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-sci-tech/quantum-enhanced-quantum-safe-banks-advance-new-big-threat-10911407/">From ‘quantum-enhanced’ to ‘quantum-safe’: Why banks are preparing in advance for the new big threat</a></span></div>
+<p>These records can help establish how the attackers gained access, what they did within the network and which systems were affected. The organisation’s cybersecurity, IT, legal and business continuity teams should work together to assess the impact on customers and operations.</p>
+<p>Specified cyber incidents must also be reported to the relevant authorities within the prescribed timelines. Under CERT-In’s directions, specified incidents must be reported within six hours of being noticed or brought to the organisation’s notice.</p>
+<p>Chetan said organisations needed to move beyond relying only on conventional security measures and strengthen monitoring and incident response, as AI-assisted tools could allow attackers to carry out several stages of an operation at a much faster pace.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_7_300X250"></div></div>
+<p>Police officials warn that as these tools become more accessible, attacks could become faster, more coordinated and difficult to contain. They say the threat could become more serious in the coming months, particularly if organisations continue to withhold information about breaches. Without timely reporting and cooperation, investigators may be left trying to understand an attack only after similar incidents have affected more institutions.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11017927"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div><p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-third, twenty twenty-six, at fifty-four minutes past two in the afternoon."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/artificial-intelligence/" href="https://indianexpress.com/about/artificial-intelligence/">artificial intelligence</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-ai/how-ai-powered-hacking-tools-like-artex-threaten-banks-and-financial-institutions-11017927/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-25 22:37 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>India’s banking system is running short of money. What does that mean for you? | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>India’s banking system is running short of money. What does that mean for you?</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-25</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/RBI_f80dc1.jpg?w=1024" alt="India’s banking system is running short of money. What does that mean for you?">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Banks" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/RBI_f80dc1.jpg?w=1024" width="650"/><span class="ie-custom-caption">The amount of money the RBI injected into the banking system jumped to almost Rs 3 lakh crore on December 16 from Rs 791 crore on December 14. (File)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11018731" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11018731\/en\/audio-v1-754a2183.m4a","aac":"https:\/\/audio.indianexpress.com\/11018731\/en\/audio-v1-754a2183.aac","mp3":"https:\/\/audio.indianexpress.com\/11018731\/en\/audio-v1-754a2183.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11018731/en/audio-v1-754a2183.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11018731\/hi\/audio-v1-da10a79e.m4a","aac":"https:\/\/audio.indianexpress.com\/11018731\/hi\/audio-v1-da10a79e.aac","mp3":"https:\/\/audio.indianexpress.com\/11018731\/hi\/audio-v1-da10a79e.mp3"}' data-hindi-url="https://audio.indianexpress.com/11018731/hi/audio-v1-da10a79e.m4a" data-is-premium="0" data-post-id="11018731" id="translation-audio-11018731" preload="metadata">
+<source src="https://audio.indianexpress.com/11018731/en/audio-v1-754a2183.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11018731/en/audio-v1-754a2183.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11018731/en/audio-v1-754a2183.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11018731">
+<div id="translation-content-body-11018731">
+<p>The cost of borrowing for consumers may have increased over the last three months ever since the Reserve Bank of India (RBI) started <a href="https://indianexpress.com/article/explained/explained-economics/rbi-repo-rate-hike-mpc-loans-emi-fd-rates-impact-10991045/" rel="noopener" target="_blank"><strong>hiking the repo rate</strong></a>. But interest rates among banks — the rate at which they borrow from each other — have risen sharply in the last week as a variety of factors have led to the availability of money in the banking system falling to a multi-year low.</p>
+<p>This availability of money in the banking system, called liquidity in financial parlance, is the lubricant of the financial world. Think of a vegetable market: when the supply of tomatoes (money) is high, the price (interest rates) falls — and vice versa. Right now, the amount of money that banks have available with them has reduced significantly.</p><div class="ie-premium-content-block paywall container-wall-exclusive"><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>Why does this matter to the average person on the street? Because it is banks (and non-bank lenders) who make loans, be it to companies or consumers who want to buy a washing machine or the latest gadget. And if it becomes more expensive for the lender to source funds (higher interest rate), loan rates for consumers will automatically be higher.</p>
+<p><strong>Tax payments</strong></p> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>The first clearly-visible trigger was the outgo of lakhs of crores of rupees starting December 15 in the form of advance tax payments. Companies and individuals must pay advance taxes every quarter: June, September, December, and March. The payment date is the middle of the month, which leads to money being transferred from company bank accounts to those of the government.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<p>The impact of the advance tax payments was clearly visible in the interest rate at which banks had to borrow from each other, which is called the interbank call rate. This rate should ideally be at the repo rate, which currently stands at 6%.</p>
+<p>On December 14, the interbank call rate was 5.84%. On December 15, when the advance tax payments were made, it shot up almost 20 basis points (bps) to 6.03%. On December 17, it increased further to 6.11%.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/rbi-repo-rate-hike-fd-rates-inflation-senior-citizens-borrowers-10998436/">Banks are raising deposit rates. Can you still beat inflation?</a></span></div>
+<p>On Wednesday (December 23), it was 6.15%, with companies having begun making payments to the government for Goods and Services Tax (GST) starting December 20. GST payments are in excess of Rs 2 lakh crore.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p>All these tax payments lead to an increase in the government’s ‘cash balance’. This cash balance falls from time to time, such as the end of the month when the government pays salaries and pensions. However, in the final few months of the fiscal year, the government usually tightens its purse strings because it cannot exceed its budgeted spending and has to meet its fiscal deficit target.</p>
+<p><strong>RBI’s response</strong></p>
+<p>The RBI has not stayed still while the above has played out, and its response has also been clearly visible. In the chart below, the amount of money that the RBI injected into the banking system jumped to almost Rs 3 lakh crore on December 16 from a negligible Rs 791 crore on December 14.</p>
+<p></p>
+<p>The RBI ‘injecting’ money into the banking system does not mean it is bailing out banks by giving them free money. Instead, banks are borrowing this money for one or more days, as the RBI decides, and must pay interest on it. This is a temporary measure.</p>
+<p>Conditions for banks have indeed tightened rather quickly. Back in November, the inflow of a record $16.7 billion of overseas money into the Indian stock market had helped ease conditions. This was reflected in ratings agency Crisil’s Financial Conditions Index (FCI) rising to a 26-month high of 1 in November from -0.1 in October.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>If the Crisil FCI is positive, it means financial conditions are more accommodative than the long-term average.</p>
+<span class="custom-caption"><img alt="Crisil's Financial Conditions Index" class="lazyloading size-medium wp-image-11018732" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/Crisils-Financial-Conditions-Index.png?resize=600,298" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/Crisils-Financial-Conditions-Index.png 1239w, https://indianexpress.com/wp-content/uploads/2026/12/Crisils-Financial-Conditions-Index.png?resize=450,223 450w, https://indianexpress.com/wp-content/uploads/2026/12/Crisils-Financial-Conditions-Index.png?resize=600,298 600w, https://indianexpress.com/wp-content/uploads/2026/12/Crisils-Financial-Conditions-Index.png?resize=768,381 768w, https://indianexpress.com/wp-content/uploads/2026/12/Crisils-Financial-Conditions-Index.png?resize=728,361 728w" height="615" sizes="(max-width: 1239px) 100vw, 1239px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="1239"/> Crisil’s Financial Conditions Index</span>
+<p>However, there were already signs in November that the situation was going to worsen, with Crisil pointing out that the amount of money that was absorbed by the RBI more than halved to Rs 0.97 lakh crore from Rs 2.4 lakh crore in October, with liquidity falling into deficit in the final week of the month. This was because of a 1.7% month-on-month increase in currency in circulation, a rise in the credit-deposit ratio, and lower government spending.</p>
+<p>While tax payments are regular and known in advance, higher currency in circulation and credit-deposit ratio and government spending are less predictable.</p>
+<p><strong>Festivals and elections</strong></p>
+<p>For every rupee that someone withdraws from their account through a bank branch or an ATM, the banking system liquidity reduces by that much. These cash withdrawals, which result in a rise in currency in circulation, typically happens during festivals.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p>However, Axis Bank economists Tanay Dalal and Vipul Jindal warn that the demand for currency notes this year has been out of the ordinary and that “retention of withdrawn notes suggesting adoption of digital initiative might have peaked”. In fact, they think retention of currency notes, not its withdrawal, is driving currency in circulation (CIC).</p>
+<span class="custom-caption"><img alt="Axis Bank chart on currency" class="lazyloading size-medium wp-image-11018733" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/Axis-Bank-chart-on-currency.png?resize=600,477" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/Axis-Bank-chart-on-currency.png 970w, https://indianexpress.com/wp-content/uploads/2026/12/Axis-Bank-chart-on-currency.png?resize=450,358 450w, https://indianexpress.com/wp-content/uploads/2026/12/Axis-Bank-chart-on-currency.png?resize=600,477 600w, https://indianexpress.com/wp-content/uploads/2026/12/Axis-Bank-chart-on-currency.png?resize=768,610 768w, https://indianexpress.com/wp-content/uploads/2026/12/Axis-Bank-chart-on-currency.png?resize=510,405 510w" height="771" sizes="(max-width: 970px) 100vw, 970px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="970"/> Axis Bank chart on currency</span>
+<p>Then there are the elections: key states Uttar Pradesh and Punjab will go to polls in the first few months of 2027. Why is this relevant? Because history shows that ahead of elections, currency outside banks rises.</p>
+<p>Further, the credit-deposit ratio has risen to 82.9% in November from 80.5% a year ago. This ratio rises when banks are lending faster than their deposits are growing; in November, loans were up 20.3% year-on-year, while deposit growth was 16.8%.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/rbi-repo-rate-hike-inflation-growth-trade-off-economic-outlook-2026-10992237/">Why RBI may raise repo rates further: Growth and inflation are both rising</a></span></div>
+<p>“Deposits are not keeping up with lending,” Vineet Jain, Senior Director at CareEdge Ratings, said in a note last week. “Banks are covering the shortfall by borrowing from the market and from the RBI, and the December rate increase raised the price of that borrowing. Surplus liquidity has also shrunk, and the RBI absorbed less than half as much cash a day in November 2026, as in October 2026. We expect banks to compete harder for deposits in coming months.”</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p>So, the confluence of advance and GST tax payments, reduced spending by the government, a rise in currency outside banks because of the festival season and upcoming state elections, and strong loan growth have led to higher interest rates for banks. The RBI is trying to nullify these forces, but it may have to take more permanent measures — such as buying government bonds from the market — to address the issue.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11018731"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/siddharth-upasani/">
+<figure>
+<img alt="Siddharth Upasani" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2025/06/Siddharth-Upasani-.jpg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/siddharth-upasani/"><span></span>Siddharth Upasani</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="10062279"></div><div class="follow_author_title" data-id="Siddharth Upasani"></div><div class="follow_author_slug" data-id="siddharth-upasani"></div></div></div></span>
+<div class="author-social">
+<div class="author-twitter">
+<a href="https://x.com/SiddharthUbiWan">
+<img alt="twitter" height="20" loading="lazy" src="https://indianexpress.com/wp-content/themes/indianexpress/images/x-story.svg" width="20"/>
+</a>
+</div>
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Siddharth Upasani is a Deputy Associate Editor with The Indian Express. He reports primarily on data...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/siddharth-upasani/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-fourth, twenty twenty-six, at one minutes past six in the morning."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-economics/" href="https://indianexpress.com/about/explained-economics/">Explained Economics</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-economics/banking-system-liquidity-crunch-taxes-festivals-elections-rbi-11018731/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-25 22:37 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>
