@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Yogi must clarify BJP&#x27;s stand on reservation; U.P. to deliver decisive verdict on social justice: Congress | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Yogi must clarify BJP&#x27;s stand on reservation; U.P. to deliver decisive verdict on social justice: Congress</h1>
+                <div class="article-meta">
+                    <span>By PTI</span> • <span>THE HINDU NATIONAL</span> • <span>2026-12-26</span>
+                </div>
+            </header>
+
+            
+
+            <div class="article-body" id="article-content">
+                <div class="articlebodycontent col-xl-9 col-lg-12 col-md-12 col-sm-12 col-12" id="content-body-71858879"><div class="schemaDiv" id="schemaDiv"><p>Stepping up its attack on the BJP over anti-reservation remarks reportedly made by one of its former MLAs, the Congress on Saturday (December 26, 2026) asked Uttar Pradesh Chief Minister Yogi Adityanath to clarify his party’s actual stance on reservation and asserted that the state will deliver a decisive verdict on social justice in the 2027 Assembly polls.</p><p>Congress general secretary (communications) Jairam Ramesh posed eight questions to Prime Minister Narendra Modi and Mr. Adityanath over what he termed their “anti-reservation mindset” and the issue of social justice.</p><p>The response followed a viral video clip in which Udaybhan Karwariya, a two-time former BJP MLA from Bara in Uttar Pradesh, is purportedly heard saying, “If we can remove Article 370 from Kashmir, why can't we remove reservation from India?”</p><p>“In the 2024 Lok Sabha elections, the nation gave a mandate to save the Constitution; in 2027, Uttar Pradesh will deliver a decisive verdict on social justice,” Mr. Ramesh said on X in Hindi.</p><div class="inline_embed article-block-item"><blockquote class="twitter-tweet"><p dir="ltr" lang="hi">2024 के लोकसभा चुनाव में देश ने संविधान बचाने का जनादेश दिया था, 2027 में उत्तर प्रदेश सामाजिक न्याय पर निर्णायक फैसला सुनाएगा!
+
+
+					
+								भाजपा और योगी सरकार की कथनी और करनी का फर्क अब छिपा नहीं रह गया है। एक तरफ संविधान और आरक्षण के सम्मान की ज़ुबानी बातें होती हैं, दूसरी तरफ भाजपा नेताओं के बयान, सरकारी नीतियां और मुख्यमंत्री की आधिकारिक वेबसाइट पर मौजूद लेख आरक्षण के प्रति उनकी असली सोच और इरादों को बेनक़ाब करते हैं।
+
+
+					
+								हैरानी की बात है कि 17 मई 2024 को आरक्षण के मुद्दे पर बनाए गए वीडियो और इस विषय से जुड़ी सामग्री सामने लाने के बावजूद, मुख्यमंत्री योगी आदित्यनाथ की आधिकारिक वेबसाइट पर आरक्षण की आलोचना करने वाला लेख आज भी मौजूद है। आखिर इसे हटाया क्यों नहीं गया? क्या यह इस बात का पुख्ता प्रमाण नहीं है कि मुख्यमंत्री अपने आरक्षण विरोधी विचारों पर आज भी अडिग हैं?
+
+
+					
+								आरक्षण विरोधी सोच और सामाजिक न्याय के सवालों पर मोदी जी और योगी जी से हमारे सीधे सवाल हैं:
+
+
+					
+								1. भाजपा के दो बार के विधायक रहे उदयभान करवरिया ने लखनऊ में भाजपा के अधिकारिक कार्यक्रम में कहा कि 370 हट सकती है तो आरक्षण क्यों नहीं। क्या यही भाजपा का असली एजेंडा है?
+
+
+					
+								2. 1949 में संघ के मुखपत्र ऑर्गनाइज़र ने संविधान पर हमला करके उसे अस्वीकार किया, 2015 में मोहन भागवत ने आरक्षण की समीक्षा की मांग की और 2024 में "400 पार" का नारा आया। क्या यह सब संविधान और आरक्षण पर वार करने की मंशा नहीं है?
+
+
+					
+								3. सरकारी कंपनियां बेचना, सरकारी नौकरियों में आउटसोर्सिंग और लेटरल एंट्री, क्या ये दलितों, पिछड़ों और आदिवासियों के आरक्षण पर वार नहीं हैं?
+
+
+					
+								4. परिसीमन में आबादी के हिसाब से दलितों की 135 सीटें बनती हैं, फिर 126 ही क्यों? जातिगत जनगणना से ओबीसी वर्ग को मिलने वाली हिस्सेदारी के हक़ पर 2051 तक ताला क्यों?
+
+
+					
+								5. 69,000 शिक्षक भर्ती में ओबीसी की 5,844 सीटें किसके इशारे पर छीनी गईं?
+
+
+					
+								6. PCS-2025 में सामान्य कटऑफ से ज़्यादा अंक लाने वाले 3,612 युवाओं को कोटे में क्यों रोका? हाईकोर्ट ने उनके हक़ में फैसला दिया, तो मुख्यमंत्री योगी ने फैसले पर ही सवाल क्यों उठाए?
+
+
+					
+								7. उदयभान करवरिया के आरक्षण विरोधी बयान पर भाजपा ने क्या कार्रवाई की? मोदी जी और योगी जी की चुप्पी क्या इस सोच को मौन समर्थन नहीं देती? मुख्यमंत्री की आधिकारिक वेबसाइट पर मौजूद आरक्षण विरोधी लेख को अब तक क्यों नहीं हटाया गया?
+
+
+					
+								8. आरएसएस और भाजपा के नेताओं के आरक्षण पर दिए गए बयानों का एक पुराना सिलसिला है। 2015 में मोहन भागवत ने आरक्षण की समीक्षा के लिए समिति बनाने की बात कही। उसी साल आरएसएस विचारक एमजी वैद्य ने जाति आधारित आरक्षण की जरूरत पर सवाल उठाए और एससी-एसटी आरक्षण को भी सीमित अवधि तक जारी रखने की बात कही। 2017 में आरएसएस के तत्कालीन प्रचार प्रमुख मनमोहन वैद्य ने आरक्षण के लिए समय-सीमा तय करने की बात कही। हर बार विरोध बढ़ने पर सफाई आई कि आरएसएस आरक्षण का समर्थक है। सवाल है कि अगर आरक्षण पर इन नेताओं की सोच स्पष्ट है, तो बार-बार ऐसे बयान क्यों आते हैं और फिर सफाई क्यों देनी पड़ती है?
+
+
+					
+								आरक्षण कोई खैरात नहीं, संविधान से मिला अधिकार है। यह सामाजिक बराबरी और ऐतिहासिक अन्याय को दूर करने का संवैधानिक माध्यम है। इसे खत्म करने या कमजोर करने की सोच रखने वालों को समझना होगा कि देश का संविधान किसी सत्ता, संगठन या सरकार की मर्जी से नहीं चलेगा।
+
+
+					
+								योगी जी, आपको जवाब देना होगा कि आरक्षण पर आपका और भाजपा का वास्तविक रुख क्या है।</p>— Jairam Ramesh (@Jairam_Ramesh) <a href="https://x.com/Jairam_Ramesh/status/2136745355836559756?ref_src=twsrc%5Etfw">December 26, 2026</a></blockquote></div><p>The gap between words and actions of the BJP and the Yogi government is no longer hidden, he said.</p><p>While there is lip service paid to respecting the Constitution and reservation, the statements of BJP leaders, government policies, and articles featured on the chief minister’s official website expose “their true mindset and intentions about reservation”, Mr. Ramesh said.</p><p>“It is astonishing that, despite the surfacing of videos and materials concerning the issue of reservation on May 17, 2024, an article critical of reservation remains present on Chief Minister Yogi Adityanath’s official website,” he pointed out, and asked why it has not been removed.</p><p>“Is this not concrete proof that the chief minister remains steadfast in his anti-reservation views?”Mr. Ramesh asked.</p><p>“We have direct questions for Mr. Modi and Mr. Yogi regarding their anti-reservation mindset and the issue of social justice: Udaybhan Karwariya, a two-time BJP MLA, stated at an official BJP event in Lucknow that if Article 370 could be removed, why couldn't reservation be removed as well? Is this the BJP’s true agenda?” Mr. Ramesh asked.</p><p>“In 1949, the RSS mouthpiece ‘Organiser’ attacked and rejected the Constitution; in 2015, Mohan Bhagwat demanded a review of reservation; and in 2024, the slogan ‘400 paar’ was raised,” Mr. Ramesh said</p><p>“Do these not reflect an intent to strike at the Constitution and reservation?” he asked.</p><p>“Are the sale of public sector undertakings (PSUs), the outsourcing of government jobs, and the practice of [lateral entry] not direct assaults on the reservation rights of Dalits, the backward classes, and Adivasis?” Mr. Ramesh asked.</p><p>“Based on population, Dalits should be entitled to 135 seats under the delimitation process – so why are there only 126?” he asked.</p><p>“And why has the rightful share of the OBC community – which could be determined through a caste-based census – been effectively locked away until 2051? At whose behest were 5,844 seats reserved for the OBC category snatched away during the recruitment of 69,000 teachers?” Mr. Ramesh said.</p><p>“Why were 3,612 young candidates – who secured marks above the general category cut-off in the PCS-2025 examination – relegated to the quota category instead,” he asked.</p><p>“When the High Court ruled in their favour, why did Chief Minister Yogi question the verdict itself?” Mr. Ramesh continued.</p><p>“What action did the BJP take on Udaybhan Karwariya’s anti-reservation statement? Does the silence of Modi ji and Yogi ji not amount to a tacit endorsement of such a mindset?” he said.</p><p>“Why has the anti-reservation article, still present on the Chief Minister’s official website, not been removed yet, “ Mr. Ramesh asked.</p><p>“There is a long-standing pattern of leaders from the RSS and BJP making statements against reservation. In 2015, Mohan Bhagwat suggested forming a committee to review the reservation policy.”</p><p>“That same year, RSS ideologue M G Vaidya questioned the necessity of caste-based reservation and proposed that SC/ST reservation should also be limited to a specific duration. In 2017, Manmohan Vaidya, the then-head of the RSS’ publicity wing, advocated for setting a time limit on reservation,” Mr. Ramesh said.</p><p>“Each time, following a public outcry, the RSS would issue a clarification claiming to support reservation. The question remains: if these leaders’ stance on reservation is truly clear, why do such statements keep emerging, necessitating repeated clarifications?” the Congress leader asked.</p><p>He asserted that reservation is not an act of charity; “it is a right granted by the Constitution”.</p><p>“It serves as a constitutional mechanism to ensure social equality and address historical injustices,” Mr. Ramesh said.</p><p>“Those who contemplate abolishing or weakening it must understand that the nation’s Constitution cannot be governed by the “whims of any specific authority, organisation or government”, he said.</p><p>“Yogi ji, you must provide an answer: what is your – and the BJP’s – actual stance on reservation?” Mr. Ramesh said.</p><p>The Congress leader also shared a video in which he highlights an article on Adityanath's website and other examples which, he said, displayed BJP-RSS’ opposition to the Constitution.</p><p>Earlier, Congress' Uttar Pradesh in-charge Rajendra Pal Gautam alleged that the BJP wants to end reservations and asserted that it would be stopped in its tracks in 2027 in Uttar Pradesh.</p><p>Wading into the row triggered by Karwariya’s remark on reservation, Mr. Gautam told a presser, “The idea of abolishing the Constitution has remained in their minds all along, because RSS-BJP people hate Dalits, backward classes and Adivasis.”</p><p>In the viral video, Karwariya is also heard saying that India would emerge as a “Vishwaguru” only if it becomes “Aarakshan-mukt (reservation-free)” when it completes 100 years of Independence.</p><p>Before the 2024 Lok Sabha elections, BJP leaders had raised the slogan “400-plus”, Gautam recalled.</p><p>At the time, BJP leaders Anant Hegde, Jyoti Mirdha, Lallu Singh and Arun Govil had said, “We need more than 400 seats so that we can change the Constitution", Gautam claimed.</p><p>"The reality is – the BJP and RSS' thinking is against India's Dalits, Adivasis and backward classes. They feel the Constitution stands in their way. Because as long as the Constitution remains, reservations will remain. BJP people do not talk about ending casteism. Repeatedly performing purification rituals shows their casteist mindset," he alleged.</p><p>“However, under Mallikarjun Kharge and Rahul Gandhi, we will fight resolutely to protect the rights of Dalits, backward classes and Adivasis. In 2024, we stopped them (BJP) in Uttar Pradesh to prevent them from changing the Constitution. In 2027, we will stop them again in Uttar Pradesh to prevent them from ending reservations," Gautam said.</p><p>Assembly elections are due in Uttar Pradesh early next year.</p></div><div class="articleblock-container" id="arthardpv"></div><div class="update-publish-time article-published-time-end"><p class="publish-time-new"> Published <span>- December 26, 2026 04:21 pm IST</span></p></div><div class="comments-shares share-page flex print-hide" data-artid="71858879" data-title="Yogi must clarify BJP's stand on reservation; U.P. to deliver decisive verdict on social justice: Congress" data-url="https://www.thehindu.com/news/national/uttar-pradesh/yogi-must-clarify-bjps-stand-on-reservation-up-to-deliver-decisive-verdict-on-social-justice-congress/article71858879.ece"><div class="left"><div class="share"><button class="btn share-btn" data-ga-labelclick="ArticleShare"></button><ul class="share-list bottom" style="display: none;"><li class="copy-link" data-cf-modified-01086421315b30995dc1635c-="">
+                Copy link  
+                        
+            </li><li class="email"><a href="mailto:?subject=Yogi%20must%20clarify%20BJP%27s%20stand%20on%20reservation%3B%20U.P.%20to%20deliver%20decisive%20verdict%20on%20social%20justice%3A%20Congress&amp;amp;body=Check%20out%20this%20link%20https%3A%2F%2Fwww.thehindu.com%2Fnews%2Fnational%2Futtar-pradesh%2Fyogi-must-clarify-bjps-stand-on-reservation-up-to-deliver-decisive-verdict-on-social-justice-congress%2Farticle71858879.ece" target="_self">
+                    Email     
+                                
+                </a></li><li class="facebook" data-cf-modified-01086421315b30995dc1635c-="">
+                Facebook   
+                        
+            </li><li class="twitter" data-cf-modified-01086421315b30995dc1635c-="">
+                Twitter    
+                        
+            </li><li class="telegram" data-cf-modified-01086421315b30995dc1635c-="">
+                Telegram     
+                        
+            </li><li class="in" data-cf-modified-01086421315b30995dc1635c-="">
+                LinkedIn     
+                        
+            </li><li class="whatsapp" data-cf-modified-01086421315b30995dc1635c-="">
+                WhatsApp
+                
+                        
+            </li><li class="reddit" data-cf-modified-01086421315b30995dc1635c-="">
+                Reddit      
+                        
+            </li></ul></div><div class="read-later"><button class="btn read-later-btn" data-articleid="71858879" data-ga-labelclick="ReadLater" style="display:none"><span>READ LATER</span></button><div class="delete-tool-tip" style="display: none;"><a class="cancel" href="https://www.thehindu.com/myaccount/?tab=bookmarks">
+                SEE ALL         
+                </a><span class="delete bookmarkdelete">
+                    Remove     
+                </span></div></div></div><div class="right"><div data-ga-labelclick="article_add_google_source_btn" google-add-preferred-source-btn=""></div></div></div><div class="spliter pt-0 mb-0 print-hide"></div><div class="article-ad two-side text-ad print-hide"><div class="ad-text" id="artproduct2" style="display: none;"></div></div><div class="d-none d-lg-block d-xl-block"><!-- Begin DFP : /22390678/TH_Desktop_AT_Mid01, publisher: The Hindu --><div class="dfp-ad articleinlinead middleonead" data-devicetype="large" data-size="[728, 90]" data-unit="/22390678/TH_Desktop_AT_Mid01" id="Desktop_AT_Mid01" style="{ minHeight: ‘90px’}"></div><!-- End DFP : /22390678/TH_Desktop_AT_Mid01, publisher: The Hindu --><!-- Begin DFP : /22390678/Hindu_Desktop_Inarticle_1x1, publisher: The Hindu --><div class="dfp-ad articleinlinead" data-devicetype="large" data-size="[1, 1]" data-unit="/22390678/Hindu_Desktop_Inarticle_1x1" id="Desktop_Inarticle_1x1" style="{ minHeight: ‘250px’}"></div><!-- End DFP : /22390678/Hindu_Desktop_Inarticle_1x1, publisher: The Hindu --><!-- Begin DFP : /22390678/TH_Desktop_AT_Mid02, publisher: The Hindu --><!-- End DFP : /22390678/TH_Desktop_AT_Mid02, publisher: The Hindu --><!-- Begin DFP : /22390678/TH_Desktop_AT_Mid03, publisher: The Hindu --><!-- End DFP : /22390678/TH_Desktop_AT_Mid03, publisher: The Hindu --><!-- Begin DFP : /22390678/TH_Desktop_AT_Mid04, publisher: The Hindu --><!-- End DFP : /22390678/TH_Desktop_AT_Mid04, publisher: The Hindu --><!-- Begin DFP : /22390678/TH_Desktop_AT_Mid05, publisher: The Hindu --><!-- End DFP : /22390678/TH_Desktop_AT_Mid05, publisher: The Hindu --></div><div class="d-block d-sm-none"><!-- Begin DFP : /22390678/TH_MWeb_AT_Middle01, publisher: The Hindu --><div class="dfp-ad articleinlinead" data-devicetype="small" data-size="[[300,250],[336,280],[200,200],[250,250],[300,300]]" data-unit="/22390678/TH_MWeb_AT_Middle01" id="MWeb_AT_Middle01" style="{ minHeight: ‘330px’}"></div><!-- End DFP : /22390678/TH_MWeb_AT_Middle01, publisher: The Hindu --><!-- Begin DFP : /22390678/TH_Mweb_Inarticle_1x1, publisher: The Hindu --><div class="dfp-ad articleinlineadd" data-devicetype="small" data-size="[1, 1]" data-unit="/22390678/TH_Mweb_Inarticle_1x1" id="Mweb_Inarticle_1x1" style="{ minHeight: ‘250px’}"></div><!-- End DFP : /22390678/TH_Mweb_Inarticle_1x1, publisher: The Hindu --><!-- Begin DFP : /22390678/TH_MWeb_AT_Middle02, publisher: The Hindu --><!-- End DFP : /22390678/TH_MWeb_AT_Middle02, publisher: The Hindu --><!-- Begin DFP : /22390678/TH_MWeb_AT_Middle03, publisher: The Hindu --><!-- End DFP : /22390678/TH_MWeb_AT_Middle03, publisher: The Hindu --><!-- Begin DFP : /22390678/TH_MWeb_AT_Middle04, publisher: The Hindu --><!-- End DFP : /22390678/TH_MWeb_AT_Middle04, publisher: The Hindu --><!-- Begin DFP : /22390678/TH_MWeb_AT_Middle05, publisher: The Hindu --><!-- End DFP : /22390678/TH_MWeb_AT_Middle05, publisher: The Hindu --></div><div class="related-topics print-hide"><h3 class="title-patch">
+            Related Topics
+        </h3></div></div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://www.thehindu.com/news/national/uttar-pradesh/yogi-must-clarify-bjps-stand-on-reservation-up-to-deliver-decisive-verdict-on-social-justice-congress/article71858879.ece" target="_blank" rel="noopener" class="source-link">Read the original article at THE HINDU NATIONAL →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-26 16:35 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>
