@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Sheikh Hasina wants to return; Bangladesh wants her extradited. What is the difference? | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Sheikh Hasina wants to return; Bangladesh wants her extradited. What is the difference?</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-28</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/sheikh-hasina-4.jpg?w=1024" alt="Sheikh Hasina wants to return; Bangladesh wants her extradited. What is the difference?">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Former Bangladesh Prime Minister Sheikh Hasina, flanked by security personnel and officials, amid tight security at the Petrapole land port, in West Bengal, Monday. (PTI Photo/Manvender Vashist Lav)(PTI12_28_2026_000475B)" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/sheikh-hasina-4.jpg?w=1024" width="650"/><span class="ie-custom-caption">Former Bangladesh Prime Minister Sheikh Hasina, flanked by security personnel and officials, amid tight security at the Petrapole land port, in West Bengal, Monday. (PTI Photo/Manvender Vashist Lav)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11024564" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11024564\/en\/audio-v1-336fbae1.m4a","aac":"https:\/\/audio.indianexpress.com\/11024564\/en\/audio-v1-336fbae1.aac","mp3":"https:\/\/audio.indianexpress.com\/11024564\/en\/audio-v1-336fbae1.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11024564/en/audio-v1-336fbae1.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11024564\/hi\/audio-v1-77f625e0.m4a","aac":"https:\/\/audio.indianexpress.com\/11024564\/hi\/audio-v1-77f625e0.aac","mp3":"https:\/\/audio.indianexpress.com\/11024564\/hi\/audio-v1-77f625e0.mp3"}' data-hindi-url="https://audio.indianexpress.com/11024564/hi/audio-v1-77f625e0.m4a" data-is-premium="0" data-post-id="11024564" id="translation-audio-11024564" preload="metadata">
+<source src="https://audio.indianexpress.com/11024564/en/audio-v1-336fbae1.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11024564/en/audio-v1-336fbae1.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11024564/en/audio-v1-336fbae1.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11024564">
+<div id="translation-content-body-11024564">
+<p>Former Bangladesh Prime Minister Sheikh Hasina’s attempt to return home on Monday (December 28) ended at the Petrapole-Benapole crossing in West Bengal. She reached the border more than two years after fleeing to India, but turned back when Bangladesh denied entry. <a href="https://indianexpress.com/article/cities/kolkata/sheikh-hasina-awami-league-bangladesh-suspense-petrapole-border-11024115/"><strong>Hasina said Benapole’s gates</strong></a> were locked.</p>
+<p>Dhaka had made its position clear: Hasina, sentenced to death in absentia (without being present during trial) for crimes against humanity, must return through formal extradition from India. Her diplomatic passport has been revoked and her request for fresh travel documents rejected.</p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>But why insist on extradition when the person sought is willing to return? Why not admit her and arrest her? The difference may lie in bringing Hasina back in custody and allowing a political homecoming that could revive her party, the banned Awami League.</p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<h2>Why does Bangladesh insist on extraditing Sheikh Hasina?</h2>
+<p>Bangladesh sought Hasina’s extradition in December 2024, after the interim government initiated proceedings over the crackdown on the uprising that toppled her. In November 2025, its International Crimes Tribunal sentenced her to death in absentia. Hasina has rejected the verdict as politically motivated.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<p>Prime Minister Tarique Rahman’s Bangladesh Nationalist Party (BNP) government, which took office in February 2026, has maintained the demand. On December 27, State Minister for Foreign Affairs Shama Obaed Islam reiterated the demand for her return through the extradition treaty.</p>
+<p>Former diplomat Vivek Katju said the apparent contradiction suits both governments. “Extradition is for a person who is unwilling to go to his or her country. Here is a person willing to go to her country but that country is unwilling to accept her without extradition,” he told <em>The Indian Express</em>.</p>
+<span class="embed-youtube" style="text-align:center; display: block;"></span>
+<p>“This might appear absurd on the part of Bangladesh, but it serves two purposes: Dhaka can avert the immediate predicament of what to do if she arrives, and Delhi can say, ‘Why do you want an extradition when she is willing to return?’ For Hasina, she has made a political statement,” Katju said.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<h2><strong>Can Bangladesh turn Hasina away for lacking a passport?</strong></h2>
+<p>Bangladesh revoked Hasina’s diplomatic passport in August 2024 and blocked her National Identity Card in February 2025. Her lawyers unsuccessfully sought replacement documents in November 2026.</p>
+<p>Article 36 of Bangladesh’s Constitution recognises citizens’ right to leave and re-enter, subject to lawful restrictions. Article 12(4) of the International Covenant on Civil and Political Rights, binding on Bangladesh, prohibits arbitrarily depriving anyone of the right to enter their own country. The Bangladesh Passport Order, 1973, principally regulates travel documents and departure. Revoking a passport does not by itself extinguish citizenship or the right to return.</p>
+<p>Consider Nirav Modi’s case in India. If the fugitive diamond merchant, whose Indian passport was revoked, voluntarily presented himself at an Indian land border, the authorities could establish his identity, admit him and arrest him. India would hardly insist that Britain must first extradite someone who had already returned to India.</p>
+<h2><strong>So why might Dhaka want to delay Hasina’s return?</strong></h2>
+<p>Rahman’s government is barely 10 months old. His government faces the challenges of restoring political stability, rebuilding institutions, attracting investment, reviving industries and delivering on promises of economic improvement and better governance. Hasina’s arrival would immediately complicate these priorities.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>There is already considerable evidence of the unrest that her proposed return can generate. In the weeks preceding December 28, clashes between Awami League supporters and security forces left several people dead. Roads were blocked, vehicles torched and transport services disrupted.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-global/cuba-us-strike-drones-dictatorship-donroe-trump-factors-11024116/">Stuck in Iran, why Trump opened new front in Cuba: Drones, dictatorship, and Donroe</a></span></div>
+<p>If she were admitted and arrested, the government would have to ensure her security in custody, deal with the legal consequences of her death sentence and face the possibility of prolonged agitation by Awami League supporters.</p>
+<p>Then there is the wider political risk. The Awami League’s activities remain banned and its registration suspended. Excluded from the February election, it has no parliamentary presence. Hasina’s arrival could give its scattered leadership and supporters a focal point for mobilisation.</p>
+<h2>Why is Hasina attempting to return so early?</h2>
+<p>Hasina fled on August 5, 2024, after 15 consecutive years in power. She is attempting to return less than two and a half years later. Political leaders in exile often wait until circumstances become more favourable.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p>Pakistan’s former Prime Minister <a class="" href="https://indianexpress.com/about/nawaz-sharif/" rel="noamphtml">Nawaz Sharif</a> is an example. Ousted in 1999, he went into exile in 2000. His September 2007 comeback attempt ended in arrest and deportation within hours; he returned successfully later that year as the political situation shifted.</p>
+<p>In another period of exile, Sharif spent four years in London before returning to Pakistan in October 2023 — by then his rival Imran Khan had been removed from power and imprisoned, relations between Khan and the military had deteriorated, and Sharif had secured legal protection against immediate arrest.</p>
+<p>According to a former RAW officer, however, Hasina faces a different incentive: waiting could allow Bangladesh’s post-Awami League political order to consolidate, while her party’s organisational networks might weaken. By attempting to return, she tests whether supporters will mobilise and forces the government to explain why a Bangladeshi citizen cannot enter her country.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-history/foreign-leaders-sheltered-by-india-dalai-lama-sheikh-hasina-11024372/">From the Dalai Lama to Sheikh Hasina: When India sheltered foreign leaders</a></span></div>
+<p>Another former RAW officer, who has dealt with Dhaka, suggested Hasina believes that even in the short span for which the BNP has been in power, it has accumulated some anti-incumbency due to the declining economic situation. “Politicians also act on instinct. She seems to believe that the time is right to stir the pot in her country. She has the good sense not to cross over and only make an attempt. It has already cornered Rahman,” the officer said.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p>“It will also keep the cadres energised. When BNP faced a similar situation under her regime, its cadres began withering away, and so many joined Awami. Hasina wants to avoid that for her own party,” the former officer added. On Dhaka’s choices, the officer said it did not have many good ones: “Not letting her in is the best they could do. You take her in, and the Jamaat (the Jamaat-e-Islami, Bangladesh’s largest Islamist party) asks you to hang her. That will have consequences.”</p>
+<p>At Petrapole, Hasina demanded the lifting of the Awami League ban and the release of political prisoners. The attempted crossing was plainly a political intervention, not merely an offer to surrender.</p>
+<p><strong>What does this mean for India?</strong></p>
+<p>India and Bangladesh signed an extradition treaty in 2013 and amended it in 2016. The treaty does not make surrender automatic.</p>
+<p>Article 6 allows an exception for offences of a political character, although serious crimes, including murder, are excluded. Article 8 provides other grounds for refusal, including accusations not made in good faith in the interests of justice. Any request requires legal scrutiny alongside diplomatic judgment.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p>A voluntary departure is different: India would not be formally surrendering Hasina under the treaty. Yet, politically, Dhaka may still interpret India’s facilitation of her movement to the border as assistance to a former ruler whose supporters are attempting to challenge the present government.</p>
+<p>That is especially sensitive when Delhi and Dhaka have been exploring a possible visit to India by Prime Minister Rahman in early 2027, amid efforts to repair bilateral ties.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11024564"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div><p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-eighth, twenty twenty-six, at fifty-four minutes past seven in the evening."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/bangladesh/" href="https://indianexpress.com/about/bangladesh/">Bangladesh</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-global/" href="https://indianexpress.com/about/explained-global/">Explained Global</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/sheikh-hasina/" href="https://indianexpress.com/about/sheikh-hasina/">Sheikh Hasina</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-global/sheikh-hasina-bangladesh-return-extradition-problems-politics-11024564/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-28 20:01 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

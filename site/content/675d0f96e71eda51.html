@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Discoms are eyeing stock market listings: Can this fix their financial woes? | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Discoms are eyeing stock market listings: Can this fix their financial woes?</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-28</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/09/ex-power-supply_expl-econ.jpg?w=1024" alt="Discoms are eyeing stock market listings: Can this fix their financial woes?">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Discom" decoding="async" height="366" src="https://images.indianexpress.com/2026/09/ex-power-supply_expl-econ.jpg?w=1024" width="650"/><span class="ie-custom-caption">State-owned power distribution companies are grappling with mounting financial stress.</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11021948" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11021948\/en\/audio-v1-e9799bd5.m4a","aac":"https:\/\/audio.indianexpress.com\/11021948\/en\/audio-v1-e9799bd5.aac","mp3":"https:\/\/audio.indianexpress.com\/11021948\/en\/audio-v1-e9799bd5.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11021948/en/audio-v1-e9799bd5.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11021948\/hi\/audio-v1-41d39638.m4a","aac":"https:\/\/audio.indianexpress.com\/11021948\/hi\/audio-v1-41d39638.aac","mp3":"https:\/\/audio.indianexpress.com\/11021948\/hi\/audio-v1-41d39638.mp3"}' data-hindi-url="https://audio.indianexpress.com/11021948/hi/audio-v1-41d39638.m4a" data-is-premium="0" data-post-id="11021948" id="translation-audio-11021948" preload="metadata">
+<source src="https://audio.indianexpress.com/11021948/en/audio-v1-e9799bd5.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11021948/en/audio-v1-e9799bd5.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11021948/en/audio-v1-e9799bd5.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11021948">
+<div id="translation-content-body-11021948">
+<p>India’s power sector is preparing for a fresh wave of stock market listings, all in the downstream distribution sector. At least five states are exploring plans to list their <a href="https://indianexpress.com/article/business/cag-begins-nationwide-audit-of-39-power-discoms-10959589/" rel="noopener" target="_blank"><strong>electricity distribution utilities (discoms)</strong></a>.</p>
+<p>Maharashtra State Electricity Distribution Company Ltd (MSEDCL), the country’s largest state-sector power distribution utility by revenue and electricity supplied, is working on a listing by March next year.While Chhattisgarh has approved the listing of its state-run power distribution company in June, Assam is also considering a phased listing of its power distribution, as well as the generation and transmission utilities. Haryana and Gujarat are also examining the possibility of listing their electricity utilities, Power Secretary Pankaj Aggarwal had said in November.</p><div class="ie-premium-content-block paywall container-wall-exclusive"><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>The push comes at a time when state-owned power distribution companies continue to grapple with mounting financial stress. Their outstanding debt stood at Rs 7.26 lakh crore as of March 31, 2025, while their accumulated losses amounted to Rs 6.47 lakh crore.</p> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>So, what is driving the push to take state-owned power utilities public? Can stock market listings help address their deep-rooted financial troubles, improve operational efficiency and make them more accountable?</p>
+<p><strong>Push for privatisation</strong></p><div class="" id="taboola-mid-article-personalisation"></div>
+<p>The renewed interest in listing state-owned discoms comes against the backdrop of the 16th Finance Commission’s recommendation to privatise the power distribution sector, which it identified as a key step towards modernising the sector and addressing its long-standing financial stress.</p>
+<p>“Privatisation of discoms will serve not only the short‑term goal of resolving the problem of losses‑debt‑bailout cycle but also help modernise the distribution sector,” the Commission had noted.</p>
+<p>Over the past three decades, the power distribution sector has been weighed down by persistent debt pressures, triggering three major bailout exercises — 2000-01, 2012-13 and 2015-16.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p>“These recurring cycles of losses, debt and bailouts have had a clear and adverse impact on state finances, a matter of serious concern for the Finance Commission, warranting a detailed examination of the electricity distribution sector,” the Commission had said.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/why-discoms-struggling-fixed-costs-falling-revenues-10694068/">Why power distribution companies are struggling with fixed costs, falling revenues</a></span></div>
+<p>The commission identified the high debt burden on DISCOM balance sheets as a major obstacle to privatisation. A significant part of this debt, it noted, had not been incurred to create physical assets but to meet operational and working capital requirements.</p>
+<p>As a possible solution, it suggested that state governments set up special purpose vehicles (SPVs) to take over accumulated working capital and other loans that are not backed by assets. These SPVs would act as a “warehouse” for such liabilities, making the DISCOMs more attractive to private investors.</p>
+<p>“This transfer will make discoms a better investment opportunity. The debt of the SPV can be negotiated for or by the state governments or will eventually have to be serviced by the states,” it said.</p>
+<p><strong>Segregating loss-making segment</strong></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>The Finance Commission’s emphasis on cleaning up DISCOM balance sheets is also reflected in the restructuring plans of utilities preparing for stock market listings. Several are looking to separate their agricultural power supply businesses, which account for a significant share of their losses.</p>
+<p>MSEDCL, which is targeting a stock market listing by March next year, has already carved out its agricultural power distribution business into a separate entity dedicated to serving farm consumers. Similar proposals are also being considered in Haryana and Telangana, as reported by <em>The Indian Express</em> earlier.</p>
+<p>Notably, agriculture accounts for nearly one-fifth of India’s electricity consumption and is the sector’s most heavily subsidised consumer category. Agricultural tariffs are often below the cost of supply, with DISCOMs relying on state subsidies and cross-subsidies from commercial and industrial (C&amp;I) consumers to bridge the gap.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/haryana-parallel-electricity-distribution-licence-explained-10941834/">Private electricity distributors: Why Centre wants more players — but Haryana doesn’t</a></span></div>
+<p>According to the Comptroller and Auditor General of India (CAG), state governments spent nearly Rs 1.9 lakh crore on energy subsidies in 2024-25, primarily to support DISCOMs and provide subsidised electricity to farmers and households, making power the largest component of their subsidy bill. The 13 major agrarian states, accounting for 99% of India’s agricultural electricity sales, incurred more than Rs 1.3 lakh crore in farm power subsidies in FY2025, according to a report by the Council on Energy, Environment and Water (CEEW).</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p>The subsidy burden also weighs on state finances and the financial position of DISCOMs. Delays in subsidy payments can strain DISCOMs’ working capital and constrain investment in network upgrades, affecting the reliability and quality of power supply.</p>
+<p>“For a DISCOM to go public, its balance sheet also needs to be in better shape. It should ideally be profitable or, at the very least, not be loss-making. This is why we are seeing that DISCOMs, especially in states where DISCOMs are preparing for an IPO, are attempting to segregate their loss-making segments, particularly agricultural power supply,” Satyendra Nath Kalita, Director of Policy and Regulatory Affairs at the All India Discoms Association (AIDA), told The Indian Express.</p>
+<h2><strong>Can IPOs make discoms financially viable?</strong></h2>
+<p>According to Kalita, while listing of state-owned discoms could help improve their financial position, there should be limits on the extent of disinvestment. He noted that the loss-making nature of most discoms could weigh on their valuations, but argued that an IPO could offer an alternative to raising funds through debt.</p>
+<p>“IPOs are essentially a form of disinvestment and a route towards privatisation. They are also a means of raising funds. When funds are raised through borrowing from financial institutions, like banks, there is an interest cost attached to them. Listings or IPOs can help in raising funds without such interest burden,” he said.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p>He added that private participation could improve managerial efficiency, while listing could bring greater transparency through disclosure requirements mandated by the Securities and Exchange Board of India (SEBI).</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/rooftop-solar-surge-india-discoms-smart-grid-software-10982515/">Rooftop solar surge: Why India wants discoms to adopt smart grid software</a></span></div>
+<p>However, Kalita maintained that the benefits of financial restructuring should not be limited to discoms preparing to go public. The same measures should be extended to utilities that remain wholly owned by state governments, giving them an equal opportunity to improve their financial position.</p>
+<p>“Further, state governments should refrain from interfering in the functioning of the boards of state public sector undertakings,” he added.</p>
+<p>Pranav Haldea, Managing Director of Prime Database Group, which tracks fundraising by Indian corporates, said listing can bring greater financial discipline and transparency in a company’s corporate governance, but cannot resolve structural problems within the company or the sector.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p>He said investors are generally forward-looking and assess a company’s future prospects as well as those of the sector it operates in. “Even if the company has debt on its books, investors will be interested in knowing whether it can generate enough profit to repay that debt over time and what its strategy is for managing the debt,” he added.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11021948"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div><p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-sixth, twenty twenty-six, at forty-seven minutes past five in the evening."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/discom/" href="https://indianexpress.com/about/discom/">Discom</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/discoms/" href="https://indianexpress.com/about/discoms/">discoms</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-economics/" href="https://indianexpress.com/about/explained-economics/">Explained Economics</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-economics/india-discom-ipo-listing-power-distribution-privatisation-11021948/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-28 20:01 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

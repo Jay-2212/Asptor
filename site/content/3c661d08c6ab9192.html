@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Why proposed changes to India’s patent law could delay access to affordable medicines | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Why proposed changes to India’s patent law could delay access to affordable medicines</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-28</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/Indian-pharmacy.jpg?w=1024" alt="Why proposed changes to India’s patent law could delay access to affordable medicines">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="patent law" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/Indian-pharmacy.jpg?w=1024" width="650"/><span class="ie-custom-caption">Proposed changes to India’s patent law could extend pharmaceutical monopolies and delay the availability of affordable generic medicines. (File)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11021744" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11021744\/en\/audio-v1-4b6aec0a.m4a","aac":"https:\/\/audio.indianexpress.com\/11021744\/en\/audio-v1-4b6aec0a.aac","mp3":"https:\/\/audio.indianexpress.com\/11021744\/en\/audio-v1-4b6aec0a.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11021744/en/audio-v1-4b6aec0a.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="11021744" id="translation-audio-11021744" preload="metadata">
+<source src="https://audio.indianexpress.com/11021744/en/audio-v1-4b6aec0a.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11021744/en/audio-v1-4b6aec0a.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11021744/en/audio-v1-4b6aec0a.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11021744">
+<div id="translation-content-body-11021744">
+<p><span style="font-weight: 400">A high-level committee led by NITI Aayog member Rajiv Gauba has recommended changes to the Patents Act, 1970, that would narrow who can oppose the grant of a pharmaceutical patent, shorten the window for filing such objections and extend patent terms to compensate for delays in granting <a href="https://indianexpress.com/article/health-wellness/tb-patients-patents-india-tb-alliances-bpal-patent-application-10941645/" rel="noopener" target="_blank"><strong>patents</strong></a>.</span></p>
+<p><span style="font-weight: 400">These proposals have drawn opposition from civil society groups, the Indian pharmaceutical industry and some government departments, amid concerns that they could cement monopolies of international drugmakers.</span></p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p><span style="font-weight: 400">K M Gopakumar, co-convener of the Working Group on Access to Medicines and Treatments, said: “In India, patents mean denial of access to patients because the treatment costs are so high that they remain out of reach for most.”</span></p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p><span style="font-weight: 400">The committee was set up last year to look at non-financial regulatory reforms to promote ease of doing business. The stakeholders mentioned above attended a recent consultation meeting where they were informed about the key recommendations in the committee’s report. The full report was not shared, it is learnt.</span></p><div class="" id="taboola-mid-article-personalisation"></div>
+<p><span style="font-weight: 400">Here’s why these proposed changes matter, and what they could mean for patients and the domestic pharma industry.</span></p>
+<p><b>First, what are the proposed changes to the Patents Act?</b></p>
+<p><span style="font-weight: 400">The following are the most significant changes proposed by the committee and discussed with stakeholders:</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<ul>
+<li style="font-weight: 400"><span style="font-weight: 400">Allowing only parties with an interest in the relevant field to object to a patent application before it is granted. At present, anyone can file such an objection.</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">Setting a six-month deadline for filing objections, starting from the date of the First Examination Report (FER). An FER is the patent office’s first communication on whether a company’s application is prima facie eligible for a patent. At present, there is no such deadline.</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">Extending the current 20-year patent term to compensate for delays in granting the patent.</span></li>
+</ul>
+<p><span style="font-weight: 400">Two more key changes that have been proposed are:</span></p>
+<ul>
+<li style="font-weight: 400"><span style="font-weight: 400">Completing the entire objection process within 20 months, including hearings and consideration of responses.</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">Hearing multiple objections to the same patent together in a single proceeding to avoid duplication and delays.</span></li>
+</ul>
+<p><b>What could be the impact of these changes?</b></p>
+<p><span style="font-weight: 400">Let’s look at the first three proposals, the most consequential:</span></p>
+<p><b>First,</b><span style="font-weight: 400"> the committee has proposed restricting the filing of pre-grant opposition to only “interested parties”. Interested parties are defined in the existing Patents Act as “a person engaged in, or in promoting, research in the same field as that to which the invention relates”. </span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p><span style="font-weight: 400">This means that patients and patient rights groups would be excluded from filing objections to patents. This is important because it is objections from such parties that have been key to previously stopping companies from “evergreening” their patents on important molecules.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-health/tb-drug-patent-rejection-india-treatment-costs-10943445/">Explained: Why India’s rejection of a TB drug patent matters for patients</a></span></div>
+<p><span style="font-weight: 400">The TB medicine bedaquiline is one such success story. A secondary patent by Johnson and Johnson for the medicine was denied in 2023 after opposition from two TB survivors — India’s Nandita Venkatesan and South Africa’s Phumeza Tisile. Now, the drug has become a mainstay of the national TB programme for the treatment of drug-resistant TB. </span></p>
+<p><span style="font-weight: 400">“If the pre-grant opposition is restricted only to interested parties, they may not have been able to file the opposition as they have no commercial interest in the molecule and Nandita had completed her treatment by then. There are groups that apply on behalf of patients who may not be capable of doing it themselves — such groups would completely lose their standing,” said a person from a patient group who did not wish to be named.</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-law/why-delhi-hc-rejected-semaglutide-patent-suit-10405013/">Why Delhi HC rejected semaglutide patent suit</a></span></div>
+<p><span style="font-weight: 400">Loon Gangte, from the Delhi Network of Positive People (DNP+), said that the organisation has filed 34 pre-grant oppositions. Of the 26 in which a decision has been taken, the organisation succeeded. </span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p><b>Second</b><span style="font-weight: 400">, the proposed deadline of six months will affect the process of objections to a patent. This is because an applicant may keep amending their claims during the examination process, which can be difficult to monitor and challenge within the given period.</span></p>
+<p><span style="font-weight: 400">The same issue arises when it comes to setting a timeline for the entire process or clubbing together different objections, said stakeholders who were at the meeting.</span></p>
+<p><span style="font-weight: 400">The first person quoted above said that pre-grant oppositions are not the biggest hurdle. “If we look at the historical data, pre-grant oppositions are filed only in 1.15% of the applications. So, for most of the patents, it is not really a hurdle,” they said. “It feels as if granting a patent is more important than granting the correct one.”</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-health/bedaquiline-tb-drug-patent-rejected-8529907/">Secondary patent for Johnson &amp; Johnson TB drug rejected: How this will help in India’s fight against tuberculosis</a></span></div>
+<p><b>Third</b><span style="font-weight: 400">, and most importantly, the government is proposing increasing the patent term in cases where there is a delay in granting the patent. In India, the current patent term is 20 years.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p><span style="font-weight: 400">Extending this will lead to two key challenges, say patient groups.</span></p>
+<p><span style="font-weight: 400">“Why should patients have to pay the price for administrative delays of the government? Take the case of the cystic fibrosis drug Lumacaftor, the final hearing for it concluded in 2022 but there has been no decision yet. Any extension to the patent period effectively ensures a longer monopoly,” the person quoted above said. </span></p>
+<p><span style="font-weight: 400">They added: “Such delays actually work in favour of big pharma companies that do not actually see India as a market for an extremely expensive drug but file a patent nonetheless to prevent an Indian company from copying their product. They would have no incentive to expedite the process, meanwhile Indian patients would not be able to access lower cost drugs for a longer period.”</span></p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-health/lung-cancer-india-high-cases-deaths-screening-explained-10905095/">Lung cancer is India’s deadliest cancer. So why don’t we screen for it?</a></span></div>
+<p><span style="font-weight: 400">In India, where treatment costs are already out of reach for many, extending a patent term could leave patients without the treatment for several more years, said Gopakumar, from the Working Group on Access to Medicines and Treatments. “Why should the patent period be increased, especially for medicines that cost too much and have very low sales in India? It may not add much to the bottom line of the company but still keep the drug out of reach for Indian patients,” he said.</span></p>
+<p><b>How will it affect the Indian pharmaceutical industry?</b></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p><span style="font-weight: 400">It is not just patient groups that are opposing these proposals. Several drug manufacturer associations, too, are raising red flags.</span></p>
+<p><span style="font-weight: 400">The changes may delay the launch of generic products beyond the 20-year patent term. “The 2024 changes in patent rules have already done away with the requirement that companies provide data on how much they are working on their patent (essentially data on how many doses are being sold in the country). This has already made it difficult for an Indian company to challenge for a Compulsory License — extending the patent term further would mean it would take longer for generics to enter the market,” said a member of a drug manufacturer association.</span></p>
+<p><span style="font-weight: 400">An Indian company can apply for a compulsory licence to make a patented drug if it is not being adequately supplied in India, is unaffordable, or does not meet public demand. </span></p>
+<p><span style="font-weight: 400">To be sure, in the 21 years since the current patent law came into force, only one compulsory license has been granted in India — this was in 2012 for manufacturing a cancer drug called Nexavar, made by the German multinational Bayer. More recently, Natco was also allowed to launch a generic version of a spinal muscular atrophy drug called Risdiplam after Swiss multinational Roche was not granted an injunction.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_6_300X250"></div></div>
+<p><span style="font-weight: 400">Also, if a drug does not have a big potential market in India, a company may delay its launch knowing that it would have exclusive marketing rights for several more years. “Sanofi launched its anti-inflammation drug dupilumab three years after getting marketing authorisation. The popular weight-loss drug semaglutide also entered the Indian market years after it received marketing authorisation. Companies may delay entry further if the patent term is extended, knowing they will not face generic competition for years,” said this drug industry member.</span></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11021744"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/anonna-dutt/">
+<figure>
+<img alt="Anonna Dutt" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2021/12/Pic-2-4.jpg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/anonna-dutt/"><span></span>Anonna Dutt</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="7687061"></div><div class="follow_author_title" data-id="Anonna Dutt"></div><div class="follow_author_slug" data-id="anonna-dutt"></div></div></div></span>
+<div class="author-social">
+<div class="author-twitter">
+<a href="https://twitter.com/AnonnaDutt">
+<img alt="twitter" height="20" loading="lazy" src="https://indianexpress.com/wp-content/themes/indianexpress/images/x-story.svg" width="20"/>
+</a>
+</div>
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Anonna Dutt is a Principal Correspondent who writes primarily on health at the Indian Express. She r...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/anonna-dutt/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-sixth, twenty twenty-six, at thirty-three minutes past two in the afternoon."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-health/india-patent-law-changes-generic-drugs-affordable-medicines-11021744/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-28 20:01 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>
