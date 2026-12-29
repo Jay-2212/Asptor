@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Why Pakistan banned Al Jazeera: The trouble began well before Reko Diq attack | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Why Pakistan banned Al Jazeera: The trouble began well before Reko Diq attack</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-29</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/reko-diq-al-jazeera.jpg?w=1024" alt="Why Pakistan banned Al Jazeera: The trouble began well before Reko Diq attack">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Pakistan" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/reko-diq-al-jazeera.jpg?w=1024" width="650"/><span class="ie-custom-caption">The move comes at a time several Pakistani politicians have criticised the Qatari news major for its coverage of the recent Reko Diq mine attack. (Representational image generated using AI)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11022973" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11022973\/en\/audio-v1-2de2fcff.m4a","aac":"https:\/\/audio.indianexpress.com\/11022973\/en\/audio-v1-2de2fcff.aac","mp3":"https:\/\/audio.indianexpress.com\/11022973\/en\/audio-v1-2de2fcff.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11022973/en/audio-v1-2de2fcff.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11022973\/hi\/audio-v1-562a4f82.m4a","aac":"https:\/\/audio.indianexpress.com\/11022973\/hi\/audio-v1-562a4f82.aac","mp3":"https:\/\/audio.indianexpress.com\/11022973\/hi\/audio-v1-562a4f82.mp3"}' data-hindi-url="https://audio.indianexpress.com/11022973/hi/audio-v1-562a4f82.m4a" data-is-premium="0" data-post-id="11022973" id="translation-audio-11022973" preload="metadata">
+<source src="https://audio.indianexpress.com/11022973/en/audio-v1-2de2fcff.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11022973/en/audio-v1-2de2fcff.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11022973/en/audio-v1-2de2fcff.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11022973">
+<div id="translation-content-body-11022973">
+<p>Pakistan has banned <em>Al Jazeera</em>’s operations in the country, ostensibly over its failure to comply with regulatory requirements. The move comes at a time several Pakistani politicians have criticised the Qatari news major for its coverage of the <strong><a class="" href="https://indianexpress.com/article/explained/explained-global/pakistan-reko-diq-mine-attack-what-next-10994089/" rel="noopener" target="_blank">recent Reko Diq mine attack</a></strong>, where it referred to the attackers as “fighters” and “separatists” instead of terrorists, which Pakistan says they are.</p>
+<p><em>Al Jazeera</em>, in a statement published on December 25, said, “Al Jazeera calls on the Pakistani authorities to immediately reverse the decision, lift restrictions on its media platforms and enable its journalists to carry out their professional duties freely and safely.”</p><div class="ie-premium-content-block paywall container-wall-exclusive"><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>This is not the first time Pakistan has objected to Al Jazeera’s and other foreign outlets’ coverage. In August, after scores were killed during protests in Pakistan-Occupied Kashmir (PoK), Pakistan had criticised international media organisations, and <strong><a class="" href="https://indianexpress.com/article/explained/explained-global/pakistan-restricts-foreign-media-new-rules-10821124/" rel="noopener" target="_blank">introduced sweeping new rules</a></strong>, restricting where international journalists could report and expanding the grounds on which their accreditation could be withdrawn.</p> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<h2>The Reko Diq attack and the latest row</h2>
+<p>The immediate dispute concerns an attack on the Reko Diq copper and gold mining project in Balochistan on December 5, in which militants stormed a camp and took hostages. Eight hostages — five Pakistanis, an Australian and two South Africans — were killed. A Pakistani soldier and seven attackers also died during the rescue operation, according to Pakistani officials. The Balochistan Liberation Front claimed responsibility, although Pakistani authorities blamed the Balochistan Liberation Army (BLA), saying the two groups were the same.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<p>Pakistan’s Information Minister Attaullah Tarar objected to Al Jazeera’s description of the attackers as “fighters” and “separatists”, saying the network had downplayed the gravity of terrorism.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-global/pakistan-reko-diq-mine-attack-what-next-10994089/">Foreigners killed in Pakistan mine attack: What it says about Baloch insurgency</a></span></div>
+<p>Another senator, Tallal Chaudry, posted on X, “…Such arbitrary use of language has nothing to do with journalistic ethics and standard editorial policy, it rather shows that a policy guided by hypocrisy. Terrorists all over the world are terrorists, irrespective of religion, caste, creed or nationality… There is no good or bad or neutral terrorism. Pakistan has not and will never stand down against terrorists and their facilitators, internal as well as outside.”</p>
+<blockquote class="twitter-tweet">
+<p dir="ltr" lang="en">Al Jazeera @AJENews and its double standards, this isn’t n ehtical reporting. In the post quoted below, it has described the attackers in another country as “mercenary terrorists,” yet it called the attackers in Pakistan “fighters” and “separatists.” Such arbitrary use of language has nothing to do with journalistic ethics and standard editorial policy, it rather shows that a policy guided by hypocrisy. Terrorists all over the world are terrorists, irrespective of religion, caste, creed or nationality. If one wants to impose own skewed interpretation of Islam or so called ethno-nationalism through barrel of gun and by killing innocent civilians you cannot distinguish between them at your will as it suits you. There is no good or bad or neutral terrorism. Pakistan has not and will never stand down against terrorists and their facilitators, internal as well as outside</p>
+<p>— Senator Tallal Chaudry (@TallalPMLN) <a class="" href="https://x.com/TallalPMLN/status/2136755734151147609?ref_src=twsrc%5Etfw" rel="nofollow, noopener" target="_blank">December 26, 2026</a></p></blockquote>
+<p>On December 9, the ministry formally conveyed its objections to Al Jazeera and sought a correction. The network was given 72 hours to respond and take corrective measures, including a public apology if “editorial shortcomings were established” upon review. The ministry warned that failure to address its concerns could lead to a review of the network’s registration and operational arrangements in Pakistan.</p>
+<p>According to <em>Al Jazeera</em>, its English-language television broadcasts and website have faced disruptions since December 5.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<h2>Why Pakistan says it shut Al Jazeera’s bureau</h2>
+<p>The government has officially cited regulatory non-compliance, rather than the dispute over coverage, as the reason for shutting the Islamabad office.</p>
+<p>Tarar said Pakistan’s Board of Investment had informed <em>Al Jazeera</em> on Thursday that permissions granted in 2016 and 2017 to establish a liaison office had expired. Tarar maintained that Al Jazeera could not continue operating without fulfilling the prescribed legal and regulatory requirements. He also said the network had not responded to the ministry’s objections to its Reko Diq coverage.</p>
+<p><em>Al Jazeera</em> condemned the closure as a “serious escalation” that undermined press freedom and journalistic independence.</p>
+<h2>The PoK coverage that angered Pakistan</h2>
+<p>In early August, international media outlets, including <em>Al Jazeera</em>, reported on protests amid elections in PoK and the authorities’ response to the unrest.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>On August 4, Pakistan’s Ministry of Information and Broadcasting accused Al Jazeera of “yellow journalism”, objecting to what it called selective reporting from polling stations in Muzaffarabad.</p>
+<p>Journalists working for foreign media were instructed to leave the region and obtain government clearance before returning. People in Pakistan also reported being unable to access Al Jazeera.<br/>
+The network has said its English-language website has been inaccessible in Pakistan since August 3, following its reporting on unrest and elections in the region.</p>
+<h2>How Pakistan tightened rules for foreign media</h2>
+<p>The Foreign Media Facilitation Guidelines, 2026, issued in the same month, made registration and accreditation compulsory for a wide range of people working with international news organisations, including Pakistani nationals.</p>
+<p>The rules cover not just correspondents but also freelancers, translators, fixers, media professionals, administrative personnel and others contributing to foreign outlets. They apply to international print, electronic and digital media, including social media and web-based platforms.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p>Significantly, foreign journalists require a government No Objection Certificate (NOC) for official assignments, particularly for reporting outside Islamabad, Lahore and Karachi.</p>
+<p>This has implications for coverage of Balochistan and Khyber Pakhtunkhwa, two provinces witnessing violent opposition to the Pakistani state. Obtaining prior clearance can delay reporting on breaking news and developing situations.</p>
+<p>The guidelines also allow accreditation or registration to be suspended or withdrawn for, among other reasons, involvement in acts against the “ideology, sovereignty, security, or public order of Pakistan”.</p>
+<p>The rules do not define these terms or specify how such a determination would be made.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p>Pakistan is ranked 153 out of 180 on the World Press Freedom Index. After the August guidelines, its Human Rights Commission warned that the rules risked deterring reporting on matters of public interest.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11022973"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© IE Online Media Services Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/yashee/">
+<figure>
+<img alt="Yashee" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2019/08/yashee-resized.jpg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/yashee/"><span></span>Yashee</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="5895939"></div><div class="follow_author_title" data-id="Yashee"></div><div class="follow_author_slug" data-id="yashee"></div></div></div></span>
+<div class="author-social">
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Yashee is a Senior Assistant Editor at The Indian Express, and she heads the Explained Desk. With ov...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/yashee/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-seventh, twenty twenty-six, at twenty-one minutes past six in the evening."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-global/" href="https://indianexpress.com/about/explained-global/">Explained Global</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/pakistan/" href="https://indianexpress.com/about/pakistan/">Pakistan</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-global/why-pakistan-banned-al-jazeera-reko-diq-rules-11022973/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-29 13:32 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

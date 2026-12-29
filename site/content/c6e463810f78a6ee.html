@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Homecoming or extradition? The questions over Sheikh Hasina’s return to Bangladesh | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Homecoming or extradition? The questions over Sheikh Hasina’s return to Bangladesh</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-29</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/ex-Sheikh-Hasina-Bangladesh_expl-geop.jpg?w=1024" alt="Homecoming or extradition? The questions over Sheikh Hasina’s return to Bangladesh">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Sheikh Hasina" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/ex-Sheikh-Hasina-Bangladesh_expl-geop.jpg?w=1024" width="650"/><span class="ie-custom-caption">Former Bangladesh Prime Minister Sheikh Hasina, who heads the Awami League and has been living in exile in India since her ouster as PM in August 2024. Photo: Wikimedia Commons</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11023054" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11023054\/en\/audio-v1-27e75c3a.m4a","aac":"https:\/\/audio.indianexpress.com\/11023054\/en\/audio-v1-27e75c3a.aac","mp3":"https:\/\/audio.indianexpress.com\/11023054\/en\/audio-v1-27e75c3a.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11023054/en/audio-v1-27e75c3a.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11023054\/hi\/audio-v1-09bf3ab9.m4a","aac":"https:\/\/audio.indianexpress.com\/11023054\/hi\/audio-v1-09bf3ab9.aac","mp3":"https:\/\/audio.indianexpress.com\/11023054\/hi\/audio-v1-09bf3ab9.mp3"}' data-hindi-url="https://audio.indianexpress.com/11023054/hi/audio-v1-09bf3ab9.m4a" data-is-premium="0" data-post-id="11023054" id="translation-audio-11023054" preload="metadata">
+<source src="https://audio.indianexpress.com/11023054/en/audio-v1-27e75c3a.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11023054/en/audio-v1-27e75c3a.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11023054/en/audio-v1-27e75c3a.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11023054">
+<div id="translation-content-body-11023054">
+<p><span style="font-weight: 400">After announcing that she would return to her country on Monday (December 28), former Bangladesh Prime Minister Sheikh Hasina still faces uncertainty as to whether she will be allowed to enter the country.</span></p>
+<p><span style="font-weight: 400">The leader, who heads the Awami League party and has been living in exile in India since her ouster as PM in August 2024, said in a message Saturday (December 26) that she will return to join “the struggle to end the suffering of our people” and to free Bangladesh from “the grip of forces working against our nation and join the democratic struggle to restore the rights of its people”. </span></p><div class="ie-premium-content-block paywall container-wall-exclusive"><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p><span style="font-weight: 400">Hasina, who also faces a death sentence, said: “In my absence, and without being afforded a fair opportunity to defend myself or contest the charges, the leaders of the Awami League and I have been sentenced to death through kangaroo trials… I categorically reject this travesty of justice… But a death warrant does not frighten me.” Her statement came a day after her party said she would enter through the Petrapole-Benapole crossing on the India-Bangladesh border.</span></p> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p><span style="font-weight: 400">We explain how a tribunal — constituted by none other than Hasina — issued a death sentence against her, and the lingering questions around her avowed homecoming.</span></p>
+<p><b>Hasina’s ouster</b></p><div class="" id="taboola-mid-article-personalisation"></div>
+<p><span style="font-weight: 400">In early July 2024, students began protesting peacefully against quotas in civil service jobs — a system that was perceived as discriminatory and needed an overhaul — amid rising unemployment and inflation. By mid-July, the protests turned violent even as it broadened into an anti-government movement over alleged corruption, stifling of dissent, and democratic backsliding in light of the disputed January 2024 election.</span></p>
+<p><span style="font-weight: 400">The wave of demonstrations nationwide saw numerous clashes between student groups and security forces, evoking massive public backlash against Hasina and eventually culminating in her exit on August 5.</span></p>
+<span class="custom-caption"><img alt="Bangladesh protests" class="lazyloading size-medium wp-image-11023069" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/ex-bangladesh-july-2024-protests.jpg?resize=600,338" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/ex-bangladesh-july-2024-protests.jpg 1600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-bangladesh-july-2024-protests.jpg?resize=450,253 450w, https://indianexpress.com/wp-content/uploads/2026/12/ex-bangladesh-july-2024-protests.jpg?resize=600,338 600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-bangladesh-july-2024-protests.jpg?resize=768,432 768w, https://indianexpress.com/wp-content/uploads/2026/12/ex-bangladesh-july-2024-protests.jpg?resize=720,405 720w, https://indianexpress.com/wp-content/uploads/2026/12/ex-bangladesh-july-2024-protests.jpg?resize=1536,864 1536w, https://indianexpress.com/wp-content/uploads/2026/12/ex-bangladesh-july-2024-protests.jpg?resize=150,83 150w" height="900" sizes="(max-width: 1600px) 100vw, 1600px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="1600"/> During the student-led protests in Bangladesh in July 2024. Photo: Wikimedia Commons</span>
+<p><span style="font-weight: 400">According to a report released by the UN Office of the High Commissioner for Human Rights (OHCHR) in February 2025, the protests left as many as 1,400 people dead and thousands more injured over a 46-day period.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p><span style="font-weight: 400">“There are reasonable grounds to believe that officials of the former government, its security and intelligence apparatus, together with violent elements associated with the former ruling party, committed serious and systematic human rights violations,” the report stated.</span></p>
+<p><span style="font-weight: 400">For those wishing to understand the political upheaval that led to Hasina’s ouster, read </span><a href="https://indianexpress.com/article/explained/explained-global/bangladesh-sheikh-hasina-9500517/"><b>Prof. Sanjib Baruah’s explainer</b></a><span style="font-weight: 400">.</span></p>
+<p><b>The International Crimes Tribunal (Bangladesh)</b></p>
+<p><span style="font-weight: 400">After Hasina’s ouster, the interim government led by the economist <a class="" href="https://indianexpress.com/about/muhammad-yunus/" rel="noamphtml">Muhammad Yunus</a>, who was appointed Chief Adviser (2024-26), promised to deliver “justice” for the crimes committed by the previous regime.</span></p>
+<p><span style="font-weight: 400">This was done through the International Crimes Tribunal (Bangladesh) or ICT, a domestic war crimes tribunal Hasina herself had set up in 2009 to prosecute “war criminals” who collaborated with Pakistan during the 1971 Liberation War. Back then, the tribunal — with sufficient public backing — handed out life imprisonment and death sentences to multiple people, mostly associated with the Jamaat-e-Islami, Bangladesh’s largest Islamist party and one of Hasina’s major political opponents. Many people were convicted </span><i><span style="font-weight: 400">in absentia</span></i><span style="font-weight: 400">; others were brought into custody and sentenced. (You can read more about ICT <a href="https://indianexpress.com/article/explained/explained-global/ict-tribunal-which-has-convicted-sheikh-hasina-10371606/"><b>in this explainer</b></a>.)</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p><span style="font-weight: 400">Even neutral foreign observers had questioned the legitimacy of the tribunal’s trials. For instance, Brad Adams, director of the Asia branch of the global nonprofit Human Rights Watch, said in November 2012: “The trials against the alleged war criminals are deeply problematic, riddled with questions about the independence and impartiality of the judges and fairness of the process.”</span></p>
+<h2><b>The trial of Sheikh Hasina</b></h2>
+<p><span style="font-weight: 400">A decade and a half later, the very tribunal Hasina set up — and her political opponents said was “compromised” — was quickly turned against her. Ten days after the former Prime Minister left Dhaka, the ICT started an investigation against 10 people, including Hasina, on charges of crimes against humanity, including murder, genocide and torture.</span></p>
+<p><span style="font-weight: 400">Hasina was put on trial </span><i><span style="font-weight: 400">in absentia</span></i><span style="font-weight: 400">, and five charges were brought against her (and other accused):</span></p>
+<ol>
+<li style="font-weight: 400"><span style="font-weight: 400">Delivering inciting speeches;</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">Ordering the use of lethal weapons to suppress and eliminate protesters;</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">Shooting and killing Abu Sayed, a student of Begum Rokeya University in Rangpur;</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">Shooting and killing six protesters in Dhaka’s Chankharpul area; and</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">Burning six people to death in Ashulia.</span></li>
+</ol>
+<p><span style="font-weight: 400">The prosecution submitted a 135-page charge sheet, accompanied by 8,747 pages of documents and evidence. On November 17, 2025, a three-member bench led by Justice Mohd Golam Mortuza Majumder delivered a 453-page judgment wherein Hasina was convicted of all charges and sentenced to death on Count 4. To read more about the verdict, check out </span><a href="https://indianexpress.com/article/explained/explained-global/sheikh-hasina-sentenced-to-death-what-happens-now-10370619/"><b>this explainer</b></a><span style="font-weight: 400">.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p><span style="font-weight: 400">Hasina, on her part, denied all of the charges. In an interview to </span><i><span style="font-weight: 400">The Indian Express</span></i><span style="font-weight: 400"> days before the ICT verdict, she blamed the Yunus-led dispensation for the protests.</span></p>
+<p><span style="font-weight: 400">Concerns were raised over the “fairness” of the trial. In a statement, Human Rights Watch said: “While those responsible for abuses should be appropriately held to account, the prosecution failed to meet international fair trial standards, including for a full opportunity to present a defense and question the witnesses against them, and the right to be represented by counsel of one’s choosing. Concerns over the fairness of the trial are exacerbated by the death sentences.”</span></p>
+<p><b>The questions around Hasina’s ‘homecoming’</b></p>
+<p><span style="font-weight: 400">In February 2026, a general election was held in Bangladesh, though Hasina’s Awami League was barred from contesting. The Bangladesh Nationalist Party, which had been the primary challenger to the Awami League, won a landslide victory and its leader, Tarique Rahman, was sworn in as PM.</span></p>
+<p><span style="font-weight: 400">But a change in government hasn’t stopped the blame game or the cycle of revenge. Many in Bangladesh believe that Hasina hasn’t accepted the mistakes made during her tenure, including the violent government response to the protests in July-August 2024. At the same time, the large-scale targeting of the Awami League leaders and supporters by successive governments (led by Yunus and Rahman) has not created space for reconciliation.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<span class="custom-caption"><img alt="Tarique Rahman Muhammad Yunus" class="lazyloading size-medium wp-image-11023070" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/ex-tarique-rahman-muhammad-yunus.jpg?resize=600,338" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/ex-tarique-rahman-muhammad-yunus.jpg 1600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-tarique-rahman-muhammad-yunus.jpg?resize=450,253 450w, https://indianexpress.com/wp-content/uploads/2026/12/ex-tarique-rahman-muhammad-yunus.jpg?resize=600,338 600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-tarique-rahman-muhammad-yunus.jpg?resize=768,432 768w, https://indianexpress.com/wp-content/uploads/2026/12/ex-tarique-rahman-muhammad-yunus.jpg?resize=720,405 720w, https://indianexpress.com/wp-content/uploads/2026/12/ex-tarique-rahman-muhammad-yunus.jpg?resize=1536,864 1536w, https://indianexpress.com/wp-content/uploads/2026/12/ex-tarique-rahman-muhammad-yunus.jpg?resize=150,83 150w" height="900" sizes="(max-width: 1600px) 100vw, 1600px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="1600"/> Bangladesh Prime Minister Tarique Rahman with economist and former Chief Adviser Muhammad Yunus. Photo: Wikimedia Commons</span>
+<p><span style="font-weight: 400">Last month, Hasina announced that she would return to Bangladesh on the symbolic date of December 16, which is commemorated as Victory Day, marking the end of the 1971 Liberation War. This came more than three months after she first expressed such a wish, asking Prime Minister Tarique Rahman’s government to arrange an aircraft to bring her back from Delhi.</span></p>
+<p><span style="font-weight: 400">Bangladesh also wants her back, though as a “convicted” criminal who has to be extradited rather than be allowed to return as a normal citizen. After her ouster, Bangladeshi authorities reportedly revoked Hasina’s diplomatic passport on August 22, 2024, and locked her National Identity Card (NID) in February 2025. Bangladesh has also sought her extradition from India on more than one occasion.</span></p>
+<p><span style="font-weight: 400">On November 9, 2026, the London-based law firm Matrix Chambers, on behalf of Hasina, emailed the Bangladesh High Commission in New Delhi requesting a new passport and NID for her. The email cited Hasina’s Bangladeshi nationality, the country’s laws, and its obligations under international human rights instruments.</span></p>
+<p><span style="font-weight: 400">The request triggered a flurry of statements from Bangladeshi ministers and officials, Hasina, and the Indian government, raising two distinct issues: First, whether Bangladesh must issue a passport and NID to one of its nationals abroad; and second, the extradition request for Hasina that Bangladesh submitted to India.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p><span style="font-weight: 400">The issue of her application for a passport and NID is a question of Bangladesh’s own laws and its international obligations towards a Bangladeshi national. Extradition, on the other hand, is a mechanism to compel the return of a person who resists it. Where the person wishes to return voluntarily, the mechanism has no work to do.</span></p>
+<p><span style="font-weight: 400">To understand why the two issues should be viewed separately as well as the international legal conventions governing a person’s right to return to their own country, read </span><a href="https://indianexpress.com/article/explained/explained-global/sheikh-hasina-return-bangladesh-passport-extradition-explained-10982610/"><b>Shubhajit Roy’s detailed explainer</b></a><span style="font-weight: 400">.</span></p>
+<p><b>What Bangladesh said about Hasina’s return</b></p>
+<p><span style="font-weight: 400">In sum, the issue of the former PM’s return appears legally straightforward but politically complicated.</span></p>
+<span class="custom-caption"><img alt="Benapole" class="lazyloading size-medium wp-image-11023071" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/ex-bangladesh-benapole.jpg?resize=600,338" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/ex-bangladesh-benapole.jpg 1600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-bangladesh-benapole.jpg?resize=450,253 450w, https://indianexpress.com/wp-content/uploads/2026/12/ex-bangladesh-benapole.jpg?resize=600,338 600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-bangladesh-benapole.jpg?resize=768,432 768w, https://indianexpress.com/wp-content/uploads/2026/12/ex-bangladesh-benapole.jpg?resize=720,405 720w, https://indianexpress.com/wp-content/uploads/2026/12/ex-bangladesh-benapole.jpg?resize=1536,864 1536w, https://indianexpress.com/wp-content/uploads/2026/12/ex-bangladesh-benapole.jpg?resize=150,83 150w" height="900" sizes="(max-width: 1600px) 100vw, 1600px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="1600"/> Border Guard Bangladesh (BGB) personnel stand guard at the Benapole land port in Jessore, Bangladesh, on December 25, 2026. Photo: AP/PTI</span>
+<p><span style="font-weight: 400">After Hasina’s statement on Saturday, the spokesperson of the Bangladesh High Commission in Delhi said: “She Will Not Return — Wait for Another New Announcement… You must remember that political announcements and the legal and diplomatic realities of the state are not the same… The return will be determined through diplomatic communication, legal processes, and judicial procedures between the two friendly neighbouring countries.”</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_6_300X250"></div></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-global/bangladesh-protest-sheikh-hasina-return-india-10981505/">Why is Bangladesh protesting for Sheikh Hasina’s return, and how is India involved?</a></span></div>
+<p><span style="font-weight: 400">On Sunday (December 27), a day before Hasina’s stated homecoming, Bangladesh chief prosecutor Aminul Islam told reporters that Hasina faces immediate arrest if she returns from exile in India.</span></p>
+<p><span style="font-weight: 400">“If any perpetrator is spotted along the border, he or she will be arrested under the law relating to crimes against humanity. They will be arrested immediately and sent to Dhaka. The law requires us to arrest them, whatever means they may resort to,” Islam said.</span></p>
+<p><span style="font-weight: 400">The same day, former Bangladesh foreign minister Hasan Mahmud told </span><i><span style="font-weight: 400">The Indian Express</span></i><span style="font-weight: 400"> that Hasina plans to travel by road from <a class="" href="https://indianexpress.com/section/cities/kolkata/" rel="noamphtml">Kolkata</a> to the Petrapole border, accompanied by party leaders and supporters, with more than 600 people registered to join the journey. West Bengal Chief Minister Suvendu Adhikari, meanwhile, has assured Hasina of “complete security” across the state ahead of her return to Bangladesh.</span></p>
+<p><span style="font-weight: 400">Come Monday, should Hasina attempt her homecoming, it could likely resolve some — if not all — of the questions over the legal process governing her return.</span></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11023054"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-seventh, twenty twenty-six, at forty-nine minutes past seven in the evening."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/bangladesh/" href="https://indianexpress.com/about/bangladesh/">Bangladesh</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-geopolitics/" href="https://indianexpress.com/about/explained-geopolitics/">Explained Geopolitics</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/sheikh-hasina/" href="https://indianexpress.com/about/sheikh-hasina/">Sheikh Hasina</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-global/sheikh-hasina-return-bangladesh-death-sentence-extradition-11023054/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-29 13:32 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Boom in 2025, bust in 2026: What will happen to gold and silver prices in 2027? | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Boom in 2025, bust in 2026: What will happen to gold and silver prices in 2027?</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-29</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/11/Gold.jpg?w=1024" alt="Boom in 2025, bust in 2026: What will happen to gold and silver prices in 2027?">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Gold" decoding="async" height="366" src="https://images.indianexpress.com/2026/11/Gold.jpg?w=1024" width="650"/><span class="ie-custom-caption">In 2025, gold prices jumped more than 60%. (Unsplash)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11022135" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11022135\/en\/audio-v1-684d1354.m4a","aac":"https:\/\/audio.indianexpress.com\/11022135\/en\/audio-v1-684d1354.aac","mp3":"https:\/\/audio.indianexpress.com\/11022135\/en\/audio-v1-684d1354.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11022135/en/audio-v1-684d1354.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11022135\/hi\/audio-v1-59eeeae0.m4a","aac":"https:\/\/audio.indianexpress.com\/11022135\/hi\/audio-v1-59eeeae0.aac","mp3":"https:\/\/audio.indianexpress.com\/11022135\/hi\/audio-v1-59eeeae0.mp3"}' data-hindi-url="https://audio.indianexpress.com/11022135/hi/audio-v1-59eeeae0.m4a" data-is-premium="0" data-post-id="11022135" id="translation-audio-11022135" preload="metadata">
+<source src="https://audio.indianexpress.com/11022135/en/audio-v1-684d1354.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11022135/en/audio-v1-684d1354.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11022135/en/audio-v1-684d1354.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11022135">
+<div id="translation-content-body-11022135">
+<p>Is the worst behind of the gold and silver <a href="https://indianexpress.com/article/explained/why-have-gold-prices-fallen-by-25-in-nine-months-and-could-they-dip-further-10971777/" rel="noopener" target="_blank"><strong>price slump</strong></a> behind us? After the rollercoaster that was 2025 and 2026, investors will be hoping for some semblance of stability in 2027. Experts think there may be a rebound next year, although much depends on a variety of factors, ranging from US government spending and interest rates to geopolitical developments.</p>
+<p>A recap: in 2025, gold prices jumped more than 60%, going on to hit a record of $5,405/ounce in January 2026. Since then, prices have crashed by a third and by 15% in 2026, making it the worst year for the yellow metal since 2013. Silver, meanwhile, more than doubled in price in 2025 but is down 40% in 2026.</p><div class="ie-premium-content-block paywall container-wall-exclusive"><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>What were the problems? The West Asia war pushed up inflation, which led to higher interest rates, which in turn made gold and silver less attractive. Skyrocketing Artificial Intelligence (AI) stocks pulled in investors like never before and the more ‘real’ AI investment boom boosted overall economic growth across the world. This weakened the case for gold as a safe haven purchase.</p>
+<p><strong>The Indian investor</strong></p> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>For Indians, gold and silver are long-term investments which they sell or pawn — as was the case in the gold loan boom sparked by the eye-watering high prices in early 2026 — only as a last resort. But even these investments have increasingly acquired a financial perspective, reflected in the inflows into Exchange Traded Funds (ETFs).</p>
+<p></p><div class="" id="taboola-mid-article-personalisation"></div>
+<p>The same forces that drove the <a class="" href="https://www.financialexpress.com/gold-rate-today/" rel="noopener" target="_blank">price of gold</a> and silver up and down over the last two years could play out again in 2027.</p>
+<p>Yes, the US Federal Reserve may hike interest rates by 50 basis points (bps) or so in 2027. This will make fixed interest rate investments such as bonds more attractive. The Reserve Bank of India is also seen increasing the repo rate by 25-50 bps.</p>
+<p>But experts remain hopeful the second half of 2027 will be better for the yellow metal as inflation, both in India and the US, moderates and interest rates either peak or even inch lower if growth weakens.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<span class="custom-caption"><img alt="Gold prices" class="lazyloading size-medium wp-image-11022136" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/World-Gold-Council-gold-price-chart.png?resize=600,318" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/World-Gold-Council-gold-price-chart.png 1498w, https://indianexpress.com/wp-content/uploads/2026/12/World-Gold-Council-gold-price-chart.png?resize=450,239 450w, https://indianexpress.com/wp-content/uploads/2026/12/World-Gold-Council-gold-price-chart.png?resize=600,318 600w, https://indianexpress.com/wp-content/uploads/2026/12/World-Gold-Council-gold-price-chart.png?resize=768,408 768w, https://indianexpress.com/wp-content/uploads/2026/12/World-Gold-Council-gold-price-chart.png?resize=728,386 728w" height="795" sizes="(max-width: 1498px) 100vw, 1498px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="1498"/> World Gold Council gold price chart</span>
+<p>“As soon as markets see the interest rate cycle turning again, I think that’s when the recovery will start,” said Harshal Barot, Principal Consultant for South Asia and Middle East at Metals Focus, a precious metals research consultancy. “By the end of next year, we think the price should be back close to $4,800-$5,000 an ounce, near record levels.”</p>
+<p>A crucial source of support to prices will be buying by central banks. In an interview with The Indian Express last week, David Tait, Chief Executive Officer of the World Gold Council, said central banks are likely to remain a key driver of global demand in 2027, with 2026 set to be the fourth year in a row that they would have purchased more than 1,000 tonne of gold.</p>
+<p><strong>Return of the debasement trade?</strong></p>
+<p>Perhaps the biggest factor for bullion prices may be what happens to the US government debt, which crossed $40 trillion in August 2026 and may cross the $41.1 trillion ceiling in the first few months of 2027. Like before, this would cause uncertainty in the market.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/rbi-gold-reserves-india-domestic-storage-global-shift-explained-10978888/">Why RBI is bringing its gold reserves back to India</a></span></div>
+<p>“We believe these developments would likely reinforce demand for gold as a portfolio hedge against policy uncertainty. This could bring the debasement trend back, and gold may resume its move away from its negative correlation with yields,” said ANZ commodity strategists Soni Kumari and Daniel Hynes.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>The ‘debasement trade’ was an important driver of commodity prices, including that of gold, in late 2025 and early 2026: as debt rises, investors think government will choose to ‘inflate’ it away instead of acting to reduce it. This weakens the dollar and erodes it value. To protect themselves from this erosion, investors move to assets like gold.</p>
+<p><strong>Silver’s lining</strong></p>
+<p>For silver, the price trajectory in 2027 may not be very dissimilar: a subdued first half followed by a more optimistic showing in the latter half. And it is worth pointing out that it rallies more than gold when the yellow metal is doing well, but performs worse when conditions are worse.</p>
+<p>This sharper swing in silver is because its market is smaller in size compared to that of gold and the fact that it is demanded both as a precious metal and an industrial input.</p>
+<p>This second factor will be a key monitorable in 2027, with ANZ’s commodity strategists predicting that growth in industrial demand for silver will turn positive in 2027 after they suffered due to the record high prices of early 2026 as solar sector companies ‘thrifted’ and substituted silver.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p>“However, with prices now near $40-45/ounce, there is less incentive to cut silver content or substitute it at the expense of conductivity quality,” ANZ said, adding that the solar sector is expected to recover, with global installations rising 8%.</p>
+<p>The industrial demand for silver extends beyond the solar sector. And while the last couple of months have been difficult for Artificial Intelligence (AI) stocks, investment in this sector is not seen ending.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11022135"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div><p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-seventh, twenty twenty-six, at five minutes past six in the morning."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-economics/" href="https://indianexpress.com/about/explained-economics/">Explained Economics</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/gold/" href="https://indianexpress.com/about/gold/">gold</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/silver/" href="https://indianexpress.com/about/silver/">silver</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-economics/gold-silver-price-outlook-2027-recovery-after-2026-fall-11022135/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-29 13:32 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

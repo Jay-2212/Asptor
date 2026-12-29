@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>How the Czech Republic could boost India’s defence manufacturing push | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>How the Czech Republic could boost India’s defence manufacturing push</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-29</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/czech-india-defence.jpg?w=1024" alt="How the Czech Republic could boost India’s defence manufacturing push">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="PM Modi and Czech Prime Minister Andrej Babiš in Prague, Czech Republic on December 10." decoding="async" height="366" src="https://images.indianexpress.com/2026/12/czech-india-defence.jpg?w=1024" width="650"/><span class="ie-custom-caption">PM Modi and Czech Prime Minister Andrej Babiš in Prague, Czech Republic on December 10.</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11025594" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11025594\/en\/audio-v1-7f322e49.m4a","aac":"https:\/\/audio.indianexpress.com\/11025594\/en\/audio-v1-7f322e49.aac","mp3":"https:\/\/audio.indianexpress.com\/11025594\/en\/audio-v1-7f322e49.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11025594/en/audio-v1-7f322e49.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11025594\/hi\/audio-v1-80bc1b6a.m4a","aac":"https:\/\/audio.indianexpress.com\/11025594\/hi\/audio-v1-80bc1b6a.aac","mp3":"https:\/\/audio.indianexpress.com\/11025594\/hi\/audio-v1-80bc1b6a.mp3"}' data-hindi-url="https://audio.indianexpress.com/11025594/hi/audio-v1-80bc1b6a.m4a" data-is-premium="0" data-post-id="11025594" id="translation-audio-11025594" preload="metadata">
+<source src="https://audio.indianexpress.com/11025594/en/audio-v1-7f322e49.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11025594/en/audio-v1-7f322e49.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11025594/en/audio-v1-7f322e49.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11025594">
+<div id="translation-content-body-11025594">
+<p><em><strong>Written by Moksh Suri</strong></em></p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>Prime Minister Narendra Modi concluded a state visit to the Czech Republic last week, marking the first-ever visit by an Indian Prime Minister to the Central European country since its independence in 1993.</p>
+<p><a href="https://indianexpress.com/article/india/india-czech-republic-strategic-partnership-narendra-modi-visit-11000634/"><strong>Modi’s visit</strong></a> resulted in the elevation of bilateral ties to a strategic partnership and the signing of seven agreements, with a focus on expanding defence industrial cooperation.</p> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>As India strengthens its defence manufacturing ecosystem and diversifies partnerships beyond traditional suppliers (Russia, France, and Israel), closer defence industrial cooperation with European industrial powers could reshape its engagements with the region. Here is what the Czech deal includes, and why it matters for India.</p><div class="ie-premium-content-block paywall container-wall-exclusive"><div class="" id="taboola-mid-article-personalisation"></div>
+<h2><strong>India-Czech defence industrial collaboration</strong></h2>
+<p>As Europe intensifies its rearmament efforts and India pursues a diversification strategy, strengthening its defence industrial base through Make in India and Aatmanirbhar Bharat policies, there is scope for alignment.</p>
+<p>Shairee Malhotra, Deputy Director, Strategic Studies Programme, Observer Research Foundation (ORF), told <em>The Indian Express</em> that the “2024 Strategic Partnership on Innovation (adopted earlier by the two countries) had already identified defence industrial collaboration as a priority”.</p>
+<p>She said, “While the Czech Republic brings specialised engineering expertise and an established defence industrial base, India offers manufacturing scale, a skilled workforce and an expanding domestic market.”</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-global/modi-czechia-visit-india-central-europe-relations-10999005/">Modi’s Czechia visit: Why India’s ties with the Central European country matte</a></span></div>
+<p>The focus will now be on forging long-term public and private sector partnerships between the two defence industries. Both sides encouraged developing defence industrial partnerships, particularly in ammunition, military vehicles and mobility, aerospace and propulsion, radar, electronic warfare and surveillance, unmanned and counter-unmanned systems, and advanced electronics.</p>
+<p>A Memorandum of Understanding was signed between the Society of Indian Defence Manufacturers (SIDM) and the Defence Security Industry Association of the Czech Republic (AOBP), which will create commercial opportunities and private sector partnerships between the Czech and Indian defence industrial ecosystems.</p>
+<p>India and the Czech Republic also agreed to implement the defence cooperation plan covering institutional exchanges, training, industry partnerships and priority projects. Modi, too, said, “India aspires to become a trusted and long-term defence partner for the Czech Republic and Europe”, adding that growing defence cooperation is a reflection of mutual trust and both sides would now focus on co-development and co-production projects.</p>
+<h2><strong>India-Czech defence exports</strong></h2>
+<p>For New Delhi, the Czech Republic offers export-oriented industries with deep scientific and technological expertise in manufacturing artillery, weapon systems and ammunition. India also recognises Czechia’s geostrategic potential to emerge as an overseas manufacturing, distribution and research hub for Indian firms seeking deeper engagement with Central and Eastern European markets.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>The Czech Republic’s defence industry has grown rapidly due to the Russia-Ukraine war, and its military exports crossed 4.67 billion euros for the first time in 2025. Ammunition and explosives make up a larger share of Czech exports. Prime Minister Andrej Babiš highlighted the role of major Czech defence players like the Czechoslovak Group and Colt CZ.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-global/new-deals-realignments-foreign-policy-highlights-2026-11024883/">New deals, realignments and friction: 8 foreign policy highlights from 2026, and what to watch for in 2027</a></span></div>
+<p>Earlier, in August, Vijayan Trishul Defence Solutions signed a strategic technology partnership with Czech-based DEUS Automation, a sister company of the STV group, to acquire manufacturing technology for small-calibre ammunition in India. Additionally, India’s state-run BEML and the Czech Republic’s Tatra share longstanding ties to co-produce high-mobility military vehicles for the Indian Army.</p>
+<p>Prague also offers an entry point for Indian defence products into the European market. Commerce Ministry data highlights that India has exported $872 million worth of ammunition to Europe since 2022, with the Czech Republic among its biggest buyers. This has made India the second-largest supplier of shells, propellants, and explosives to Europe after South Korea, while India’s total defence exports hit a record Rs 38,424 crore in 2025-2026.</p>
+<p>The India-Czechia defence partnership will be reinforced by the wider EU-India trends and engagements, including the recently signed India-EU free trade agreement, the India-EU security and defence partnership and the Trade and Technology Council initiatives.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<h2><strong>EU-India security and defence partnership</strong></h2>
+<p>India and the EU signed a security and defence pact at the 16th India-EU Summit earlier this year. This established a shared framework for security and defence cooperation while opening up avenues for India’s participation in key EU defence initiatives, including the Permanent Structured Cooperation (PESCO) for defence cooperation among EU members.</p>
+<p>Although India and the EU share different threat perceptions vis-à-vis Russia and China, their security interests converge on maintaining a rules-based international order, promoting maritime security and a free and open Indo-Pacific, de-risking trade in strategic sectors and diversifying away from traditional sources in defence procurement.</p>
+<p>The EU’s security and defence partnership agreements lack enforcement authority and are not considered legally binding. Rather than codified security assurances, they focus on shared frameworks, high-level exchanges, dialogues and institutional processes for engagement. The EU has concluded 12 such partnerships till now.</p>
+<p>Under this, both sides will expand military-to-military cooperation in the maritime domain by conducting joint exercises, port calls and sharing intelligence. On December 16, the Indian Navy and EU Naval Force’s Operation Atalanta formalised their maritime security partnership by signing a Common Operational Framework Document for strengthening counter-piracy coordination in the Western Indian Ocean.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p>Counterterrorism, as well as cyber and space security cooperation, will also feature in bilateral engagements. The India-EU security and defence partnership institutionalised these consultation mechanisms through an Annual Strategic Dialogue, a Security and Defence Dialogue, a Defence Industry Forum and negotiations towards an EU-India Agreement on the Security of Information.</p>
+<p><strong>Implications for India </strong></p>
+<p>These developments mark a considerable shift in India’s defence industrial cooperation with Europe — from a ‘buyer-seller’ to an ‘investor-investee’ model, where New Delhi will seek to prioritise domestic production and transfer of technology.</p>
+<p>“At a broader level, such bilateral initiatives could help operationalise the 2024 EU-India partnership and deeper integration of their defence industrial ecosystems,” Malhotra said. “The partnership’s strategic value will lie in its potential to diversify India’s sources of defence technology, reduce external dependencies and position Indian manufacturers within European defence supply chains. The challenge is to translate the announced frameworks into actual industrial projects, technology partnerships and production agreements,” she added.</p>
+<p><em><strong>The author is an intern with The Indian Express.</strong></em></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11025594"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div><p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-ninth, twenty twenty-six, at thirty-six minutes past four in the evening."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/czech-republic/" href="https://indianexpress.com/about/czech-republic/">Czech Republic</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/defence/" href="https://indianexpress.com/about/defence/">defence</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-geopolitics/" href="https://indianexpress.com/about/explained-geopolitics/">Explained Geopolitics</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-global/czech-republic-india-defence-manufacturing-push-11025594/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-29 13:32 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>
