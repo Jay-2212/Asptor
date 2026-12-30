@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>From the Dalai Lama to Sheikh Hasina: When India sheltered foreign leaders | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>From the Dalai Lama to Sheikh Hasina: When India sheltered foreign leaders</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-30</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/hasina-BL-return.jpg?w=1024" alt="From the Dalai Lama to Sheikh Hasina: When India sheltered foreign leaders">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Sheikh Hasina, former Prime Minister of Bangladesh, returns to India after being denied entry into Bangladesh at the Petrapole border on December 28. (Express Photo by Partha Paul)" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/hasina-BL-return.jpg?w=1024" width="650"/><span class="ie-custom-caption">Sheikh Hasina, former Prime Minister of Bangladesh, returns to India after being denied entry into Bangladesh at the Petrapole border on December 28. (Express Photo by Partha Paul)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11024372" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11024372\/en\/audio-v1-25b2f59c.m4a","aac":"https:\/\/audio.indianexpress.com\/11024372\/en\/audio-v1-25b2f59c.aac","mp3":"https:\/\/audio.indianexpress.com\/11024372\/en\/audio-v1-25b2f59c.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11024372/en/audio-v1-25b2f59c.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11024372\/hi\/audio-v1-11cce3ed.m4a","aac":"https:\/\/audio.indianexpress.com\/11024372\/hi\/audio-v1-11cce3ed.aac","mp3":"https:\/\/audio.indianexpress.com\/11024372\/hi\/audio-v1-11cce3ed.mp3"}' data-hindi-url="https://audio.indianexpress.com/11024372/hi/audio-v1-11cce3ed.m4a" data-is-premium="0" data-post-id="11024372" id="translation-audio-11024372" preload="metadata">
+<source src="https://audio.indianexpress.com/11024372/en/audio-v1-25b2f59c.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11024372/en/audio-v1-25b2f59c.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11024372/en/audio-v1-25b2f59c.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11024372">
+<div id="translation-content-body-11024372">
+<p>Former Bangladesh Prime Minister Sheikh Hasina was prevented from returning to Bangladesh on Monday (December 28), after attempting to return home following more than two years in exile in India.</p>
+<p>Hasina had told the Indian government she wished to return to Bangladesh of her “own free will”, with the government giving her “<a href="https://indianexpress.com/article/india/sheikh-hasina-bangladesh-return-news-live-updates-awami-league-security-11023416/"><strong>legitimate precautions</strong></a>” to facilitate her return, sources said on Monday. Foreign Secretary Vikram Misri conveyed this request to the Bangladesh government on December 24.</p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>According to Indian government sources, “Hasina came into India legally at the request of the Bangladesh Government on a Bangladesh Air Force aircraft”. They also underlined that since “India is a democratic society, no restrictions have been imposed on her during her stay”.</p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>But Hasina is not the first foreign leader to have sought refuge or shelter in India. We recall other instances in the past when India offered asylum to foreign leaders.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<h2>The Dalai Lama in 1959</h2>
+<span class="custom-caption"><img alt="Dalai Lama, resident spiritual and temporal leader of Tibet with Prime Minister Jawaharlal Nehru. Express archive photo" class="lazyloading size-medium wp-image-11024397" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/ch1837636.jpg?resize=600,382" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/ch1837636.jpg 3654w, https://indianexpress.com/wp-content/uploads/2026/12/ch1837636.jpg?resize=450,287 450w, https://indianexpress.com/wp-content/uploads/2026/12/ch1837636.jpg?resize=600,382 600w, https://indianexpress.com/wp-content/uploads/2026/12/ch1837636.jpg?resize=768,489 768w, https://indianexpress.com/wp-content/uploads/2026/12/ch1837636.jpg?resize=636,405 636w, https://indianexpress.com/wp-content/uploads/2026/12/ch1837636.jpg?resize=1536,978 1536w, https://indianexpress.com/wp-content/uploads/2026/12/ch1837636.jpg?resize=2048,1304 2048w" height="2327" sizes="(max-width: 3654px) 100vw, 3654px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="3654"/> The Dalai Lama with Prime Minister Jawaharlal Nehru. <em>Express Archive</em></span>
+<p>After China’s invasion and annexation of Tibet in 1950 and the disputed 17-Point Agreement signed in May 1951, rumours about a plot to kidnap the Dalai Lama spurred an uprising in March 1959. Fearing he would be abducted by Chinese forces, the Dalai Lama escaped Lhasa on March 17, accompanied by an entourage. He crossed into India on March 31, entering through Chuthangmu in the then North-East Frontier Agency (now Arunachal Pradesh).</p>
+<p>Despite concerns over the implications for India’s ties with Beijing, Prime Minister Jawaharlal Nehru granted him asylum. The next day, on April 1, 1959, his request for asylum was formally accepted. China too formally protested India’s decision. According to <a href="https://indianexpress.com/article/opinion/columns/the-anniversary-of-exile/"><strong>journalist Inder Malhotra’s account</strong></a>, Nehru sought to ask Chinese leader Mao Zedong whether China would prefer the Dalai Lama to live in Europe, posing the question through Ajoy Ghosh, then general secretary of the Communist Party of India. “Mao told Ghosh: ‘It is better that he (the Dalai Lama) remains in Nehru’s India than go to any European country.’”</p>
+<p>The Dalai Lama initially stayed in Mussoorie before moving to Dharamshala in Himachal Pradesh in 1960. The town has since served as the headquarters of the Tibetan government-in-exile. China considers him a “traitor” and has banned public displays of his photos or offering worship to him in Tibet.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-global/sheikh-hasina-return-bangladesh-death-sentence-extradition-11023054/">Homecoming or extradition? The questions over Sheikh Hasina’s return to Bangladesh</a></span></div>
+<p>In 2025, the Dalai Lama declared his next incarnation would be born in a “free country” outside China, asserting that the Gaden Phodrang Trust, which manages the Dalai Lama’s institutional affairs, would remain independent of Beijing.</p>
+<h2>Dr Najibullah’s family after his fall from power in 1992</h2>
+<span class="custom-caption"><img alt="Prime Minister Rajiv Gandhi with President of Afghanistan, Dr. Najibullah when the latter called on him in New York on June 9, 1988. Express archive photo" class="lazyloading size-medium wp-image-11024396" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/ch1370213.jpg?resize=600,339" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/ch1370213.jpg 4814w, https://indianexpress.com/wp-content/uploads/2026/12/ch1370213.jpg?resize=450,254 450w, https://indianexpress.com/wp-content/uploads/2026/12/ch1370213.jpg?resize=600,339 600w, https://indianexpress.com/wp-content/uploads/2026/12/ch1370213.jpg?resize=768,434 768w, https://indianexpress.com/wp-content/uploads/2026/12/ch1370213.jpg?resize=717,405 717w, https://indianexpress.com/wp-content/uploads/2026/12/ch1370213.jpg?resize=1536,868 1536w, https://indianexpress.com/wp-content/uploads/2026/12/ch1370213.jpg?resize=2048,1157 2048w" height="2719" sizes="(max-width: 4814px) 100vw, 4814px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="4814"/> Prime Minister Rajiv Gandhi with President of Afghanistan, Dr Najibullah, when the latter called on him in New York on June 9, 1988. <em>Express Archive</em></span>
+<p>Mohammed Najibullah, who ruled Afghanistan between 1987 and 1992, was its last communist-era president. As a leader of the Soviet-backed People’s Democratic Party of Afghanistan (PDPA), his Soviet-backed government and policies made him a deeply controversial figure, before he pivoted to national reconciliation during his final years in power.</p>
+<p>As his government collapsed in 1992 and Mujahideen forces advanced on Kabul, his wife Fatana Najib and their three daughters escaped to India, where the Indian government granted them refuge and protection in New Delhi for decades. However, he was unable to join them in Delhi, as members of his own party, allied with Mujahideen rebels controlling Kabul airport, prevented him from leaving Afghanistan on April 15, 1992. He subsequently took refuge in a United Nations compound in Kabul.</p>
+<p>The Taliban eventually captured Kabul in 1996 and executed him soon after.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<h2>King Tribhuvan of Nepal, 1950-51</h2>
+<span class="custom-caption"><img alt="King Tribhuvan" class="lazyloading size-medium wp-image-11024414" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/960px-King_Tribhuvan.png?resize=497,600" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/960px-King_Tribhuvan.png 960w, https://indianexpress.com/wp-content/uploads/2026/12/960px-King_Tribhuvan.png?resize=372,450 372w, https://indianexpress.com/wp-content/uploads/2026/12/960px-King_Tribhuvan.png?resize=497,600 497w, https://indianexpress.com/wp-content/uploads/2026/12/960px-King_Tribhuvan.png?resize=768,928 768w, https://indianexpress.com/wp-content/uploads/2026/12/960px-King_Tribhuvan.png?resize=335,405 335w" height="1160" sizes="(max-width: 960px) 100vw, 960px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="960"/> King Tribhuvan Bir Bikram Shah. He became King of Nepal at the age of 5 on 2 February 1911. <em>Wikimedia Commons</em></span>
+<p>King Tribhuvan, who ruled Nepal between 1911 and 1955, saw a power struggle with the influential and autocratic Rana rulers in his final years of power. His Shah dynasty had largely served as a prop for hereditary Rana prime ministers and generals, while he effectively served as a political prisoner. The Ranas controlled the king’s budget, reputation, and movements, placing a Rana army officer in every car whenever he left the palace.</p>
+<p>In a 2014 account, <a href="https://indianexpress.com/article/opinion/columns/once-upon-a-time-in-kathmandu/"><strong>journalist Nalini Singh recounted</strong></a> the events of his November 1950 daring escape plan. The king secretly sought the help of the Indian ambassador and Prime Minister Jawaharlal Nehru in establishing a constitutional monarchy in Nepal. He then took his family on what was presented as a hunting trip and drove his convoy of cars into the Indian Embassy in Kathmandu to seek shelter. The king formally requested asylum from the new ambassador C P N Singh.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-history/dalai-lama-bungalow-1959-escape-india-asylum-nehru-10980167/">Lutyens’ bungalow for the Dalai Lama: How he left Tibet, with dilemmas for Nehru</a></span></div>
+<p>On November 6, 1950, Tribhuvan and members of his family sought shelter at the Indian Embassy in Kathmandu. On November 7, the Rana authorities declared that the king and his family had forfeited their claim to the throne and installed his three-year-old grandson, Gyanendra, as king. On November 11, Tribhuvan and his family were flown to Delhi in an Indian Air Force aircraft.</p>
+<p>India refused to recognise Gyanendra as king and continued to recognise Tribhuvan as Nepal’s legitimate monarch. The situation forced the Nepal PM to initiate peace talks in New Delhi, resulting in an agreement that reinstated Tribhuvan as the monarch and paved the way for constitutional government and the end of Rana rule.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<h2>Annamalai Varadaraja Perumal in 1990</h2>
+<span class="custom-caption"><img alt="Prime Minister Rajiv Gandhi in conversation with the Chief Minister of North Eastern Province of Sri Lanka, Varadharajah Perumal in New Delhi on 21.3.1989. Express archive photo" class="lazyloading size-medium wp-image-11024402" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/ch1576028.jpg?resize=600,382" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/ch1576028.jpg 4742w, https://indianexpress.com/wp-content/uploads/2026/12/ch1576028.jpg?resize=450,287 450w, https://indianexpress.com/wp-content/uploads/2026/12/ch1576028.jpg?resize=600,382 600w, https://indianexpress.com/wp-content/uploads/2026/12/ch1576028.jpg?resize=768,489 768w, https://indianexpress.com/wp-content/uploads/2026/12/ch1576028.jpg?resize=636,405 636w, https://indianexpress.com/wp-content/uploads/2026/12/ch1576028.jpg?resize=1536,978 1536w, https://indianexpress.com/wp-content/uploads/2026/12/ch1576028.jpg?resize=2048,1304 2048w" height="3020" sizes="(max-width: 4742px) 100vw, 4742px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="4742"/> Prime Minister Rajiv Gandhi with then Chief Minister of the North Eastern Province of Sri Lanka, A Varadharaja Perumal, in New Delhi on 21.3.1989. <em>Express Archive </em></span>
+<p>A V Perumal, the first and only chief minister of the North-Eastern Provincial Council of Sri Lanka, was evacuated from Trincomalee with his family by Indian forces on March 10, 1990, amid threats to his safety. The evacuation was reportedly arranged by India’s intelligence agency RAW.</p>
+<p>Perumal found himself caught between the Sri Lankan government, which refused to decentralise power, and the LTTE, which viewed Perumal’s Indian-backed Eelam People’s Revolutionary Liberation Front (EPRLF) as a betrayal.</p>
+<p>Perumal and his family were initially flown to Mauritius in a RAW aircraft. After three and a half months there, the VP Singh government brought them to India, where they were moved between several locations, including Lakshadweep, Chanderi in Madhya Pradesh and Ajmer in Rajasthan, before settling at an undisclosed location in North India in 2004.</p>
+<p>In June 1990, the LTTE killed EPRLF leader Padmanabha and 12 other party members in <a class="" href="https://indianexpress.com/section/cities/chennai/" rel="noamphtml">Chennai</a>.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p>During his time in India, Perumal largely kept a low public profile and went on to obtain a master’s degree in economics and an LLB from Indian universities.</p>
+<p>India reportedly provided him refuge and protection, although it denied formally granting him asylum.</p>
+<h2>Sheikh Hasina’s first stay in India, 1975-81</h2>
+<p>On August 15, 1975, former Prime Minister and head of the Awami League Sheikh Mujibur Rahman and most members of his family were assassinated in Dhaka. His daughter, Sheikh Hasina, was abroad at the time and subsequently came to India with her husband, children, and sister.</p>
+<div id="ai-infographic-editor-content-1">
+<div class="ie-newsletter-widget">
+<div class="ie-newsletter-widget__icon">
+
+</div>
+<div class="ie-newsletter-widget__body">
+<div class="ie-newsletter-widget__label">Newsletter</div>
+<p class="ie-newsletter-widget__text">Follow our daily newsletter so you never miss anything important. On Wednesday, we answer readers' questions.</p>
+</div>
+<a class="" href="https://indianexpress.com/newsletters/explained/" rel="noopener" target="_blank">Subscribe</a>
+</div></div>
+<p>She remained here until May 17, 1981, when she returned to Bangladesh. Hasina had been elected president of the Awami League in February 1981, while still in exile.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p>Her arrival in India in August 2024, following the July uprising, marked her second period of exile in the country.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11024372"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-eighth, twenty twenty-six, at thirty-four minutes past six in the evening."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-history/" href="https://indianexpress.com/about/explained-history/">Explained History</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/sheikh-hasina/" href="https://indianexpress.com/about/sheikh-hasina/">Sheikh Hasina</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-history/foreign-leaders-sheltered-by-india-dalai-lama-sheikh-hasina-11024372/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-30 02:43 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

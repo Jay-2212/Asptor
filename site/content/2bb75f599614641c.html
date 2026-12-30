@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Stuck in Iran, why Trump opened new front in Cuba: Drones, dictatorship, and Donroe | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Stuck in Iran, why Trump opened new front in Cuba: Drones, dictatorship, and Donroe</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2026-12-30</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/trump-cuba-us.jpg?w=1024" alt="Stuck in Iran, why Trump opened new front in Cuba: Drones, dictatorship, and Donroe">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="US President Donald Trump said of Cuba earlier this year: “It’s going down. It’s going down for the count.” (AP Photo/Jacquelyn Martin)" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/trump-cuba-us.jpg?w=1024" width="650"/><span class="ie-custom-caption">US President Donald Trump said of Cuba earlier this year: “It’s going down. It’s going down for the count.” (AP Photo/Jacquelyn Martin)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11024116" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11024116\/en\/audio-v1-dd30e7fe.m4a","aac":"https:\/\/audio.indianexpress.com\/11024116\/en\/audio-v1-dd30e7fe.aac","mp3":"https:\/\/audio.indianexpress.com\/11024116\/en\/audio-v1-dd30e7fe.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11024116/en/audio-v1-dd30e7fe.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11024116\/hi\/audio-v1-82b99d7d.m4a","aac":"https:\/\/audio.indianexpress.com\/11024116\/hi\/audio-v1-82b99d7d.aac","mp3":"https:\/\/audio.indianexpress.com\/11024116\/hi\/audio-v1-82b99d7d.mp3"}' data-hindi-url="https://audio.indianexpress.com/11024116/hi/audio-v1-82b99d7d.m4a" data-is-premium="0" data-post-id="11024116" id="translation-audio-11024116" preload="metadata">
+<source src="https://audio.indianexpress.com/11024116/en/audio-v1-dd30e7fe.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11024116/en/audio-v1-dd30e7fe.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11024116/en/audio-v1-dd30e7fe.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11024116">
+<div id="translation-content-body-11024116">
+<p>The United States launched strikes on Cuba on Monday (December 28) after weeks of military buildup and official statements critiquing the Cuban regime, even as senior Trump administration officials had denied the possibility of a quick operation.</p>
+<p><a href="https://indianexpress.com/article/explained/explained-global/us-warship-cuba-trump-warning-tensions-11022692/"><strong>After the attack,</strong></a> <em>The New York Times</em> quoted officials as saying US troops will not be deployed on the ground. US President <a class="" href="https://indianexpress.com/about/donald-trump/" rel="noamphtml">Donald Trump</a> told <em>The Wall Street Journal</em> that no further strikes will be carried out.</p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>Cuba and the US have long had an adversarial relationship, with no diplomatic ties between 1961 and 2015. Despite normalisation efforts under the Obama and Biden eras, relations deteriorated during Trump’s two terms in power (2017 to 2021 and 2025 to present).</p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>In his statement on Monday, Trump cited two main reasons for the strikes: the destruction of the Cuban “offensive drone and missile program”, which he said was accomplished, and a “brutal dictatorship that should not be allowed to stand.” Here is how the US government has raised these two grounds over the course of this year as justification for targeting Cuba, and the third, overarching goal likely behind the attack.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<h2>The Cuban offensive weapons program</h2>
+<p>After the US carried out the abduction of Venezuelan President Nicolás Maduro in January, similar operations in the region seemed within the realm of possibility. That very month, Trump said Cuba was on the radar, as were Colombia and Mexico. He pointed to Cuba’s economic troubles and said, “It’s going down. It’s going down for the count.”</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-global/trump-monroe-doctrine-mexico-colombia-cuba-10456914/">After Venezuela, alarm bells in Mexico, Colombia, Cuba: What’s behind Trump’s latest threats?</a></span></div>
+<p>In May, a report from <em>Axios</em> claimed that Cuba “acquired more than 300 military drones and recently began discussing plans to use them to attack the U.S. base at Guantanamo Bay, U.S. military vessels and possibly Key West, Fla., 90 miles north of Havana, according to classified intelligence.” It added that US officials were concerned about Cuba receiving attack drones of “varying capabilities” from Russia and Iran since 2023.</p>
+<span class="custom-caption"><img alt="Cuba" class="lazyloading size-medium wp-image-11024174" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/auba.jpg?resize=600,268" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/auba.jpg 944w, https://indianexpress.com/wp-content/uploads/2026/12/auba.jpg?resize=450,201 450w, https://indianexpress.com/wp-content/uploads/2026/12/auba.jpg?resize=600,268 600w, https://indianexpress.com/wp-content/uploads/2026/12/auba.jpg?resize=768,343 768w, https://indianexpress.com/wp-content/uploads/2026/12/auba.jpg?resize=728,325 728w" height="422" sizes="(max-width: 944px) 100vw, 944px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="944"/> The photo of a purported Cuban weapons system, as posted by US President Donald Trump on Truth Social.</span>
+<p>Soon after, Trump told reporters in the Oval Office that “If they do have that… we’ll take care of it in short order.” He added, “It could be that they’re storing some, we’re looking into it now. It could be so, and it could be it isn’t.”</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p>This month, Trump again focused on the weapons: “We don’t want them to have weapons. We don’t want them to have military, where there’s any threat, even a small threat to the United States. So we’ll be seeing what happens with Cuba over the next period of time.”</p>
+<p>His Monday statement called Cuba’s offensive drone and missile program “significant”. “We have destroyed the Military Facility and Naval Shipyard in the Port of Havana, which is where the Cuban Regime has been building, assembling, and testing various attack drones, both amphibious and aerial, that could directly threaten the United States… our ships and shipping lanes, aircraft, etc.”</p>
+<p>However, publicly available information about Cuba’s military and weapons systems largely indicates an ageing force. <em>The Financial Times</em> quoted Frank Mora, a former senior defence official in the Obama administration, as saying earlier in the year, “[Cuba’s military] is at best a shell of what it used to be and it’s not much of a deterrent if the United States decides to go full force.”</p>
+<p>Its report also cited experts as saying that the military faces “a severe shortage of spare parts, a lack of training for pilots and limited capacity to defend against missiles or aircraft,” among other challenges. Cuba could have decided to buy new systems, but the US administration has so far not cited any evidence of large acquisitions or programs under development. Trump posted some photos of weapons on Truth Social, but did not explain their specifications or give further details.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<span class="custom-caption"><img alt="The photo of a purported Cuban weapon, as posted by US President Donald Trump on Truth Social. " class="lazyloading size-medium wp-image-11024135" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/cuban-weapon.jpeg?resize=600,268" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/cuban-weapon.jpeg 1377w, https://indianexpress.com/wp-content/uploads/2026/12/cuban-weapon.jpeg?resize=450,201 450w, https://indianexpress.com/wp-content/uploads/2026/12/cuban-weapon.jpeg?resize=600,268 600w, https://indianexpress.com/wp-content/uploads/2026/12/cuban-weapon.jpeg?resize=768,342 768w, https://indianexpress.com/wp-content/uploads/2026/12/cuban-weapon.jpeg?resize=728,325 728w" height="614" sizes="(max-width: 1377px) 100vw, 1377px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="1377"/> The photo of a purported Cuban weapon, as posted by US President Donald Trump on Truth Social.</span>
+<p>Cuban President Miguel Díaz-Canel said in a post on X, according to a translation, “This has been a limited but completely unjustified attack. The pretext used by the U.S. government is utterly slanderous and false. Cuba has neither acquired nor developed offensive weapons to attack U.S. territory, and it will not do so in the future.”</p>
+<p>In fact, on December 23 — five days before the Monday attack — Trump told <em>Politico</em>, “It’s a failing nation, but we have to find out whether or not they have weapons, and nobody’s sure about that yet.”</p>
+<h2>Cuba’s communist government</h2>
+<p>Trump’s statement further chastised the Cuban regime, saying, “Instead of spending money on weapons, Cuban officials should focus on helping their Great People who, for 68 years, January 1, 1959, have been tortured, imprisoned, killed, starved to death, and forced to suffer like those of few Nations on Earth. It was, and is, a brutal dictatorship that should not be allowed to stand. The United States is ready, willing, and able, to help Cuba be free, joyous, and successful.”</p>
+<p>Ending the communist regime in Cuba has been the stated objective of the US government since the time it was established under Fidel Castro.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p>Laws like the Cuban Democracy Act of 1992 underlined the need “to seek a peaceful transition to democracy and a resumption of economic growth in Cuba through the careful application of sanctions directed at the Castro government.” These sanctions have significantly affected the Cuban economy, with high inflation and low economic growth today. Its GDP has contracted in the last few years, and the Venezuelan attack in January ended its reliance on a key oil supplier, resulting in a power crisis.</p>
+<p>But the democracy argument, historically advanced against countries inimical to US strategic interests, has not been uniformly applied. US Allies having similar political systems are not berated for targeting their people.</p>
+<p>With Cuba, the US opposition also has a Cold War history behind it. Cuba’s deep ties to the erstwhile Soviet Union were seen as a threat, manifesting particularly during the 1962 Cuban Missile Crisis — when the Soviets planned to place nuclear weapons on the island, triggering a face-off-like situation between the two superpowers. Despite Cuba and Russia no longer possessing that kind of power, the US under Trump has continued to frame it as a major adversary.</p>
+<p>A report from the State Department this year described the Cuban revolution as being against Western civilisation itself. It said the Cuban regime’s campaign, over decades, has “infiltrated the highest reaches of the US government, recruited and cultivated generations of American activists, backed an unprecedented wave of left-wing terrorism on American soil, and carried out one of the most durable and damaging foreign intelligence penetrations in American history.”</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<div class="gs">
+<div class="" id="avWBGd-73">
+<div class="ii gt adO" id=":1fj">
+<div class="a3s aiL" id=":1fk">
+<div dir="ltr">
+<h2>The Donroe Doctrine, amid Iran quagmire</h2>
+<p>Underlying these factors is the Trump administration’s larger vision for the United States’ role in the world today, and its limited success in interventions far from home.</p>
+<p>Despite decapitating the Iranian regime through strikes launched in February, the larger Iranian political system has survived both US and Israeli attacks. In turn, it has leveraged the Strait of Hormuz to affect global commerce and oil prices, which played a role in the Republicans’ drubbing in the midterm elections in November.</p>
+<p>As a lame duck President, Trump could have reason for to believe that the relative success of the Venezuelan operation could be replicated in Cuba, and pointed out as examples of a successful foreign policy — at least in the immediate neighbourhood. However, experts have noted that with its entrenched one-party system, Cuba might also be better compared to Iran than Venezuela in terms of resilience.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Expert Explains</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-global/us-iran-talks-switzerland-summit-expert-explains-10752014/">US-Iran talks: Why the deal remains weak despite progress in negotiations</a></span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>The National Security Strategy of 2025 explicitly stated, “After years of neglect, the United States will reassert and enforce the Monroe Doctrine to restore American preeminence in the Western Hemisphere, and to protect our homeland and our access to key geographies throughout the region.”</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p>The 1823 Monroe Doctrine, named after President James Monroe, sought to cement the US’s status as the region’s dominant power in the face of European colonialism. The Trump-era update, dubbed the “Donroe Doctrine”, comes as China has increasingly developed closer relations with South American nations, with economic ties as a major component. Trade with China has increased over the last 20 years, as have <a href="https://indianexpress.com/article/explained/explained-global/china-chancay-port-significance-us-concerns-9677863/"><strong>China-funded infrastructure projects.</strong></a></p>
+<p>The Venezuelan attack in January was also seen as an example of the policy in action, taking out a socialist leader and securing Venezuelan oil resources for the US. Through other methods, including a crackdown on drug syndicates from South and Central America and targeting immigration from those nations with mass deportations, Trump has emphasised national security as the driving force of his actions.</p>
+<p>“Our goals for the Western Hemisphere can be summarized as “Enlist and Expand.” We will enlist established friends in the Hemisphere to control migration, stop drug flows, and strengthen stability and security on land and sea. We will expand by cultivating and strengthening new partners while bolstering our own nation’s appeal as the Hemisphere’s economic and security partner of choice,” the NSS says.</p>
+<p>Many such actions have come under criticism, be it the policy to criticise socialist and other left-leaning governments in the region while praising right-wing ones, the strikes, or third-country deportations, where undocumented migrants are sent not to their country of origin but elsewhere. Mexico, for instance, has received thousands of third-country deportees, even as the policy faces legal challenges in the US.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11024116"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/rishika-singh/">
+<figure>
+<img alt="Rishika Singh" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2020/08/rishika-singh.jpg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/rishika-singh/"><span></span>Rishika Singh</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="6571542"></div><div class="follow_author_title" data-id="Rishika Singh"></div><div class="follow_author_slug" data-id="rishika-singh"></div></div></div></span>
+<div class="author-social">
+<div class="author-twitter">
+<a href="https://x.com/rishikas_">
+<img alt="twitter" height="20" loading="lazy" src="https://indianexpress.com/wp-content/themes/indianexpress/images/x-story.svg" width="20"/>
+</a>
+</div>
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Rishika Singh is a deputy copyeditor at the Explained Desk of The Indian Express. She enjoys writing...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/rishika-singh/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December twenty-eighth, twenty twenty-six, at forty-eight minutes past three in the afternoon."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/cuba/" href="https://indianexpress.com/about/cuba/">Cuba</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-geopolitics/" href="https://indianexpress.com/about/explained-geopolitics/">Explained Geopolitics</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/us-cuba/" href="https://indianexpress.com/about/us-cuba/">US Cuba</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-global/cuba-us-strike-drones-dictatorship-donroe-trump-factors-11024116/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2026-12-30 02:43 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>
