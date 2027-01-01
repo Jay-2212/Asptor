@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Sine die, Private Members’ Bills, and more: All that happened in Parliament’s winter session | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Sine die, Private Members’ Bills, and more: All that happened in Parliament’s winter session</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2027-01-01</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/ex-parliament-rajya-sabha_expl-polity.jpg?w=1024" alt="Sine die, Private Members’ Bills, and more: All that happened in Parliament’s winter session">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Parliament winter session" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/ex-parliament-rajya-sabha_expl-polity.jpg?w=1024" width="650"/><span class="ie-custom-caption">Rajya Sabha during the Winter Session of Parliament, in New Delhi, on December 30, 2026. Photo: Sansad TV via PTI</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11027120" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11027120\/en\/audio-v1-c68b0981.m4a","aac":"https:\/\/audio.indianexpress.com\/11027120\/en\/audio-v1-c68b0981.aac","mp3":"https:\/\/audio.indianexpress.com\/11027120\/en\/audio-v1-c68b0981.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11027120/en/audio-v1-c68b0981.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="11027120" id="translation-audio-11027120" preload="metadata">
+<source src="https://audio.indianexpress.com/11027120/en/audio-v1-c68b0981.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11027120/en/audio-v1-c68b0981.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11027120/en/audio-v1-c68b0981.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11027120">
+<div id="translation-content-body-11027120">
+<p><span style="font-weight: 400">Parliament has been adjourned </span><i><span style="font-weight: 400">sine die</span></i><span style="font-weight: 400">, after both Lok Sabha Speaker Om Birla and Rajya Sabha Chair C P Radhakrishnan announced the conclusion of the proceedings of the <strong><a class="" href="https://indianexpress.com/article/india/lok-sabha-winter-session-2026-productivity-bills-passed-11026703/">Winter Session</a></strong> on Wednesday (December 30). The session began on December 21 and was slated to end Wednesday, with seven scheduled sittings over the course of 10 days.</span></p>
+<p><span style="font-weight: 400">Here’s what to know about the different parliamentary terms one heard and the Bills passed during the session.</span></p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<h2><b>Winter Session 2026: Parliamentary terms</b></h2>
+<p><b>Adjournment </b><b><i>sine die</i></b><b>:</b><span style="font-weight: 400"> On Wednesday, both the Lower and Upper Houses were adjourned </span><i><span style="font-weight: 400">sine die</span></i><span style="font-weight: 400"> by the respective chairs: according to the Handbook, this refers to termination of a sitting of the House without any definite date being fixed for the next sitting.</span></p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p><span style="font-weight: 400">This is distinct from “Adjournment of the House”, which refers to the termination of the sitting of the House, which meets again at the time appointed for the next sitting. An adjournment can also signify a brief break of the sitting of the House, which re-assembles at the appointed time on the same day.</span></p><div class="" id="taboola-mid-article-personalisation"></div>
+<p><span style="font-weight: 400">An adjournment only pauses, suspends, or ends a sitting inside an ongoing session. If a session has been adjourned </span><i><span style="font-weight: 400">sine die</span></i><span style="font-weight: 400"> but not formally ended (termed “prorogation”), it technically remains alive, and Lok Sabha can be reconvened at short notice by the Speaker under Rule 15 of the Rules of Procedure. An adjournment </span><i><span style="font-weight: 400">sine die</span></i><span style="font-weight: 400">, however, is not uncommon — it often happens near the end of a sitting period before a formal prorogation order follows.</span></p>
+<p><span style="font-weight: 400">Pending Bills do not lapse on either adjournment or prorogation.</span></p>
+<p><b>Bill:</b><span style="font-weight: 400"> The Handbook defines a Bill as the draft of a legislative proposal put in the proper form which, when passed by both Houses of Parliament and assented to by the President becomes an Act.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p><b>Private Members’ Bill:</b><span style="font-weight: 400"> It refers to a legislative proposal initiated by an individual MP, who is not a Minister. The importance of such Bills lies in the fact that they enable legislators to draw attention to issues which might not be represented in Government Bills or to highlight the issues and gaps in the existing legal framework requiring legislative intervention.</span></p>
+<p><span style="font-weight: 400">Lok Sabha Speaker Om Birla noted that 154 Private Members’ Bills were introduced on December 24 — a single-day record high for the Lower House.</span></p>
+<span class="custom-caption"><img alt="Lok Sabha" class="lazyloading size-medium wp-image-11027139" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/ex-lok-sabha.jpg?resize=600,338" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/ex-lok-sabha.jpg 1600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-lok-sabha.jpg?resize=450,253 450w, https://indianexpress.com/wp-content/uploads/2026/12/ex-lok-sabha.jpg?resize=600,338 600w, https://indianexpress.com/wp-content/uploads/2026/12/ex-lok-sabha.jpg?resize=768,432 768w, https://indianexpress.com/wp-content/uploads/2026/12/ex-lok-sabha.jpg?resize=720,405 720w, https://indianexpress.com/wp-content/uploads/2026/12/ex-lok-sabha.jpg?resize=1536,864 1536w, https://indianexpress.com/wp-content/uploads/2026/12/ex-lok-sabha.jpg?resize=150,83 150w" height="900" sizes="(max-width: 1600px) 100vw, 1600px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="1600"/> During the traditional tea gathering hosted by Lok Sabha Speaker Om Birla to mark the conclusion of Parliament’s Winter Session on December 30, 2026. Photo: @sansad_tv/X via PTI</span>
+<p><b>Session:</b><span style="font-weight: 400"> According to the official Handbook for Members of Parliament (Lok Sabha/<a class="" href="https://indianexpress.com/about/rajya-sabha/" rel="noamphtml">Rajya Sabha</a>), a session of either House comprises the period commencing from the date and time mentioned in the order of the President summoning the respective House, and ending with the day on which the President prorogues or dissolves the House.</span></p>
+<p><b>Sitting of the House:</b><span style="font-weight: 400"> A sitting of the House is duly constituted when it is presided over by the Speaker/Chair or Deputy Speaker/Chair or any other member competent to preside over a sitting of the House under the Constitution or the Rules of Procedure and Conduct of Business in the House.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p><b>Amendment:</b><span style="font-weight: 400"> An amendment is a subsidiary motion which interposes a new process of question and decision between the main question and its decision. Amendments may be to the clause of a Bill, to a Resolution or to a Motion, or to an amendment to a clause of a Bill, Resolution or Motion. The object of an amendment is either to modify a question before the House with a view to increasing its acceptability, or to present to the House a different proposition as an alternative to the original question.</span></p>
+<p><b>Debate:</b><span style="font-weight: 400"> This is a verbatim record of everything said in the House, which is reported by the official Reporter for each of the sittings of Lok Sabha and Rajya Sabha, except certain words, phrases, and expressions, if any, ordered by the Speaker or Chair to be expunged or ordered by the Speaker or Chair not to be recorded, when Members speak without permission.</span></p>
+<p><b>Expunction:</b><span style="font-weight: 400"> This refers to the deletion of words, phrases, or expressions from the proceedings or records of the House by an order of the Speaker or from the proceedings or records of a Committee by an order of the Chairperson of the Committee or the Speaker as being defamatory or indecent or unparliamentary or undignified.</span></p>
+<p><span style="font-weight: 400">For instance, Leader of the Opposition in Rajya Sabha Mallikarjun Kharge on December 22 accused House Chair C P Radhakrishnan of occasionally acting as a “volunteer of the RSS” during a dispute over notices regarding tribal rights. After strong objections from the Leader of the House J P Nadda, the Chair ordered the remarks expunged from the official records.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p><b>Question Hour:</b><span style="font-weight: 400"> It refers to the first hour of a sitting of the House normally allotted for asking and answering of questions.</span></p>
+<p><span style="font-weight: 400">The independent research organisation PRS Legislative Research notes the duration of Question Hour during the just-concluded Winter Session was 5.9 hours in Lok Sabha and 6 hours in Rajya Sabha.</span></p>
+<p><b>Zero Hour:</b><span style="font-weight: 400"> Zero Hour is an Indian parliamentary innovation and doesn’t find mention in the Rules of Procedure, according to a <strong><a class="" href="https://indianexpress.com/article/explained/an-expert-explains-what-are-question-hour-zero-hour-parliament-session-6580747/">September 3, 2020, piece</a></strong> in </span><i><span style="font-weight: 400">The Indian Express</span></i><span style="font-weight: 400"> by Chakshu Roy of PRS Legislative Research.</span></p>
+<p><span style="font-weight: 400">The concept started in the first decade of India’s Parliament, when MPs felt the need for raising important constituency and national issues. During the initial days, Parliament used to break for lunch at 1 pm. So, the opportunity to raise national issues without an advance notice became available to MPs at 12 noon, which could last for an hour until the House adjourned for lunch. This led to the hour being popularly referred to as Zero Hour, and the issues being raised during this time as Zero Hour submissions.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p><span style="font-weight: 400">Although not strictly regulated as Question Hour, presiding officers of both Houses over the years have given directions to streamline the working of Zero Hour to make it even more effective.</span></p>
+<p><span style="font-weight: 400">In the 2026 Winter Session, 66 matters of public interest were raised during Zero Hour in Lok Sabha whereas Rajya Sabha saw 95 Zero Hour submissions.</span></p>
+<p><b>Starred and Unstarred Questions:</b><span style="font-weight: 400"> A starred question is one to which a member wishes to have an oral answer on the floor of the House. It is distinguished by an asterisk (thus the “star”).</span></p>
+<p><span style="font-weight: 400">An unstarred question, on the other hand, is one which is not called for oral answer in the House, and the written answer to such a question is deemed to have been laid on the Table.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p><span style="font-weight: 400">During the 2026 Winter Session, 42 starred questions were answered in Lok Sabha and 29 starred questions were taken up in Rajya Sabha.</span></p>
+<p><b>Point of Order:</b><span style="font-weight: 400"> This is a point relating to the interpretation or enforcement of the Rules of Procedure or such articles of the Constitution as regulate the business of the House raised in the House and submitted for the decision of the Chair.</span></p>
+<p><b>Standing Committee:</b><span style="font-weight: 400"> It refers to a Committee constituted by election by the House or nomination by the Chairman every year or from time to time which are permanent in nature.</span></p>
+<p><span style="font-weight: 400">In the Winter Session, three Bills — The Motor Vehicles (Amendment) Bill, 2026; The National Highways (Amendment) Bill, 2026; and The Banking Corporate Governance Reforms Bill, 2026 — were referred to Standing Committees.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_6_300X250"></div></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-politics/parliament-special-session-features-process-delimitation-10961393/">How does Parliament convene special sessions, and what sets them apart?</a></span></div>
+<p><b>Demand for Grants:</b><span style="font-weight: 400"> This refers to the earmarking of budgetary allocation for meeting the planned and non-planned expenditure of a Ministry/Department.</span></p>
+<p><span style="font-weight: 400">During the Winter Session, the first batch of Supplementary Demands for Grants for 2026-27 was discussed and passed by the Lok Sabha on December 22, alongside the connected Money Bill called the Appropriation (No. 4) Bill, 2026, which Rajya Sabha then took up, discussed, and returned the next day. The Bill subsequently received presidential assent and became the Appropriation (No. 4) Act, 2026, on Saturday (December 26).</span></p>
+<p><span style="font-weight: 400">Only Lok Sabha votes on Demand for Grants under Articles 110 and 113(2) — Rajya Sabha discusses the connected Money Bill [in this case, the Appropriation (No. 4) Bill] and may or may not make recommendations (which Lok Sabha can choose to reject) before returning it to the Lower House. If such recommendations are not given within 14 days, it will be deemed to be passed by Parliament.</span></p>
+<h2><b>Winter Session 2026: Bills tabled and passed</b></h2>
+<p><span style="font-weight: 400">During the Winter Session, a total of 14 Bills — eight in Lok Sabha and six in Rajya Sabha — were introduced.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_7_300X250"></div></div>
+<ol>
+<li style="font-weight: 400"><span style="font-weight: 400">The Motor Vehicles (Amendment) Bill, 2026</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">The Tobacco Board (Amendment) Bill, 2026</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">The National Highways (Amendment) Bill, 2026</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">The Railways (Amendment) Bill, 2026</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">The Designs (Amendment) Bill, 2026</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">The Geographical Indications of Goods (Registration and Protection) Amendment Bill, 2026</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">The Trade Marks (Amendment) Bill, 2026</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">The Banking Corporate Governance Reforms Bill, 2026</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">The Central Goods and Services Tax (Amendment) Bill, 2026</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">The Integrated Goods and Services Tax (Amendment) Bill, 2026</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">The Union Territory Goods and Services Tax (Amendment) Bill, 2026</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">The National Capital Territory of Delhi Laws (Special Provisions) Second (Amendment) Bill, 2026</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">The National Anti-Doping (Amendment) Bill, 2026</span></li>
+<li style="font-weight: 400"><span style="font-weight: 400">Appropriation (No. 4) Bill, 2026.</span></li>
+</ol>
+<p><span style="font-weight: 400">Seven Bills were passed by Lok Sabha and eight Bills were passed/returned by Rajya Sabha. A total number of seven Bills were passed by both Houses — the three GST Amendment Bills (9, 10, and 11 in list above); The National Capital Territory of Delhi Laws (Special Provisions) Second (Amendment) Bill, 2026; The Railways (Amendment) Bill, 2026; The National Anti-Doping (Amendment) Bill, 2026; and the Appropriation (No. 4) Bill, 2026.</span></p>
+<p><span style="font-weight: 400">The Geographical Indications of Goods (Registration and Protection) Amendment Bill, 2026, was tabled on Tuesday (December 29) and passed by Rajya Sabha the same day.</span></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11027120"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December thirtieth, twenty twenty-six, at forty-one minutes past five in the evening."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-polity/" href="https://indianexpress.com/about/explained-polity/">Explained Polity</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-politics/parliament-winter-session-adjournment-sine-die-terms-bills-passed-11027120/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2027-01-01 02:43 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

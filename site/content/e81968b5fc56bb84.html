@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Motor Vehicles Bill explained: Speeding could cost you your licence, not just money | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Motor Vehicles Bill explained: Speeding could cost you your licence, not just money</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2027-01-01</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/traffic-challan.jpg?w=1024" alt="Motor Vehicles Bill explained: Speeding could cost you your licence, not just money">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Motor Vehicles Bill" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/traffic-challan.jpg?w=1024" width="650"/><span class="ie-custom-caption">The government has said that the proposed changes are aimed at improving road safety. (File)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11026260" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11026260\/en\/audio-v1-d013bf3d.m4a","aac":"https:\/\/audio.indianexpress.com\/11026260\/en\/audio-v1-d013bf3d.aac","mp3":"https:\/\/audio.indianexpress.com\/11026260\/en\/audio-v1-d013bf3d.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11026260/en/audio-v1-d013bf3d.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="11026260" id="translation-audio-11026260" preload="metadata">
+<source src="https://audio.indianexpress.com/11026260/en/audio-v1-d013bf3d.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11026260/en/audio-v1-d013bf3d.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11026260/en/audio-v1-d013bf3d.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11026260">
+<div id="translation-content-body-11026260">
+<p>The <strong><a class="" href="https://indianexpress.com/article/india/motor-vehicles-amendment-bill-2026-nitin-gadkari-11024826/" rel="noopener" target="_blank">Motor Vehicles (Amendment) Bill, 2026, introduced</a></strong> in the Lok Sabha on Monday (December 28), proposes a points system that could cost repeat traffic offenders their driving licence, and allows private vehicle owners to use their vehicles in another state for up to five years without re-registration, against one year now.</p>
+<p>The Bill was sent to the standing committee for further discussion, as the matter relates to states too, and is in the Concurrent List.</p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>The government has said that the proposed changes are aimed at improving road safety, besides making it easier for citizens and businesses to deal with vehicle regulations.</p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>India records the highest number of road deaths in the world, followed by China and the United States. According to the government’s latest Accident in India Report, India recorded an average of 1,381 road accidents and 506 deaths every day in 2025.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<h2><strong>How will the points system under Motor Vehicles (Amendment) Bill, 2026 work?</strong></h2>
+<p>Under the proposed system, negative points for traffic violations will be linked to a person’s licence. Once the accumulated points cross a prescribed threshold, the licence could be suspended or cancelled. The idea is that the consequences of traffic violations will no longer be limited to the individual offence —repeated violations could cost the driver their licence.</p>
+<p>The government will prescribe the threshold through rules after the Bill is passed.</p>
+<p>The Bill also says that if a person’s driving licence has been revoked under points system, the licensing authority may order a refusal to issue a new licence after the hearing.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<h2>How much will you pay for speeding under <strong>Motor Vehicles (Amendment) Bill, 2026</strong>?</h2>
+<p>The Bill proposes to make a distinction between a minor breach of the speed limit and more serious speeding offences. The amount payable will also depend on the category of vehicle and whether the driver is a repeat offender.</p>
+<p>Under the proposed provisions:</p>
+<ul>
+<li>If a vehicle exceeds the speed limit by up to 20%, the driver will receive only a recorded warning, and will not have to pay a fine.</li>
+<li>If the vehicle exceeds the limit by more than 20% but not more than 50%, the driver will have to pay a penalty or fine ranging from Rs 500 to Rs 12,000, depending on the type of vehicle and whether it is a first or subsequent offence.</li>
+<li>If the vehicle exceeds the limit by more than 50%, twice the applicable fine will be imposed. For example, if the car is travelling at 58 kmph, the driver will receive only a warning, as the speed is within 20% of the limit. At 65 kmph, a first-time offender will have to pay between Rs 1,000 and Rs 2,000. At 80 kmph, the driver will have to pay twice the applicable fine. Over-speeding accounted for around 70% of total road fatalities in India in 2025.</li>
+</ul>
+<p>For example, if the car is travelling at 58 kmph on a 50 kmph speed limit road, the driver will receive only a warning, as the speed is within 20% of the limit. At 65 kmph, a first-time offender will have to pay between Rs 1,000 and Rs 2,000. At 80 kmph, the driver will have to pay twice the applicable fine.</p>
+<p>If a driver commits a third or subsequent overspeeding offence, their driving licence shall be impounded, provided that if there is a gap of 3 years in new over-speeding offence, the earlier violation will not be counted for action.</p>
+<p>Over-speeding accounted for around 70% of total road fatalities in India in 2025.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>“Countries like the United States also have this graded system for over-speeding. This has been done so that drivers are not forcefully penalised for a minor speed limit breach. Also, the speed limit on the roads other than National Highways is lower, and 20% limit warning is to change their behaviour,” a senior Road Transport Ministry official said.</p>
+<h2>What is the difference between a fine and a penalty?</h2>
+<p>The Bill proposes to replace fines with monetary penalties for some offences. While both involve the payment of money, the difference lies in who determines the amount payable.</p>
+<p>Under the proposed system, an adjudicating officer appointed by the state government will be able to determine the penalty, without the matter having to go to court. The Bill also provides for electronic hearings for penalty adjudication and an opportunity for the person concerned to be heard.</p>
+<h2>Can teenagers drive electric motorcycles?</h2>
+<p>The Bill proposes to allow teenagers between the ages of 16 and 18 to drive electric motorcycles with a maximum power of less than 1,500 watts, provided their speed does not exceed 40 kmph.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p><strong>What happens if you move to another state with your vehicle?</strong></p>
+<p>At present, private vehicle owners moving to another state can retain their vehicle there for up to one year without having to re-register it. The Bill proposes to extend this period to five years.</p>
+<p><strong>Will the age for submitting a medical certificate change?</strong></p>
+<p>The Bill proposes to raise the age at which a person must submit a medical certificate for the grant or renewal of a private vehicle driving licence from 40 years to 60 years.</p>
+<h2>Which offences will no longer attract imprisonment?</h2>
+<p>The Bill proposes to decriminalise some offences by doing away with imprisonment and making them punishable with monetary penalties.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p>One such offence relates to the duties of a driver in the event of an accident. For instance, failure to provide the necessary information to enforcement officials in case of injury will attract a penalty of Rs 5,000 for a first offence and Rs 10,000 for a subsequent offence, instead of the existing provision for imprisonment.</p>
+<p>Similarly, for offences relating to driving without authority — such as unauthorised driving or forcible seizure of a vehicle — the Bill proposes to replace imprisonment with monetary penalties of Rs 10,000 for a first offence and Rs 25,000 for a second offence.</p>
+<p><strong>Will accident victims get compensation faster?</strong></p>
+<p>The Bill seeks to address a problem in accident compensation cases: the time a victim or their family may have to wait for money while proceedings are under way.</p>
+<p>It proposes to empower Claims Tribunals to pass interim orders and grant interim monetary relief to victims even before the proceedings are completed.</p>
+<p><strong>What if someone wants to challenge the compensation awarded?</strong></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<p>The Bill proposes to raise the amount that must be deposited before an appeal against a Claims Tribunal’s award can be filed in the High Court.</p>
+<p>At present, the required deposit is Rs 25,000. The Bill proposes to raise this to Rs 10 lakh, or 50% of the amount awarded, whichever is less.</p>
+<p>It also proposes to raise the minimum amount in dispute for filing an appeal from Rs 1 lakh to Rs 5 lakh. In other words, appeals involving amounts below Rs 5 lakh will not be allowed under the proposed provisions.</p>
+<p><strong>Which goods vehicles will no longer need a permit?</strong></p>
+<p>The Bill proposes to relax the permit system for goods vehicles operating within a state.<br/>
+Goods vehicles with a gross vehicle weight of between 3,000 kg and 18,500 kg will no longer need a permit to operate within their state of registration. Vehicles carrying dangerous goods will be excluded from this exemption.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_6_300X250"></div></div>
+<p>For inter-state travel, national permits are issued online. At present, these permits have a fixed validity of five years. The Bill proposes to allow applicants to choose the period for which they want the permit, up to a maximum of 10 years.</p>
+<p>The Bill also says that state authorities must grant or reject applications for aggregator licences within three months.</p>
+<p><strong>What does it say about metro rail administrations?</strong></p>
+<p>The Bill proposes to allow metro rail administrations to provide first- and last-mile passenger connectivity without obtaining separate permits from transport authorities.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11026260"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/dheeraj-mishra/">
+<figure>
+<img alt="Dheeraj Mishra" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2023/02/dheeraj-mishra.jpg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/dheeraj-mishra/"><span></span>Dheeraj Mishra</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="8470614"></div><div class="follow_author_title" data-id="Dheeraj Mishra"></div><div class="follow_author_slug" data-id="dheeraj-mishra"></div></div></div></span>
+<div class="author-social">
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Dheeraj Mishra is a Principal Correspondent with the Business Bureau of The Indian Express. He plays...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/dheeraj-mishra/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December thirtieth, twenty twenty-six, at forty-seven minutes past ten in the morning."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-law/" href="https://indianexpress.com/about/explained-law/">Explained Law</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/winter-session-of-parliament/" href="https://indianexpress.com/about/winter-session-of-parliament/">Winter Session of Parliament</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-law/motor-vehicles-amendment-bill-speeding-licence-fines-11026260/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2027-01-01 02:43 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

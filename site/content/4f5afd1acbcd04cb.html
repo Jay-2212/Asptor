@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Deadline to disclose foreign assets extended to January 31. What you should know | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Deadline to disclose foreign assets extended to January 31. What you should know</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2027-01-01</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/FAST-DS.jpg?w=1024" alt="Deadline to disclose foreign assets extended to January 31. What you should know">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="FAST DS" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/FAST-DS.jpg?w=1024" width="650"/><span class="ie-custom-caption">India’s foreign asset disclosure scheme (FAST-DS) seeks to help taxpayers regularise the non-disclosure of overseas assets and income, including foreign investments and employee stock options. (AI-generated illustration)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11027014" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="translation-toggle-wrap-rhs" data-nosnippet="">
+<button class="translation-toggle-btn active" data-lang="eng" type="button">English (Original)</button>
+<button class="translation-toggle-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+<div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11027014\/en\/audio-v1-176dccb8.m4a","aac":"https:\/\/audio.indianexpress.com\/11027014\/en\/audio-v1-176dccb8.aac","mp3":"https:\/\/audio.indianexpress.com\/11027014\/en\/audio-v1-176dccb8.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11027014/en/audio-v1-176dccb8.m4a" data-hindi-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11027014\/hi\/audio-v1-9225ca30.m4a","aac":"https:\/\/audio.indianexpress.com\/11027014\/hi\/audio-v1-9225ca30.aac","mp3":"https:\/\/audio.indianexpress.com\/11027014\/hi\/audio-v1-9225ca30.mp3"}' data-hindi-url="https://audio.indianexpress.com/11027014/hi/audio-v1-9225ca30.m4a" data-is-premium="0" data-post-id="11027014" id="translation-audio-11027014" preload="metadata">
+<source src="https://audio.indianexpress.com/11027014/en/audio-v1-176dccb8.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11027014/en/audio-v1-176dccb8.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11027014/en/audio-v1-176dccb8.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="ai-translation-note js-ai-translation-note" hidden="">
+<div class="ai-translation-note-title">
+			AI Translation		</div>
+<div class="ai-translation-note-text" data-nosnippet="">
+</div>
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11027014">
+<div id="translation-content-body-11027014">
+<p style="font-weight: 400">The Union government on Wednesday extended the December 31 deadline for its overseas asset disclosure window — Foreign Assets of Small Taxpayers-Disclosure Scheme (FAST-DS) — to January 31. The Income Tax Department posted on X that a “formal notification will follow”.</p>
+<p style="font-weight: 400">The scheme, which <a href="https://indianexpress.com/article/business/income-tax-department-shares-foreign-assets-info-taxpayers-nudges-disclosure-10896800/" rel="noopener" target="_blank"><strong>opened on August 16</strong></a>, had as of Tuesday seen disclosures from more than 36,000 taxpayers with assets declared worth over Rs 22,000 crore, the I-T department said. The Income Tax Department is estimated to collect Rs 725.23 crore from these declarations.</p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p>As of Monday, among the 18 tax zones nationwide, the Karnataka and Goa zone have accounted for the most declarations with a 23% share in the number and account for 27% of the value of assets declared. Tamil Nadu comes second with 3,350 taxpayers making disclosures under the scheme with assets worth Rs 1,850 crore.</p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p>The Andhra Pradesh and Telangana zone is third with 3,240 disclosures. However, the value of assets declared is higher than Tamil Nadu’s, at nearly Rs 2,300 crore.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<p>The Tax Department plans to undertake more awareness campaigns for taxpayers to declare under the scheme, a senior government official told <em>The Indian Express</em>. With the deadline nearly here, many taxpayers have taken to social media in recent days and voiced their concerns and questions about the scheme.</p>
+<blockquote class="twitter-tweet">
+<p dir="ltr" lang="en">Kind Attention Taxpayers!</p>
+<p>The Govt. has decided to extend the last date for filing declarations under FAST-DS 2026 to 31st January 2027.</p>
+<p>Till the 29th of Dec, more than 36,000 taxpayers have filed Form 1 declaring assets worth more than 22,000 Cr.</p>
+<p>This extension will provide more time to eligible taxpayers to disclose their foreign assets and income.</p>
+<p>The eligible taxpayers are requested to take this opportunity to file Form 1.</p>
+<p>Formal notification will follow.</p>
+<p>@nsitharamanoffc @officeofPCM @FinMinIndia @PIB_India</p>
+<p>— Income Tax India (@IncomeTaxIndia) <a class="" href="https://x.com/IncomeTaxIndia/status/2138276164041130320?ref_src=twsrc%5Etfw" rel="nofollow, noopener" target="_blank">December 30, 2026</a></p></blockquote>
+<p>One key question being asked is whether many of these assets owned by taxpayers, especially salaried individuals, such as foreign company stocks or restricted stock units (RSUs) or Employee Stock Option Plans (ESOPs) can be termed as undisclosed assets if they have already been included in their Form 16, Tax Deducted at Source (TDS) or Annual Information Statements (AIS)? Does the failure to not file the foreign assets schedule (Schedule FA) in their income tax returns make their tax-paid income as undisclosed income?</p>
+<h2>The FAST-DS disclosures</h2>
+<p>Under FAST-DS, there are two broad categories: i) undisclosed and never-before-taxed foreign income or assets located outside India up to Rs 1 crore, and ii) asset up to Rs 5 crore located outside India, which were already offered to tax or acquired when the assessee was a non-resident, but not declared in the relevant schedule of the income tax return.</p>
+<p>Under the first category, an assessee needs to pay 30% of fair market value (FMV) of the assets or 30% of undisclosed income as tax and 30% as additional income tax in lieu of the penalty. For the second category, the disclosure fee is Rs 1 lakh.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also in Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/india-power-shortage-summer-2027-coal-stocks-energy-storage-11026099/">Power cuts loom in Summer of ’27 as coal stocks fall, energy storage lags</a></span></div>
+<p>The Tax Department has been urging taxpayers to disclose unreported low-value assets by paying a flat fee of Rs 1 lakh to avoid facing actions under the Black Money (Undisclosed Foreign Income and Assets) and Imposition of Tax Act (BMA), 2015.</p>
+<p>However, there is a Rs 20-lakh relief hidden in the details.</p>
+<p><strong>The Rs 20-lakh relief</strong></p>
+<p>Effective October 1, 2024, the small-asset threshold under the BMA was raised to Rs 20 lakh from Rs 5 lakh for foreign assets other than immovable property.</p>
+<p>Now, if a taxpayer wants to disclose their foreign income or assets under FAST-DS, they might make use of this Rs 20-lakh relief if the asset has been purchased with income on which tax has been paid.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<span class="custom-caption"><img alt="FAST-DS disclosures" class="lazyloading wp-image-11027926 size-medium" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/FAST-DS-updated-table.png?resize=600,467" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/FAST-DS-updated-table.png 877w, https://indianexpress.com/wp-content/uploads/2026/12/FAST-DS-updated-table.png?resize=450,350 450w, https://indianexpress.com/wp-content/uploads/2026/12/FAST-DS-updated-table.png?resize=600,467 600w, https://indianexpress.com/wp-content/uploads/2026/12/FAST-DS-updated-table.png?resize=768,597 768w, https://indianexpress.com/wp-content/uploads/2026/12/FAST-DS-updated-table.png?resize=521,405 521w" height="682" sizes="(max-width: 877px) 100vw, 877px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="877"/> FAST-DS disclosures</span>
+<p>The Income Tax Department has clarified that Sections 42 and 43 of the BMA provide that foreign income or foreign bank accounts with an aggregate balance not exceeding Rs 20 lakh at any time during the previous year are exempt from the Rs 10 lakh penalty for non-disclosure in Schedule FA of the ITR. They are also exempt from prosecution under sections 49 and 50 of the BMA.</p>
+<p>Therefore, in cases where the deposits are from disclosed sources, a declaration under the scheme is not needed. A declaration will be required where the account contains undisclosed income or unaccounted deposits, as they are subject to tax and penalty under the BMA, the Tax Department has said.</p>
+<p><strong>Concerns of taxpayers</strong></p>
+<p>Salaried individuals who have received RSUs or ESOPs and not reported them before under Schedule FA — although they were a part of the TDS statement, AIS, or Form 16 — faced the situation of paying Rs 1 lakh under FAST-DS to disclose these foreign assets. There are cases where there has not been any actual gain from foreign investments, such as stocks, but disclosure under the new scheme would have meant a Rs 1 lakh penalty, a steep amount for many.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/what-is-gdp-back-series-india-gdp-growth-data-11025527/">Govt to release GDP ‘back series’: Why recalculating old growth rates matters</a></span></div>
+<p>Some taxpayers posted on X about how they are facing higher fees from chartered accountants and professionals closer to the deadline. A taxpayer pointed out that a missed Schedule FA filing is implying a Rs 10 lakh penalty under the Black Money Act or Rs 1 lakh under FAST-DS even though this could have occurred due to the individual not being aware of the CA’s mistake. “Since no tax was evaded hence there should be no penalty. Penalize only those who evaded tax,” a user named Shubham posted.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p>ESOPs are an important salary component for employees in many sectors, especially those working in tech, startups, and foreign companies. ESOPs in India’s net outflows can be seen from the sharp rise in ‘financial derivatives (other than reserves) and employee stock options’ category in the Balance of Payments (BoP) data in recent years. In 2025-26, this figure stood at just under $24 billion, up 8% from a net outflow of around $22 billion in 2024-25. However, 2024-25 was the year which saw a big jump in the number, almost tripling from nearly $8 billion in 2023-24.</p>
+<p></p>
+<p>At the same time, Indians are also increasingly investing abroad, be it in the form of deposits, equity, debt, or immovable property. As per latest Reserve Bank of India data, Indians have invested $3.16 billion overseas in April-October 2026 in deposits, equity, debt, or immovable property under the central bank’s Liberalised Remittance Scheme. This is up 55% from April-October 2025.</p>
+<p>However, the Income Tax Department has now clarified about the Rs 20-lakh relief for low-value assets. The Scheme, however, does not prescribe a separate exemption or waiver on the ground that the omission was due to an inadvertent error or an error on the part of a tax professional.</p>
+<h2>What if no FAST-DS disclosure?</h2>
+<p>The expression “undisclosed asset located outside India”, as defined under section 131(1)(j) of the Finance Act, 2026, is linked to the absence of, or an unsatisfactory explanation regarding, the source of investment in the asset, an official said.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p>“Accordingly, where foreign shares, including shares acquired under ESOPs, have been acquired out of income duly disclosed and offered to tax, the source of investment may be explained on that basis. Such assets would, therefore, be distinguishable from assets acquired out of undisclosed income and liable to the applicable provisions relating to undisclosed foreign assets,” the official said.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-economics/india-stock-markets-2027-performance-5-factors-11022792/">The stock market in 2027 depends on these 5 words</a></span></div>
+<p>Where a taxpayer holds foreign assets within the prescribed Rs 20-lakh threshold and the conditions of the statutory relaxation are satisfied, the consequences under the BMA would not ordinarily arise merely on account of non-disclosure of such assets.</p>
+<p>“The threshold-based relaxation, however, does not extend to undisclosed foreign income, which continues to be governed by the applicable provisions of the Black Money Act, 2015. In cases not covered by the aforesaid relaxation, failure to disclose foreign assets or income may attract the consequences prescribed under the Black Money Act, 2015,” the official said.</p>
+<p>These include tax at the rate of 30% of the value of undisclosed foreign income or asset, along with a penalty equivalent to three times the tax payable, in cases falling within the relevant provisions. In respect of failure to report foreign assets acquired out of disclosed or tax-paid sources, but exceeding the threshold, the penalty prescribed under sections 42 and 43 may be attracted.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11027014"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/aanchal-magazine/">
+<figure>
+<img alt="Aanchal Magazine" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2016/03/aancahl.jpg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/aanchal-magazine/"><span></span>Aanchal Magazine</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="2691446"></div><div class="follow_author_title" data-id="Aanchal Magazine"></div><div class="follow_author_slug" data-id="aanchal-magazine"></div></div></div></span>
+<div class="author-social">
+<div class="author-twitter">
+<a href="https://twitter.com/AanchalMagazine">
+<img alt="twitter" height="20" loading="lazy" src="https://indianexpress.com/wp-content/themes/indianexpress/images/x-story.svg" width="20"/>
+</a>
+</div>
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Aanchal Magazine is a Deputy Associate Editor with The Indian Express, serving as a leading voice on...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/aanchal-magazine/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<div class="author-block">
+<div class="author-img">
+<a href="https://indianexpress.com/profile/author/siddharth-upasani/">
+<figure>
+<img alt="Siddharth Upasani" aria-label="article" class="author-profile-img" decoding="async" height="80" loading="lazy" src="https://images.indianexpress.com/2025/06/Siddharth-Upasani-.jpg?w=80" width="80"/>
+</figure>
+</a>
+</div>
+<div class="author-detailing">
+<div class="author-recog">
+<div class="author-name"><a href="https://indianexpress.com/profile/author/siddharth-upasani/"><span></span>Siddharth Upasani</a></div>
+<span class="author-follow"><div class="follow-newdiv story_page"><div class="follow-author-container"><div class="ieauthor-follow"> </div><div class="follow_event_name" data-id="article-page"></div><div class="follow_author_id" data-id="10062279"></div><div class="follow_author_title" data-id="Siddharth Upasani"></div><div class="follow_author_slug" data-id="siddharth-upasani"></div></div></div></span>
+<div class="author-social">
+<div class="author-twitter">
+<a href="https://x.com/SiddharthUbiWan">
+<img alt="twitter" height="20" loading="lazy" src="https://indianexpress.com/wp-content/themes/indianexpress/images/x-story.svg" width="20"/>
+</a>
+</div>
+</div>
+</div>
+<div class="author-bio-all">
+<p class="author-bio"> Siddharth Upasani is a Deputy Associate Editor with The Indian Express. He reports primarily on data...                        <a class="more-abt-author" href="https://indianexpress.com/profile/author/siddharth-upasani/" rel="noamphtml">Read More </a>
+</p>
+</div>
+</div>
+</div>
+<p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December thirtieth, twenty twenty-six, at thirty-two minutes past four in the evening."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-economics/" href="https://indianexpress.com/about/explained-economics/">Explained Economics</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-economics/fast-ds-foreign-assets-disclosure-scheme-rs-20-lakh-relief-11027014/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2027-01-01 02:43 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

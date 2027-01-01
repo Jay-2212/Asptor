@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Kashmir avalanche: How do avalanches occur, and how to survive one? | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Kashmir avalanche: How do avalanches occur, and how to survive one?</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2027-01-01</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/Gurez.jpg?w=1024" alt="Kashmir avalanche: How do avalanches occur, and how to survive one?">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Kashmir avalanche" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/Gurez.jpg?w=1024" width="650"/><span class="ie-custom-caption">Kashmir Avalanche Explained:
+An IAF Task Force carries out relief and evacuation operations in avalanche-hit areas at Gurez valley, in Bandipora on Thursday. (ANI)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11028433" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11028433\/en\/audio-v1-f566ac94.m4a","aac":"https:\/\/audio.indianexpress.com\/11028433\/en\/audio-v1-f566ac94.aac","mp3":"https:\/\/audio.indianexpress.com\/11028433\/en\/audio-v1-f566ac94.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11028433/en/audio-v1-f566ac94.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="11028433" id="translation-audio-11028433" preload="metadata">
+<source src="https://audio.indianexpress.com/11028433/en/audio-v1-f566ac94.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11028433/en/audio-v1-f566ac94.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11028433/en/audio-v1-f566ac94.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11028433">
+<div id="translation-content-body-11028433">
+<p dir="ltr">Kashmir Avalanche Explained: A massive snow avalanche <a href="https://indianexpress.com/article/india/kashmir-ladakh-snowfall-death-toll-minamarg-avalanche-imd-forecast-11027905/" rel="noopener" target="_blank"><strong>has buried a small, remote village in Kashmir’s Gurez valley</strong></a>, killing at least 43 people.</p>
+<p dir="ltr">Bandipora district’s Gund Gul Sheikh village, located along the Line of Control and around 200 km from Srinagar, has been hit by a series of minor avalanches since December 25 amid Kashmir’s heaviest snowfall in decades, killing 14 people in the area. The latest avalanche may have struck two to three days ago, said Union Minister of State Jitendra Singh.</p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p dir="ltr">Jammu &amp; Kashmir Chief Minister Omar Abdullah posted on X: “The death toll caused by the avalanche in GD Sheikh village is yet to be ascertained but all indications are that it will be around 60…. NDRF teams are being mobilised and are making all efforts to reach the affected area.” <em>PTI</em> reported that the village had a population of 63.</p><div class="ie-premium-content-block paywall container-wall-exclusive"> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p dir="ltr">In India, the risk of snow avalanches is largely confined to the higher reaches of the Himalayas. According to the latest data from the National Crime Records Bureau, six people died in avalanches in 2024, and 24 in 2023, making up a minuscule share of deaths caused by forces of nature.</p><div class="" id="taboola-mid-article-personalisation"></div>
+<p dir="ltr">But this year’s unrelenting snowfall in Kashmir has set off multiple avalanches before the latest incident. At least 25 people had died as of Wednesday because ⁠of the heavy snowfall.</p>
+<p dir="ltr">Behind the extreme weather are back-to-back western disturbances — weather systems that travel east from the Mediterranean and West Asia toward northern India, bringing rain and snow. According to the IMD, a “Western Disturbance as a cyclonic circulation lay over north Pakistan &amp; neighbourhood… A fresh Western Disturbance is likely to affect northwest India from 2nd January and another likely to affect Western Himalayan Region from 6th January 2027.”</p>
+<p dir="ltr">So, do avalanches occur only when there is heavy snow? What are the other conditions that trigger these disasters? And can you protect yourself if you are caught in one? We explain:</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<h2 dir="ltr"><strong>What are avalanches?</strong></h2>
+<p dir="ltr">A snow avalanche refers to the rapid slide of a large mass of snow down a mountainside. This mass can often carry ice and debris such as rock, soil and vegetation.</p>
+<p dir="ltr">Small avalanches, or sluffs, are quite common. The large ones, more infrequent, may encompass slopes a kilometre or more in length with millions of tons of snow.</p>
+<p dir="ltr">According to a National Disaster Management Authority document, there are two basic types of avalanches — loose snow avalanches and slab avalanches. These are further divided according to whether the snow involved is dry or wet, whether the snowslide originates in a surface layer or involves</p>
+<p dir="ltr">the whole snow cover, and whether the motion is on the ground, in the air, or mixed.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<span class="custom-caption"><img alt="Kashmir avalanche" class="lazyloading size-medium wp-image-11028442" data-lazy-type="lazyloading-image" data-src="https://images.indianexpress.com/2026/12/India_Kashmir_Avalanche__6_67-fe1c1.jpg?resize=600,400" data-srcset="https://indianexpress.com/wp-content/uploads/2026/12/India_Kashmir_Avalanche__6_67-fe1c1.jpg 5724w, https://indianexpress.com/wp-content/uploads/2026/12/India_Kashmir_Avalanche__6_67-fe1c1.jpg?resize=450,300 450w, https://indianexpress.com/wp-content/uploads/2026/12/India_Kashmir_Avalanche__6_67-fe1c1.jpg?resize=600,400 600w, https://indianexpress.com/wp-content/uploads/2026/12/India_Kashmir_Avalanche__6_67-fe1c1.jpg?resize=768,512 768w, https://indianexpress.com/wp-content/uploads/2026/12/India_Kashmir_Avalanche__6_67-fe1c1.jpg?resize=608,405 608w, https://indianexpress.com/wp-content/uploads/2026/12/India_Kashmir_Avalanche__6_67-fe1c1.jpg?resize=1536,1024 1536w, https://indianexpress.com/wp-content/uploads/2026/12/India_Kashmir_Avalanche__6_67-fe1c1.jpg?resize=2048,1365 2048w" height="3816" sizes="(max-width: 5724px) 100vw, 5724px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" width="5724"/> A view of GG Sheikh village from September. (AP)</span>
+<p dir="ltr">Let’s look at these types and the varying degrees of damage they can cause.</p>
+<p dir="ltr"><strong>Loose snow avalanches:</strong> As the name suggests, these avalanches involve snow particles that are loosely bound to each other. Such an avalanche can be triggered by a small disturbance, growing wider as it sweeps up more snow in its descent. Most loose and dry snow avalanches are not very destructive. However, according to the NDMA, wet loose snow avalanches can occasionally reach destructive proportions, particularly when confined to a gully. Wet snow has a higher density than dry snow.</p>
+<p dir="ltr"><div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-live-updates-deaths-omar-abdullah-mehbooba-mufti-11028170/">MoS Jitendra Singh says avalanche likely struck 2-3 days ago</a></span></div></p>
+<p dir="ltr"><strong>Slab avalanches:</strong> Slab avalanches occur when a large layer of snow particles, bound tightly enough to behave like a single entity, breaks away.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p dir="ltr">“The entire surface of unstable snow is set in motion at the same time, especially when the cohesive snow lies on top of a weak layer. A slab release may take place across an entire mountainside, with the fracture racing from slope to slope to adjacent or even distant slide paths,” says the NDMA document.</p>
+<p dir="ltr">Naturally, those account for the most damage.</p>
+<p dir="ltr">There are other types of avalanches as well, but the two explained above are the fundamental types.</p>
+<h2 dir="ltr"><strong>What causes avalanches?</strong></h2>
+<p dir="ltr">Every avalanche needs two basic ingredients: Snow and slope. Avalanches form as soon as the force of gravity on the snow cover exceeds its mechanical strength. There are, however, a range of other factors at play, too.</p>
+<p dir="ltr"><strong>First</strong>, the snow cover needs to be heavy, with layers upon layers of snow. <strong>Second</strong>, the slope cannot be too steep, which would prevent accumulation of sufficient snow, or too flat, which would prevent snow movement.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_4_300X250"></div></div>
+<p dir="ltr">According to experts worldwide, most avalanches occur on slopes at an incline between 30 and 45 degrees. “On slopes from 45 degrees to 50 degrees, sluffs and small avalanches are common, but snow seldom accumulates to sufficient depths to generate large snow slides. Convex slopes are more susceptible to avalanches than concave slopes,” says the NDMA.</p>
+<p dir="ltr"><div class="custom_read_button alsoread-section"><span class="widget_title">Also Read</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/india/kashmir-gurez-avalanche-update-death-toll-rescue-indian-army-air-force-omar-abdullah-11028194/">Avalanche buries entire Kashmir village under snow</a></span></div></p>
+<p dir="ltr">There is also another essential ingredient: a trigger. This can be any physical force exerting pressure on the snowpack — such as wind, rain, heavy snow or movement (such as skiing). The trigger can also be the progressive weakening of the snowpack.</p>
+<p dir="ltr">Pop culture has taught us that a loud sound — such as a gunshot — can also trigger an avalanche. That, however, is a misconception. Chris Lundy, an avalanche specialist with the US National Avalanche Center, told the AP: “There is a popular misconception that sounds or vibrations trigger avalanches, and that is not correct at all. There needs to be a physical force on the snowpack for an avalanche to occur.”</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_5_300X250"></div></div>
+<h2 dir="ltr"><strong>How do you protect yourself from avalanches?</strong></h2>
+<p dir="ltr">Outrunning one is impossible — Dry slab avalanches can hit speeds up to 129 kph in seconds, while wet avalanches usually travel around 32 kph, according to AP.</p>
+<p dir="ltr">An avalanche advisory by the NDMA advises tourists visiting ski resorts to check forecasts and avoid visits if needed. But what if one gets caught anyway?</p>
+<p dir="ltr">The NDMA advisory suggests that if you see an avalanche coming, discard all equipment, try to hold on to an object like a tree, and try to stay on the surface.</p>
+<p dir="ltr">If you get caught, the advisory suggests trying to cup your mouth and nose with your hands in order to create an air pocket. Since your breath is warm when you blow out, it can help melt the snow. “If you’re lucky you might be able to wiggle a finger or two to slowly dig through otherwise cementlike snow for space, with more air, and eventually escape,” said the <em>AP</em> report.</p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11028433"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div> <p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December thirty-first, twenty twenty-six, at fifty-six minutes past four in the evening."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/explained-climate/" href="https://indianexpress.com/about/explained-climate/">Explained Climate</a>
+</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/explained-climate/kashmir-snow-avalanche-causes-types-survival-explained-11028433/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2027-01-01 02:43 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>

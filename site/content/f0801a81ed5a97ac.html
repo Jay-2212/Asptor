@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #0a0a0c;
+        --surface: #16161a;
+        --text: #e0e0e0;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --serif: 'Merriweather', Georgia, serif;
+        --sans: 'Inter', system-ui, sans-serif;
+        --display: 'Playfair Display', serif;
+        --max-width: 720px;
+        --font-size-base: 1.125rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 12, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem 0;
+        z-index: 1000;
+    }
+    .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link { font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+
+    /* Header */
+    header.site-header {
+        padding: 6rem 0 3rem;
+        text-align: left;
+    }
+
+    .logo {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: #fff;
+    }
+
+    .tagline {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        font-weight: 400;
+    }
+
+    .section-title {
+        font-family: var(--sans);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin: 4rem 0 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Tabs */
+    .category-tabs {
+        display: flex;
+        gap: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin: 2rem 0;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .tab-button:hover {
+        color: #fff;
+    }
+
+    .tab-button.active {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #fff;
+    }
+
+    /* Article Cards */
+    .article-list { display: grid; gap: 1.5rem; padding: 2rem 0; }
+    .article-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .article-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .card-source {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-family: var(--display);
+        font-size: 2rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.2;
+        color: #fff;
+    }
+    .card-excerpt {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* Article Content */
+    .article-header { padding: 4rem 0 3rem; }
+    .article-header h1 {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    .article-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--surface);
+        padding-bottom: 2rem;
+    }
+    .article-meta span { font-weight: 600; color: var(--text); }
+
+    .hero-image {
+        width: 100%;
+        margin: 2rem 0 4rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        max-height: 70vh;
+        object-fit: cover;
+    }
+    .image-caption {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        padding: 1rem 1.5rem;
+        text-align: center;
+        font-style: italic;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .article-body {
+        font-family: var(--serif);
+        font-size: var(--font-size-base);
+        line-height: 1.9;
+        color: #d1d5db;
+    }
+    .article-body p { margin-bottom: 2.25rem; }
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 2.5rem auto;
+        border-radius: 8px;
+    }
+    .article-body h2, .article-body h3 {
+        font-family: var(--display);
+        color: #fff;
+        margin-top: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 0.5rem; }
+    .btn-control {
+        background: var(--surface);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--text);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
+
+    .source-footer {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: var(--surface);
+        border-radius: 20px;
+        text-align: center;
+    }
+    .source-link { font-weight: 700; font-size: 1.1rem; }
+
+    footer.site-footer {
+        margin-top: 8rem;
+        padding: 4rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--surface);
+    }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 2.75rem; }
+        .article-header h1 { font-size: 2.5rem; }
+        .article-card { padding: 1.5rem; }
+        .card-title { font-size: 1.5rem; }
+    }
+</style>
+
+    <title>Chutias: The centuries-old community at centre of political firestorm in Assam | Asptor</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">← ASPTOR</a>
+            <div class="controls">
+                <button class="btn-control" onclick="changeFontSize(-2)">A-</button>
+                <button class="btn-control" onclick="changeFontSize(2)">A+</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <header class="article-header">
+                <h1>Chutias: The centuries-old community at centre of political firestorm in Assam</h1>
+                <div class="article-meta">
+                     • <span>INDIAN EXPRESS EXPLAINED</span> • <span>2027-01-01</span>
+                </div>
+            </header>
+
+            
+            <div class="hero-image">
+                <img src="https://images.indianexpress.com/2026/12/chutia-queen.jpg?w=1024" alt="Chutias: The centuries-old community at centre of political firestorm in Assam">
+                
+            </div>
+            
+
+            <div class="article-body" id="article-content">
+                <div class="full-details">
+<span class="custom-caption"><img alt="Chutia" decoding="async" height="366" src="https://images.indianexpress.com/2026/12/chutia-queen.jpg?w=1024" width="650"/><span class="ie-custom-caption">Assam Chief Minister Himanta Biswa Sarma at the unveiling of a statue during the centenary celebrations of Chutia Jati Sanmilani in Golaghat. Sarma’s social media post about the community was followed by an alleged derogatory post by the Indian Youth Congress, triggering a political row in Assam. (X/Himanta Biswa Sarma)</span></span>
+<div class="translation-audio">
+<div class="translation-toggle-wrap" data-post-id="11027118" data-property="indianexpress.com">
+<div class="translation-divider"> <div class="lang_select">
+<span id="narrationText">AI Narration</span>
+<span class="ai_assisted" id="aiInfoOpenBtn"></span>
+</div>
+</div><div class="translation-audio-content"> <div class="ie-audio-wrapper" data-audio-wrapper="">
+<div class="ie-audio-sentinel" data-audio-sentinel=""></div>
+<div class="ie-audio-player is-collapsed" data-audio-player="">
+<button aria-label="Play audio" class="ie-audio-play" type="button">
+
+
+</button>
+<span class="ie-audio-label">Listen</span>
+<div class="ie-audio-expand">
+<input class="ie-audio-progress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="ie-audio-time">00:00</span>
+<div class="ie-audio-speed-wrap">
+<select class="ie-audio-speed">
+<option value="0.5">0.5x</option>
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+</div>
+</div>
+<audio class="ie-audio-native" data-actual-audio-sources='{"m4a":"https:\/\/audio.indianexpress.com\/11027118\/en\/audio-v1-5a570739.m4a","aac":"https:\/\/audio.indianexpress.com\/11027118\/en\/audio-v1-5a570739.aac","mp3":"https:\/\/audio.indianexpress.com\/11027118\/en\/audio-v1-5a570739.mp3"}' data-actual-audio-url="https://audio.indianexpress.com/11027118/en/audio-v1-5a570739.m4a" data-hindi-sources="[]" data-hindi-url="" data-is-premium="0" data-post-id="11027118" id="translation-audio-11027118" preload="metadata">
+<source src="https://audio.indianexpress.com/11027118/en/audio-v1-5a570739.m4a" type="audio/mp4"/><source src="https://audio.indianexpress.com/11027118/en/audio-v1-5a570739.aac" type="audio/aac"/><source src="https://audio.indianexpress.com/11027118/en/audio-v1-5a570739.mp3" type="audio/mpeg"/> </audio>
+</div>
+</div>
+</div> </div><!-- /.translation-toggle-wrap -->
+</div>
+<div class="story_details" id="pcl-full-content"> <div class="translation-content translation-content-en" id="translation-content-en-11027118">
+<div id="translation-content-body-11027118">
+<p><span style="font-weight: 400">A political row has erupted over an alleged derogatory social media post made by the Indian Youth Congress (IYC) involving Assam’s Chutia (pronounced Sutiya) community.</span></p>
+<p>The post prompted a protest by a community group, All Assam Chutia Students’ Union (AACSU), at the Congress office in <a class="" href="https://indianexpress.com/section/cities/guwahati/" rel="noamphtml">Guwahati</a> on Wednesday (December 30). <span style="font-weight: 400">There were also allegations of vandalism at the protest site, which senior state Congress leaders have condemned.</span></p><img alt="" class="lazyloading" data-lazy-src="https://data.indianexpress.com/election2019/track_1x1.jpg" data-lazy-type="lazyloading-image" data-src="https://data.indianexpress.com/election2019/track_1x1.jpg" height="1px" src="https://indianexpress.com/wp-content/themes/indianexpress/images/default-ie.jpg" style="display:none;" width="1px"/>
+<p><span style="font-weight: 400">Here’s what to know about the controversy triggered by the IYC post, and the Chutia community.</span></p>
+<p><b>The controversy</b></p> <div class="ie-mobile-ad-carousel-wrapper">
+<div class="ie-mobile-ad-carousel">
+<div class="ie-adtext">
+<span style="color:rgb(107,107,107);">Story continues below. </span>
+<a class="" href="https://indianexpress.com/express-plus/subscription-plan/?pageCode=15&amp;ref=ad_pos_3">Subscribe to see fewer ads.</a>
+</div>
+<div class="ie-carousel-track">
+<div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_1"></div></div></div><div class="ie-carousel-slide"><div class="adboxtop adsizes"><div class="ad-slot" id="gpt_ad_IE_ROS_ATF_300X250_INARTICLE_2"></div></div></div> </div>
+<div class="ie-carousel-controls">
+<button aria-label="Previous slide" class="ie-carousel-arrow ie-carousel-arrow-prev" type="button">
+<span aria-hidden="true"></span>
+</button>
+<button aria-label="Next slide" class="ie-carousel-arrow ie-carousel-arrow-next" type="button">
+<span aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</div>
+<p><span style="font-weight: 400">On Monday (December 28), Assam Chief Minister <strong><a class="" href="https://indianexpress.com/article/india/himanta-biswa-sarma-assam-hindu-population-decline-mumbai-11011507/">Himanta Biswa Sarma</a></strong> had attended a celebration by the community in Upper Assam’s Golaghat district. In a post on X, he highlighted the community’s efforts to keep “its fighting spirit alive – for its culture, its heritage, and its people”.</span></p><div class="ie-premium-content-block paywall container-wall-exclusive"><div class="" id="taboola-mid-article-personalisation"></div>
+<p><span style="font-weight: 400">The IYC, in a now-deleted response reacting to Sarma’s post, made alleged insinuations towards the CM by referring to a derogatory term used in several other parts of India. The IYC post drew sharp criticism. Senior BJP leaders said the remarks were “unfortunate”.</span></p>
+<p><span style="font-weight: 400">Soon after, Congress leader and MP Gaurav Gogoi, who is also the party’s state president, said in a post on X that he had spoken to the IYC president and that the latter “has assured that the necessary action will be taken”.</span></p>
+<p><span style="font-weight: 400">In a press briefing Tuesday (December 29), Sarma said: “Even when Rahul Gandhi comes to Assam, he demands immediate ST status for six communities. Now the six communities are – Ahom, Adivasi, Koch-Rajbangshi, Moran, Matak and Chutia. So they have now used this word ‘Chutia’ in a very derogatory way,” he said.</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_1_300X250"></div></div>
+<p><span style="font-weight: 400">On Wednesday, the IYC expressed “regret” over the tweet in a post in Hindi on X. “We respect the sentiments of those brothers and sisters in the Sutiya community whose feelings have been hurt by the BJP’s lies about the tweet, and we express our regret over this,” it said.</span></p>
+<blockquote class="twitter-tweet">
+<p dir="ltr" lang="hi">असम के सुतिया समुदाय के हमारे भाइयों और बहनों के नाम,</p>
+<p>वीरांगना सती साधनी साहस, बलिदान और प्रतिरोध की प्रतीक हैं। उनकी विरासत आज भी हमें अपने संघर्षों में प्रेरणा देती है।</p>
+<p>आपके समुदाय के साथ हमारा रिश्ता किसी एक ट्वीट से तय नहीं होता। तरुण गोगोई जी की सरकार से लेकर संसद में अनुसूचित जनजाति (ST) का दर्जा दिए जाने की आपकी दशकों पुरानी मांग को बार-बार उठाने तक, कांग्रेस पार्टी आपकी आकांक्षाओं के साथ खड़ी रही है और आगे भी खड़ी रहेगी।</p>
+<p>भाजपा द्वारा ट्वीट को लेकर फैलाए गए झूठ के चलते सुतिया समाज के जिन भाइयों और बहनों की भावनाएं आहत हुई हैं, हम उनकी भावनाओं का सम्मान करते हैं और इस पर खेद व्यक्त करते हैं।</p>
+<p>हमारा मानना है कि राजनीतिक लड़ाई किसी समुदाय की पहचान के पीछे छिपकर नहीं लड़ी जानी चाहिए। आपके समुदाय, आपके गौरवशाली इतिहास और आपकी आकांक्षाओं के प्रति हमारा सम्मान पहले भी अटूट था और आगे भी रहेगा।</p>
+<p>Dear Himanta, आप संविधान विरोधी हो, हम आपकी विभाजनकारी नीतियों और राजनीति के खिलाफ पहले भी निडर होकर लड़ते आए हैं और आगे भी लड़ते रहेंगे।<br/>
+@himantabiswa</p>
+<p>— Indian Youth Congress (@IYC) <a class="" href="https://x.com/IYC/status/2138215952437133603?ref_src=twsrc%5Etfw" rel="nofollow, noopener" target="_blank">December 30, 2026</a></p></blockquote>
+<p><b>The community</b></p>
+<p>The Chutia community is an indigenous tribe concentrated in Upper Assam. It predates the Ahom kingdom, which was founded in the 13th century and ruled Assam for six centuries.</p>
+<p>Dhruba Pratim Sharma, who heads the political science department at Gauhati University, said the community’s history and name dates back several centuries. “The Chutia community is considered to be one of the indigenous communities. When the Ahoms came this community was defeated like many other local communities. However, the Ahoms incorporated them into their own kingdom,” he told <em>The Indian Express</em>.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/the-legacy-of-sukapha-founder-of-ahom-kingdom-6468320/">The legacy of Sukapha, founder of Ahom kingdom</a></span></div>
+<p>About the recent controversy, Sharma pointed out that the pronunciation in Assamese is “Sutiya”. “Clearly the post was made by someone who is not from the state,” he said, referring to the IYC post.</p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_2_300X250"></div></div>
+<p>The early history of the Chutias is not particularly well documented. But the Dibrugarh District Census Handbook, which was published as part of Census 2011, sheds some light on their origins. “The Chutiyas, who are believed to be the members of the Bodo race, had overthrown… (the) prince of Lakhimpur and entered the plains from the north-east,” it says. To be clear, the Chutias are not the same as the Bodos; they are a distinct ethnic community believed to be of Bodo-Kachari origin.</p>
+<p>The Chutia kingdom is believed to have been founded in the late 12th century by a chieftain named Birpal and subsequently expanded by his son Gauri Narayan. According to the Handbook, the community is regarded as the “first ruling tribe in Lakhimpur”, referring to the erstwhile undivided district in Upper Assam. The kingdom’s capital was in Sadiya, located in the north-eastern tip of present-day Assam.</p>
+<div class="custom_read_button alsoread-section"><span class="widget_title">Explained</span> | <span class="article_title"><a class="click-event-dataid" data-id="Alsoread_editdriven" href="https://indianexpress.com/article/explained/explained-hero-of-greatest-battle-ever-fought-on-a-river/">Lachit Barphukan: Hero of ‘greatest battle ever fought on a river’</a></span></div>
+<p>Gauri Narayan “brought under his yoke the Chutiyas of the neighbouring hills and descended into the valley of Brahmaputra and defeated Raja Bhadra Sen who ruled in (the) plains”, says the Handbook. He was followed by nine kings of his line. The 13th-century arrival of the Ahoms brought them into intermittent conflict with the Chutias. In 1523, the Ahom king Suhungmun (also known as Dihingia Raja) conquered the Chutia kingdom.</p>
+<p><span style="font-weight: 400">Sharma of Gauhati University said: “The community has their own heroes and a rich history that they are very proud of. There is also a university in Golaghat named Birangana Sati Sadhani Rajyik Vishwavidyala [Sati Sadhani was the last queen of the Chutia dynasty]. So naturally, the community members are quite attached to their identity.”</span></p><div class="adboxtop adsizes"><div class="ie-adtext">Story continues below this ad</div><div class="ad-slot" id="gpt_ad_IE_ROS_ROTATE_3_300X250"></div></div>
+<p><span style="font-weight: 400">The AACSU, referring to the community’s deep-rooted background and significant historical role in Assam, demanded that central Congress leaders visit the state and apologise to the community, adding that a failure to apologise would see demonstrations continue.</span></p>
+<section class="stories_fu_widget myie-express-article-widget" id="myie_express_article_11027118"><div id="myexpress_artp" style=" width:100%; height: 112px; background:#EFEFEF"></div></section></div> </div>
+</div>
+</div>
+<div class="copyright">© The Indian Express Pvt Ltd</div><div class="ev-meter-content article-body-readmore cropped-readmore"><div class="block3_readmore"><div class="read-more-box-readmore"><button class="read-more-btn">Expand</button></div><p>  <div id="professor_prebid-root"></div></p><div class="ie-first-publish" data-content="This article went live on December thirtieth, twenty twenty-six, at two minutes past seven in the evening."></div> <div class="storytags ev-meter-content">
+<ul>
+<li>Tags:</li>
+<li>
+<a class="ie_ga_event_tracking" data-ie-event-action="Desktop" data-ie-event-category="Next_Story_Tag" data-ie-event-label="https://indianexpress.com/about/express-explained/" href="https://indianexpress.com/about/express-explained/">Express Explained</a>
+</li>
+</ul>
+</div>
+</div></div>
+<!-- Block 3 readmore end. -->
+<div>
+</div>
+<div class="abbott-disc">
+</div>
+<div class="more-from">
+<div aria-label="Sponsored content" class="l-container" role="region"><div class="o-taboola-story"><div id="taboola-below-article-explained"></div></div></div> </div>
+</div>
+            </div>
+
+            <div class="source-footer">
+                <a href="https://indianexpress.com/article/explained/assam-chutia-community-row-indian-youth-congress-post-11027118/" target="_blank" rel="noopener" class="source-link">Read the original article at INDIAN EXPRESS EXPLAINED →</a>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <p>Refined for reading by Asptor • Generated on 2027-01-01 02:43 UTC</p>
+        </footer>
+    </div>
+
+    <script>
+        function changeFontSize(delta) {
+            const content = document.getElementById('article-content');
+            const style = window.getComputedStyle(content, null).getPropertyValue('font-size');
+            const currentSize = parseFloat(style);
+            const newSize = currentSize + delta;
+            if (newSize >= 12 && newSize <= 32) {
+                content.style.fontSize = newSize + 'px';
+                localStorage.setItem('asptor-font-size-px', newSize + 'px');
+            }
+        }
+
+        // Restore preference
+        window.onload = () => {
+            const savedSize = localStorage.getItem('asptor-font-size-px');
+            if (savedSize) {
+                document.getElementById('article-content').style.fontSize = savedSize;
+            }
+        };
+    </script>
+</body>
+</html>
